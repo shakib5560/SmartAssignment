@@ -1553,9 +1553,13 @@ body {
 
 .s07-mid-stage {
   position: relative;
-  height: 254px;
+  height: 272px;
   width: 100%;
-  flex-shrink: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .s07-mid-wrap {
@@ -1571,11 +1575,11 @@ body {
 }
 
 .s07-mid-img {
-  width: 1030px;
+  width: 1120px;
   max-width: none;
   height: auto;
   display: block;
-  margin-top: 4px;
+  margin-top: 8px;
   pointer-events: none;
 }
 
@@ -1653,8 +1657,7 @@ body {
   display: grid;
   grid-template-columns: 1.24fr 1fr;
   gap: 14px;
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 0 0 auto;
 }
 
 .s07-card {
@@ -1672,13 +1675,12 @@ body {
   background: #1a232d;
   color: #e6edf3;
   border-radius: 6px;
-  padding: 10px 13px;
+  padding: 9px 12px;
   font-family: var(--font-mono);
-  font-size: 9.4px;
-  line-height: 1.48;
+  font-size: 9.2px;
+  line-height: 1.44;
   margin: 0;
   overflow: hidden;
-  flex: 1 1 auto;
 }
 
 .s07-code-box .kw { color: #79c0ff; font-weight: 600; }
