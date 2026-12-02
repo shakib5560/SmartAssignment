@@ -1313,3 +1313,199 @@ body {
   gap: 5px;
   box-shadow: 0 1px 4px rgba(32, 37, 43, 0.03);
 }
+
+
+/* ==========================================================================
+   Slide 05: Five Identities + Centered 3-Cluster Isometric Illustration
+   ========================================================================== */
+.s05-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.s05-top-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.s05-id-card {
+  border-radius: 8px;
+  padding: 11px 10px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  box-shadow: 0 2px 8px rgba(32, 37, 43, 0.04);
+}
+
+.s05-id-card--blue { background: #eff5fa; border: 1.2px solid #bfd2df; }
+.s05-id-card--yellow { background: #fef8ea; border: 1.2px solid #eed394; }
+.s05-id-card--green { background: #eef7f2; border: 1.2px solid #b6d9c6; }
+.s05-id-card--red { background: #fdf2f2; border: 1.2px solid #ebc4c4; }
+
+.s05-id-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11.2px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.15;
+}
+
+.s05-id-head svg,
+.s05-id-head img {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.s05-id-desc {
+  font-size: 9.6px;
+  line-height: 1.3;
+  color: var(--ink-secondary);
+}
+
+.s05-id-sub {
+  font-family: var(--font-mono);
+  font-size: 8.2px;
+  color: var(--ink-muted);
+}
+
+.s05-mini-art {
+  margin-top: auto;
+  padding-top: 2px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s05-mid-wrap {
+  position: relative;
+  z-index: 1;
+  height: 216px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s05-mid-img {
+  width: 780px;
+  max-width: none;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  transform: translateY(2px);
+  filter: brightness(1.03) contrast(1.03);
+  -webkit-mask-image: radial-gradient(ellipse 78% 70% at 50% 54%, #000 58%, transparent 92%);
+  mask-image: radial-gradient(ellipse 78% 70% at 50% 54%, #000 58%, transparent 92%);
+  pointer-events: none;
+}
+
+.s05-pedestal-label {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.s05-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.s05-bottom-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.s05-steps-row {
+  display: grid;
+  grid-template-columns: 1fr 18px 1fr 18px 1fr 18px 1fr 18px 1fr;
+  align-items: center;
+}
+
+.s05-step-pill {
+  border-radius: 7px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 1px 4px rgba(32, 37, 43, 0.04);
+}
+
+.s05-step-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.15;
+}
+
+.s05-step-desc {
+  font-size: 9.3px;
+  line-height: 1.25;
+  color: var(--ink-secondary);
+}
+
+.s05-step-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s05-review-loop {
+  position: relative;
+  height: 30px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s05-review-badge {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border: 1px solid #c9ced3;
+  border-radius: 999px;
+  padding: 3px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  box-shadow: 0 1px 3px rgba(32, 37, 43, 0.05);
+}
