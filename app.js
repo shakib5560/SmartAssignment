@@ -148,14 +148,15 @@
       const clone = slide.cloneNode(true);
       clone.removeAttribute('id');
       clone.setAttribute('aria-hidden', 'true');
-      // Avoid duplicate SVG marker/clipPath IDs when cloning into overview grid
+      // Avoid duplicate SVG marker/clipPath/gradient IDs when cloning into overview grid
       clone.querySelectorAll('svg [id]').forEach((el) => {
         const oldId = el.getAttribute('id');
         const newId = `${oldId}-ov-${idx}`;
         el.setAttribute('id', newId);
-        clone.querySelectorAll(`[marker-start="url(#${oldId})"], [marker-end="url(#${oldId})"]`).forEach((ref) => {
-          if (ref.getAttribute('marker-start') === `url(#${oldId})`) ref.setAttribute('marker-start', `url(#${newId})`);
-          if (ref.getAttribute('marker-end') === `url(#${oldId})`) ref.setAttribute('marker-end', `url(#${newId})`);
+        ['marker-start', 'marker-end', 'clip-path', 'fill', 'stroke'].forEach((attr) => {
+          clone.querySelectorAll(`[${attr}="url(#${oldId})"]`).forEach((ref) => {
+            ref.setAttribute(attr, `url(#${newId})`);
+          });
         });
       });
       wrap.appendChild(clone);

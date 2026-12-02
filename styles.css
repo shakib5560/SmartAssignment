@@ -588,6 +588,87 @@ body {
   color: var(--semantic-red);
 }
 
+.chip-dark {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: #f8f8f5;
+}
+
+.badge-poc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #fef7e6;
+  border: 1px dashed #b58119;
+  color: #8a6116;
+  white-space: nowrap;
+}
+
+.badge-local {
+  background: #edf6f1;
+  border: 1px solid #b9dbc8;
+  color: #2c7a5b;
+}
+
+.badge-central {
+  background: #dce8ef;
+  border: 1px solid #bfd2df;
+  color: #36566e;
+}
+
+.split-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.data-table.compact {
+  font-size: 9.2px;
+  line-height: 1.24;
+}
+
+.data-table.compact th {
+  font-size: 8px;
+  padding: 4.5px 6px;
+}
+
+.data-table.compact td {
+  padding: 3.5px 6px;
+}
+
+.callout-banner {
+  padding: 7px 12px;
+  border-radius: 2px;
+  font-size: 10px;
+  line-height: 1.38;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.callout-banner-dark {
+  background: #20252b;
+  color: #f8f8f5;
+  border-left: 3px solid var(--accent-yellow);
+}
+
+.callout-banner-warn {
+  background: var(--semantic-red-soft);
+  border: 1px solid #ebc5c5;
+  border-left: 3px solid var(--semantic-red);
+  color: var(--ink-primary);
+}
+
 /* Icons & Logos */
 .ico {
   width: 15px;
@@ -681,6 +762,12 @@ body {
   line-height: 1.48;
   overflow: hidden;
   white-space: pre;
+}
+
+.rego-code.compact {
+  padding: 6.5px 9px;
+  font-size: 8.7px;
+  line-height: 1.38;
 }
 
 .rego-code .kw {
