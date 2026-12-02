@@ -1907,3 +1907,173 @@ body {
   padding: 3px 10px;
   border-radius: 999px;
 }
+
+
+/* ==========================================================================
+   Slide 10: Offline Trust Island Illustration + Matrix + 6-Step Incident Flow
+   ========================================================================== */
+.s10-top-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.s10-illus-card {
+  background: #ffffff;
+  border: 1px solid #d5dde5;
+  border-radius: 10px;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(32, 37, 43, 0.04);
+}
+
+.s10-illus-img {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transform: scale(1.06);
+  display: block;
+}
+
+.s10-matrix-card {
+  background: #ffffff;
+  border: 1px solid #d5dde5;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(32, 37, 43, 0.04);
+}
+
+.s10-matrix-head {
+  background: #172536;
+  color: #f8fafc;
+  padding: 9px 13px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.s10-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  flex: 1 1 auto;
+}
+
+.s10-matrix-table th {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #475569;
+  text-align: left;
+  padding: 7px 11px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.s10-matrix-table th:not(:first-child) {
+  text-align: center;
+}
+
+.s10-matrix-table td {
+  font-size: 10.2px;
+  color: #1e293b;
+  padding: 5.5px 11px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.s10-matrix-table td:not(:first-child) {
+  text-align: center;
+}
+
+.s10-pill {
+  display: inline-block;
+  font-size: 9.2px;
+  font-weight: 700;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.s10-pill--green { background: #e3f4ec; color: #1f6b4b; }
+.s10-pill--blue { background: #e5eff8; color: #2b5b84; }
+.s10-pill--yellow { background: #fef2d6; color: #8a6116; }
+.s10-pill--red { background: #fbe4e4; color: #a63737; }
+
+.s10-matrix-note {
+  padding: 6px 12px 8px;
+  font-size: 8.8px;
+  line-height: 1.3;
+  color: #64748b;
+  font-style: italic;
+  background: #fafbfc;
+}
+
+.s10-steps-row {
+  display: grid;
+  grid-template-columns: 1fr 16px 1fr 16px 1fr 16px 1fr 16px 1fr 16px 1fr;
+  align-items: stretch;
+  flex-shrink: 0;
+  height: 112px;
+}
+
+.s10-step-card {
+  border-radius: 9px;
+  padding: 9px 9px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(32, 37, 43, 0.04);
+}
+
+.s10-step-card--red { background: #fdf1f1; border: 1.2px solid #ebc2c2; }
+.s10-step-card--green { background: #edf7f2; border: 1.2px solid #b8dcc8; }
+.s10-step-card--yellow { background: #fef7e6; border: 1.2px solid #eed28f; }
+.s10-step-card--blue { background: #edf4fb; border: 1.2px solid #bfd3e6; }
+
+.s10-step-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  font-size: 10.2px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.18;
+}
+
+.s10-step-num {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.s10-step-sub {
+  font-family: var(--font-mono);
+  font-size: 7.9px;
+  color: #64748b;
+  line-height: 1.15;
+}
+
+.s10-step-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1261,7 +1261,7 @@
     <section class="slide" id="slide-10" aria-label="Slide 10: The Edge Keeps Operating">
       <header class="slide-header">
         <div class="slide-header-left">
-          <div class="eyebrow"><span>10 / ACT III · 24-HOUR OFFLINE & STOLEN CREDENTIAL SCENARIO</span></div>
+          <div class="eyebrow"><span>10 / ACT III · 24-HOUR OFFLINE &amp; STOLEN CREDENTIAL SCENARIO</span></div>
           <h1 class="slide-title">The Edge Keeps Operating</h1>
           <p class="slide-subtitle">Sustaining approved local operations across a 24h WAN outage—even if a device credential is suspected stolen</p>
         </div>
@@ -1273,217 +1273,202 @@
           <div class="slide-num-pill">10 / 15</div>
         </div>
       </header>
-      <div class="slide-body" style="gap:10px">
-        <!-- Top Split: Side-by-Side Connected vs Disconnected Diagram + 7-Row Decision Matrix -->
-        <div class="grid-48-52" style="gap:14px; flex:1 1 auto; min-height:0">
-          <!-- Left: Connected vs 24h Disconnected SVG -->
-          <div class="illus-frame fill-h" style="padding:8px 10px">
-            <svg viewBox="0 0 540 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side-by-side comparison of Connected Online Mode versus 24-Hour Disconnected Autonomous Edge Mode">
-              <defs>
-  <marker id="s10-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
-  </marker>
-  <marker id="s10-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
-  </marker>
-</defs>
-              <text x="6" y="15" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="700" fill="#547A96">CONNECTED VS. 24-HOUR DISCONNECTED BOUNDARY</text>
-
-              <!-- LEFT HALF: CONNECTED -->
-              <rect x="6" y="26" width="246" height="278" rx="3" fill="#F8F8F5" stroke="#547A96" stroke-width="1.3"/>
-              <rect x="6" y="26" width="246" height="24" rx="2" fill="#DCE8EF"/>
-              <text x="129" y="42" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="700" fill="#36566E">CONNECTED (ONLINE)</text>
-
-              <rect x="18" y="60" width="222" height="58" rx="2" fill="#FFFFFF" stroke="#547A96"/>
-              <text x="129" y="77" text-anchor="middle" font-size="10.5" font-weight="600" fill="#20252B">Delft Control Plane</text>
-              <text x="129" y="93" text-anchor="middle" font-size="9" fill="#5A626B">Keycloak 15m JWT · SPIRE Server</text>
-              <text x="129" y="107" text-anchor="middle" font-size="9" fill="#547A96">OpenBao/Step-CA · OPA · Ingest</text>
-
-              <line x1="129" y1="118" x2="129" y2="152" stroke="#547A96" stroke-width="2.4" marker-start="url(#s10-blue)" marker-end="url(#s10-blue)"/>
-              <rect x="38" y="125" width="182" height="20" rx="2" fill="#FFFFFF" stroke="#547A96"/>
-              <text x="129" y="138" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8.5" font-weight="600" fill="#36566E">WireGuard + mTLS (Live)</text>
-
-              <rect x="18" y="158" width="222" height="134" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
-              <text x="129" y="176" text-anchor="middle" font-size="10.5" font-weight="600" fill="#20252B">Gazipur Edge (Full Policy)</text>
-              <text x="28" y="196" font-size="9" fill="#2C7A5B">✓ Hourly signed OPA bundle sync</text>
-              <text x="28" y="213" font-size="9" fill="#2C7A5B">✓ SPIRE SVID auto-renews at 50%</text>
-              <text x="28" y="230" font-size="9" fill="#2C7A5B">✓ Step-CA CRL &amp; cert rotation</text>
-              <text x="28" y="247" font-size="9" fill="#2C7A5B">✓ Twin telemetry + remote ops</text>
-              <text x="28" y="264" font-size="9" fill="#2C7A5B">✓ Real-time SIEM &amp; checkpoint sync</text>
-              <text x="28" y="282" font-size="8.8" fill="#5A626B">Authenticated NTP anchors edge clock</text>
-
-              <!-- RIGHT HALF: 24H DISCONNECTED -->
-              <rect x="268" y="26" width="266" height="278" rx="3" fill="#FEF7E6" stroke="#B58119" stroke-width="1.4"/>
-              <rect x="268" y="26" width="266" height="24" rx="2" fill="#FBF0F0"/>
-              <text x="401" y="42" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="700" fill="#B54747">24H WAN OFFLINE (BOUNDED)</text>
-
-              <rect x="280" y="60" width="242" height="44" rx="2" fill="#F8F8F5" stroke="#C9CED3" stroke-dasharray="4,2"/>
-              <text x="401" y="78" text-anchor="middle" font-size="10" font-weight="600" fill="#737B84">Delft Control Plane Unreachable</text>
-              <text x="401" y="94" text-anchor="middle" font-size="8.8" fill="#B54747">No new JWTs, SVIDs, CRLs or remote ops</text>
-
-              <line x1="280" y1="122" x2="522" y2="122" stroke="#B54747" stroke-width="2" stroke-dasharray="5,4"/>
-              <rect x="322" y="111" width="158" height="20" rx="2" fill="#FBF0F0" stroke="#B54747"/>
-              <text x="401" y="124" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8.5" font-weight="700" fill="#B54747">✕ WAN LINK SEVERED</text>
-
-              <rect x="280" y="138" width="242" height="154" rx="2" fill="#FFFFFF" stroke="#B58119"/>
-              <text x="401" y="155" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8A6116">Gazipur Local Trust Island</text>
-              <text x="290" y="173" font-size="8.8" fill="#20252B"><tspan font-weight="700">SPIRE Cache:</tspan> <tspan fill="#5A626B">Requires</tspan> ca_ttl≥168h + 72h SVID</text>
-              <text x="290" y="187" font-size="8.4" fill="#737B84">(or 48h + availability_target=24h; no offline reboot)</text>
-              <text x="290" y="203" font-size="8.8" fill="#20252B"><tspan font-weight="700">OPA Bundle:</tspan> <tspan fill="#5A626B">48h</tspan> not_after + RTC drift check</text>
-              <text x="290" y="218" font-size="8.8" fill="#20252B"><tspan font-weight="700">MQTT + WAL:</tspan> <tspan fill="#5A626B">MQTTS (7d certs) → SQLCipher 24h+</tspan></text>
-              <text x="290" y="233" font-size="8.8" fill="#20252B"><tspan font-weight="700">Break-Glass:</tspan> <tspan fill="#5A626B">site-op FIDO2 Ed25519-SK (local)</tspan></text>
-              <rect x="290" y="244" width="222" height="38" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
-              <text x="401" y="259" text-anchor="middle" font-size="8.5" font-weight="700" fill="#B54747">Fail-Closed Boundaries:</text>
-              <text x="401" y="274" text-anchor="middle" font-size="8.3" fill="#20252B">Expired SVID / not_after / clock skew → DENY</text>
-            </svg>
+      <div class="slide-body" style="gap:10px; padding-top:10px; padding-bottom:6px;">
+        <!-- Top Split: Gazipur Local Trust Island Illustration + Online vs 24h Offline Matrix -->
+        <div class="s10-top-grid">
+          <div class="s10-illus-card">
+            <img src="assets/illustrations/illus-10-offline-incident.jpg" alt="Gazipur Local Trust Island sustaining Sensors, PLC/Controller, and Local HMI during a 24h WAN outage while rejecting revoked credentials using signed policy bundle and local denylist" class="s10-illus-img">
           </div>
 
-          <!-- Right: Required 7-Row Operation Decision Matrix -->
-          <div class="surface col-stack" style="padding:8px 11px; justify-content:space-between; gap:6px">
-            <div class="split-card-head" style="margin-bottom:0">
-              <span class="panel-heading-left" style="font-size:11.5px; font-weight:600; color:var(--ink-primary)"><span>Online vs. 24-Hour Offline Authorization Decision Matrix</span></span>
-              <span class="chip chip-yellow">SAFE DEGRADATION</span>
-            </div>
-            <table class="data-table compact" style="flex:1 1 auto">
+          <div class="s10-matrix-card">
+            <div class="s10-matrix-head">ONLINE vs. 24-HOUR OFFLINE AUTHORIZATION</div>
+            <table class="s10-matrix-table">
               <thead>
                 <tr>
-                  <th style="width:28%">Operation</th>
-                  <th style="width:33%">Online (Delft Connected)</th>
-                  <th style="width:39%">Offline (24h WAN Partition)</th>
+                  <th>OPERATION</th>
+                  <th>ONLINE</th>
+                  <th>OFFLINE</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Sensor collection</strong></td>
-                  <td><span class="chip chip-green">Permitted</span> under policy</td>
-                  <td><span class="chip chip-green">Permitted</span> for valid, non-denylisted device ID</td>
+                  <td>Sensor collection</td>
+                  <td><span class="s10-pill s10-pill--green">Permitted</span></td>
+                  <td><span class="s10-pill s10-pill--green">Permitted*</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Local telemetry processing</strong></td>
-                  <td><span class="chip chip-green">Permitted</span></td>
-                  <td><span class="chip chip-green">Permitted</span> (Mosquitto → Forwarder → SQLCipher WAL)</td>
+                  <td>Local telemetry</td>
+                  <td><span class="s10-pill s10-pill--green">Permitted</span></td>
+                  <td><span class="s10-pill s10-pill--green">Permitted</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Local diagnostics</strong></td>
-                  <td><span class="chip chip-blue">Authorized users</span></td>
-                  <td><span class="chip chip-yellow">Limited</span> authorized users (<span class="mono-pill">site-op</span> FIDO2 SSH)</td>
+                  <td>Local diagnostics</td>
+                  <td><span class="s10-pill s10-pill--blue">Authorized users</span></td>
+                  <td><span class="s10-pill s10-pill--yellow">Limited</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Partner API access</strong></td>
-                  <td><span class="chip chip-blue">Policy-controlled</span> (OPA)</td>
-                  <td><span class="chip chip-red">Denied</span> (fails closed; <span class="mono-pill">15m</span> JWT expires)</td>
+                  <td>Partner API</td>
+                  <td><span class="s10-pill s10-pill--blue">OPA controlled</span></td>
+                  <td><span class="s10-pill s10-pill--red">Denied</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Remote administration</strong></td>
-                  <td><span class="chip chip-blue">MFA + authorization</span></td>
-                  <td><span class="chip chip-red">Denied</span> (requires <span class="mono-pill">wan=="online"</span> &amp; fresh JWT)</td>
+                  <td>Remote administration</td>
+                  <td><span class="s10-pill s10-pill--blue">MFA + authorization</span></td>
+                  <td><span class="s10-pill s10-pill--red">Denied</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Remote PLC commands</strong></td>
-                  <td><span class="chip chip-blue">Strict authorization</span></td>
-                  <td><span class="chip chip-red">Denied</span> (never remotely actuated offline)</td>
+                  <td>Remote PLC commands</td>
+                  <td><span class="s10-pill s10-pill--blue">Strict authorization</span></td>
+                  <td><span class="s10-pill s10-pill--red">Denied</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Approved local automation</strong></td>
-                  <td><span class="chip chip-green">Policy + safety</span> constraints</td>
-                  <td><span class="chip chip-yellow">Bounded</span> local policy (<span class="mono-pill">not_after</span> + safety limits)</td>
+                  <td>Approved local automation</td>
+                  <td><span class="s10-pill s10-pill--blue">Policy + safety</span></td>
+                  <td><span class="s10-pill s10-pill--yellow">Bounded</span></td>
                 </tr>
               </tbody>
             </table>
-            <div style="font-size:9.3px; color:var(--ink-secondary); background:var(--bg-panel); padding:5px 8px; border:1px solid var(--border)">
-              <strong>Important:</strong> Cached signed OPA bundles prove authenticity only—never current revocation status. Outages exceeding SVID/bundle TTLs fail closed; hardware PLC E-stops remain independent.
-            </div>
+            <div class="s10-matrix-note">*Valid, non-denylisted device identity only. Cached signatures prove authenticity—not current revocation status.</div>
           </div>
         </div>
 
-        <!-- Bottom: 6-Step Stolen Device Credential Incident Sequence (Issue 2) -->
-        <div class="surface" style="padding:7px 11px; flex-shrink:0">
-          <svg viewBox="0 0 1160 132" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:122px; display:block" role="img" aria-label="6-step stolen device credential incident response sequence distinguishing immediate local steps from central connectivity steps">
-            <defs>
-  <marker id="s10b-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
-  </marker>
-  <marker id="s10b-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
-  </marker>
-  <marker id="s10b-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
-  </marker>
-  <marker id="s10b-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
-  </marker>
-</defs>
-            <text x="4" y="13" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="700" fill="#B54747">STOLEN DEVICE CREDENTIAL INCIDENT SEQUENCE (IMMEDIATE LOCAL CONTAINMENT VS. CENTRAL RECONCILIATION)</text>
+        <!-- Bottom 6-Step Stolen Credential & Recovery Flow -->
+        <div class="s10-steps-row">
+          <!-- Step 1 -->
+          <div class="s10-step-card s10-step-card--red">
+            <div class="s10-step-head">
+              <span class="s10-step-num" style="background:#b54747;">1</span>
+              <span>Compromised device</span>
+            </div>
+            <svg width="36" height="32" viewBox="0 0 36 32" fill="none">
+              <rect x="4" y="6" width="20" height="14" rx="2" fill="#475569"/>
+              <rect x="6.5" y="8.5" width="15" height="9" rx="1" fill="#93c5fd"/>
+              <path d="M2 22h24l2 3H0l2-3z" fill="#64748b"/>
+              <path d="M26 11l7 12H19l7-12z" fill="#b54747"/>
+              <rect x="25.3" y="15.5" width="1.4" height="4" rx="0.7" fill="#ffffff"/>
+              <circle cx="26" cy="21.2" r="0.85" fill="#ffffff"/>
+            </svg>
+            <div class="s10-step-sub">Alert / anomalous client</div>
+          </div>
 
-            <!-- Step 1 -->
-            <rect x="4" y="24" width="166" height="98" rx="2" fill="#FBF0F0" stroke="#B54747"/>
-            <rect x="12" y="30" width="94" height="15" rx="2" fill="#B54747"/>
-            <text x="59" y="41" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8" font-weight="700" fill="#FFFFFF">TRIGGER</text>
-            <text x="12" y="61" font-size="10.5" font-weight="700" fill="#20252B">1. Compromised Device</text>
-            <text x="12" y="77" font-size="9" fill="#5A626B">Theft report or anomaly</text>
-            <text x="12" y="91" font-size="9" fill="#5A626B">detected while WAN is cut.</text>
-            <text x="12" y="109" font-size="8.6" font-weight="600" fill="#B54747">TLS CRL ≠ drops active TCP</text>
+          <div class="s10-step-arrow">
+            <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="#64748b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
 
-            <!-- Step 2 -->
-            <rect x="196" y="24" width="184" height="98" rx="2" fill="#EDF6F1" stroke="#2C7A5B" stroke-width="1.3"/>
-            <rect x="204" y="30" width="110" height="15" rx="2" fill="#2C7A5B"/>
-            <text x="259" y="41" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8" font-weight="700" fill="#FFFFFF">IMMEDIATE · LOCAL</text>
-            <text x="204" y="61" font-size="10.5" font-weight="700" fill="#20252B">2. Broker Containment</text>
-            <text x="204" y="77" font-size="9" fill="#20252B">site-op (FIDO2) runs dynsec</text>
-            <text x="204" y="91" font-size="9" font-weight="600" fill="#2C7A5B">disableClient &lt;CN&gt;</text>
-            <text x="204" y="109" font-size="8.6" fill="#5A626B">Kicks active socket + blocks login</text>
+          <!-- Step 2 -->
+          <div class="s10-step-card s10-step-card--green">
+            <div class="s10-step-head">
+              <span class="s10-step-num" style="background:#2c7a5b;">2</span>
+              <span>Broker containment</span>
+            </div>
+            <svg width="38" height="32" viewBox="0 0 38 32" fill="none">
+              <rect x="4" y="6" width="18" height="5.5" rx="1.5" fill="#334155"/>
+              <rect x="4" y="13" width="18" height="5.5" rx="1.5" fill="#334155"/>
+              <rect x="4" y="20" width="18" height="5.5" rx="1.5" fill="#334155"/>
+              <circle cx="7.5" cy="8.7" r="1" fill="#4ade80"/>
+              <circle cx="7.5" cy="15.7" r="1" fill="#4ade80"/>
+              <circle cx="7.5" cy="22.7" r="1" fill="#4ade80"/>
+              <path d="M27 10l8 2.6v6c0 4.8-3.4 8.2-8 9.6-4.6-1.4-8-4.8-8-9.6v-6L27 10z" fill="#2c7a5b"/>
+              <path d="m23.8 18.5 2.2 2.2 4.5-4.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="s10-step-sub">dynsec disableClient</div>
+          </div>
 
-            <!-- Step 3 -->
-            <rect x="406" y="24" width="188" height="98" rx="2" fill="#FEF7E6" stroke="#B58119"/>
-            <rect x="414" y="30" width="136" height="15" rx="2" fill="#8A6116"/>
-            <text x="482" y="41" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8" font-weight="700" fill="#FFFFFF">LOCAL NOW / CENTRAL WAN</text>
-            <text x="414" y="61" font-size="10.5" font-weight="700" fill="#20252B">3. Cred &amp; Cert Revoke</text>
-            <text x="414" y="77" font-size="9" fill="#20252B">Add serial to local denylist &amp; crlfile.</text>
-            <text x="414" y="91" font-size="8.8" fill="#8A6116">Controlled Mosquitto restart if</text>
-            <text x="414" y="105" font-size="8.8" fill="#8A6116">SIGHUP CRL fails PoC (blocks TLS)</text>
+          <div class="s10-step-arrow">
+            <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="#64748b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
 
-            <!-- Step 4 -->
-            <rect x="620" y="24" width="166" height="98" rx="2" fill="#EDF6F1" stroke="#2C7A5B"/>
-            <rect x="628" y="30" width="110" height="15" rx="2" fill="#2C7A5B"/>
-            <text x="683" y="41" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8" font-weight="700" fill="#FFFFFF">IMMEDIATE · LOCAL</text>
-            <text x="628" y="61" font-size="10.5" font-weight="700" fill="#20252B">4. Verify Enforcement</text>
-            <text x="628" y="77" font-size="9" fill="#20252B">Confirm 0 active sessions,</text>
-            <text x="628" y="91" font-size="9" fill="#5A626B">test TLS/CONNECT reject</text>
-            <text x="628" y="109" font-size="8.6" fill="#2C7A5B">+ sign local audit entry</text>
+          <!-- Step 3 -->
+          <div class="s10-step-card s10-step-card--yellow">
+            <div class="s10-step-head">
+              <span class="s10-step-num" style="background:#c27803;">3</span>
+              <span>Credential &amp; cert revoke</span>
+            </div>
+            <svg width="36" height="32" viewBox="0 0 36 32" fill="none">
+              <path d="M7 5h12l5 5v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+              <path d="M19 5v5h5" fill="#e2e8f0"/>
+              <line x1="9" y1="14" x2="19" y2="14" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="9" y1="18" x2="17" y2="18" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="9" y1="22" x2="15" y2="22" stroke="#94a3b8" stroke-width="1.5"/>
+              <circle cx="25" cy="22" r="6.5" fill="#b54747"/>
+              <path d="m22.5 19.5 5 5m0-5-5 5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <div class="s10-step-sub">denylist + crlfile</div>
+          </div>
 
-            <!-- Step 5 -->
-            <rect x="812" y="24" width="162" height="98" rx="2" fill="#DCE8EF" stroke="#547A96"/>
-            <rect x="820" y="30" width="120" height="15" rx="2" fill="#547A96"/>
-            <text x="880" y="41" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8" font-weight="700" fill="#FFFFFF">REQUIRES CENTRAL WAN</text>
-            <text x="820" y="61" font-size="10.5" font-weight="700" fill="#20252B">5. Restore Connect</text>
-            <text x="820" y="77" font-size="9" fill="#20252B">WireGuard + SPIRE attest,</text>
-            <text x="820" y="91" font-size="9" fill="#36566E">auth NTP, pull upstream</text>
-            <text x="820" y="109" font-size="8.6" fill="#36566E">CRL &amp; signed OPA bundle</text>
+          <div class="s10-step-arrow">
+            <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="#64748b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
 
-            <!-- Step 6 -->
-            <rect x="1000" y="24" width="156" height="98" rx="2" fill="#DCE8EF" stroke="#547A96"/>
-            <rect x="1008" y="30" width="120" height="15" rx="2" fill="#20252B"/>
-            <text x="1068" y="41" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8" font-weight="700" fill="#FDCB6E">REQUIRES CENTRAL WAN</text>
-            <text x="1008" y="61" font-size="10.5" font-weight="700" fill="#20252B">6. Reconcile &amp; Reissue</text>
-            <text x="1008" y="77" font-size="9" fill="#20252B">Revoke in OpenBao/Step-CA,</text>
-            <text x="1008" y="91" font-size="9" fill="#5A626B">re-provision device on VLAN,</text>
-            <text x="1008" y="109" font-size="8.6" fill="#36566E">drain WAL &amp; audit logs</text>
+          <!-- Step 4 -->
+          <div class="s10-step-card s10-step-card--green">
+            <div class="s10-step-head">
+              <span class="s10-step-num" style="background:#2c7a5b;">4</span>
+              <span>Verify enforcement</span>
+            </div>
+            <svg width="36" height="32" viewBox="0 0 36 32" fill="none">
+              <rect x="7" y="6" width="18" height="22" rx="2" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+              <rect x="12" y="4" width="8" height="4" rx="1" fill="#475569"/>
+              <path d="m10.5 13 1.5 1.5 3-3" stroke="#2c7a5b" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="17" y1="13" x2="22" y2="13" stroke="#64748b" stroke-width="1.5"/>
+              <path d="m10.5 19 1.5 1.5 3-3" stroke="#2c7a5b" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="17" y1="19" x2="22" y2="19" stroke="#64748b" stroke-width="1.5"/>
+              <circle cx="25.5" cy="23" r="6" fill="#2c7a5b"/>
+              <path d="m23 23 1.7 1.7 3.5-3.5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="s10-step-sub">0 sessions + audit hash</div>
+          </div>
 
-            <line x1="170" y1="73" x2="191" y2="73" stroke="#B54747" stroke-width="2" marker-end="url(#s10b-red)"/>
-            <line x1="380" y1="73" x2="401" y2="73" stroke="#B58119" stroke-width="2" marker-end="url(#s10b-yellow)"/>
-            <line x1="594" y1="73" x2="615" y2="73" stroke="#B58119" stroke-width="2" marker-end="url(#s10b-yellow)"/>
-            <line x1="786" y1="73" x2="807" y2="73" stroke="#547A96" stroke-width="2" marker-end="url(#s10b-blue)"/>
-            <line x1="974" y1="73" x2="995" y2="73" stroke="#547A96" stroke-width="2" marker-end="url(#s10b-blue)"/>
-          </svg>
+          <div class="s10-step-arrow">
+            <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="#64748b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="s10-step-card s10-step-card--blue">
+            <div class="s10-step-head">
+              <span class="s10-step-num" style="background:#2563eb;">5</span>
+              <span>Restore connection</span>
+            </div>
+            <svg width="38" height="32" viewBox="0 0 38 32" fill="none">
+              <path d="M10 25h17a6 6 0 0 0 .8-11.9A8 8 0 0 0 12.2 11 5.8 5.8 0 0 0 10 25z" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+              <path d="M15.5 17.5a4 4 0 0 1 6.5-1.5" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M22.5 14v2.5H20" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22.5 19.5a4 4 0 0 1-6.5 1.5" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M15.5 23v-2.5H18" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="s10-step-sub">WG + SPIRE + auth NTP</div>
+          </div>
+
+          <div class="s10-step-arrow">
+            <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="#64748b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="s10-step-card s10-step-card--blue">
+            <div class="s10-step-head">
+              <span class="s10-step-num" style="background:#2563eb;">6</span>
+              <span>Reconcile &amp; reissue</span>
+            </div>
+            <svg width="36" height="32" viewBox="0 0 36 32" fill="none">
+              <path d="M7 5h12l5 5v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+              <path d="M19 5v5h5" fill="#e2e8f0"/>
+              <line x1="9" y1="14" x2="17" y2="14" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="9" y1="18" x2="15" y2="18" stroke="#94a3b8" stroke-width="1.5"/>
+              <circle cx="24" cy="21" r="6" fill="#eff6ff" stroke="#1e293b" stroke-width="1.5"/>
+              <path d="M26.5 19.5a3 3 0 1 0 0 3" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M27.5 18v2.2h-2.2" stroke="#1e293b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="s10-step-sub">OpenBao + drain WAL</div>
+          </div>
         </div>
       </div>
       <footer class="slide-footer">
-        <div>Offline survivability is explicitly bounded by SPIRE SVID TTLs, Rego not_after + RTC checks, immediate dynsec kill, and post-outage reconciliation.</div>
+        <div>Offline operation is bounded by signed policy validity, trusted time, local denylist checks, and safety interlocks.</div>
         <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
       </footer>
       <aside class="speaker-notes">
         <p><strong>Time target: ~2.2 min.</strong> Slide 10 walks through the 24-hour disconnection plus suspected stolen device credential panel constraint. Look at the top comparison: locally, bounded sensor collection, SQLCipher WAL buffering, limited <code>site-op</code> FIDO2 diagnostics, and approved local automation continue, while Partner APIs, remote admin, and remote PLC commands fail closed. Note that SPIRE offline survivability is NOT automatic—it requires setting <code>ca_ttl >= 168h</code>, <code>x509_svid_ttl = 72h</code> (or 48h with <code>availability_target = 24h</code>), and <code>disk</code> KeyManager, and still expires if the outage exceeds the TTL or if the Agent reboots offline.</p>
-        <p>For the stolen device credential along the bottom: because TLS CRLs check new handshakes only, local containment starts immediately with <code>mosquitto_ctrl dynsec disableClient</code> to drop the active connection, followed by local denylisting and controlled Mosquitto restart if PoC tests confirm <code>SIGHUP</code> does not reload <code>crlfile</code>—then full OpenBao/Step-CA revocation and WAL/audit reconciliation when WAN returns.</p>
+        <p>Now introduce the stolen credential: locally on site, <code>site-op</code> authenticates with a FIDO2 hardware key over offline SSH, runs Mosquitto <code>dynsec disableClient</code> to immediately drop active MQTT sessions, adds the serial to the OPA local denylist and Step-CA <code>crlfile</code>, and executes a verified Mosquitto restart fallback if <code>SIGHUP</code> CRL reload fails PoC validation. Crucially, cached <code>.signatures.json</code> proves bundle authenticity only, never current revocation status. When connectivity returns, authenticated NTP syncs time, central OpenBao/Step-CA formally revokes and reissues credentials on the onboarding VLAN, and buffered SQLCipher WAL telemetry and signed local audit logs drain upstream.</p>
       </aside>
     </section>
 
