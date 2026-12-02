@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SmartAvatar B.V. — Interview Preparation (20 Q&amp;A with Bangla Explanation)</title>
+  <style>
+    :root {
+      --bg-page: #f5f7fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card-inner: #f9fafb;
+
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+      --blue-border: #bfdbfe;
+
+      --indigo-600: #4f46e5;
+      --indigo-50: #eef2ff;
+      --indigo-border: #c7d2fe;
+
+      --green-600: #059669;
+      --green-50: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --amber-700: #b45309;
+      --amber-50: #fffbeb;
+      --amber-border: #fde68a;
+
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --font-sans: 'Inter', 'Noto Sans Bengali', 'Hind Siliguri', 'Kalpurush', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --base-size: 16px;
+      --topbar-h: 64px;
+    }
+
+    body.is-dark {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-card-inner: #172033;
+
+      --ink-primary: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+
+      --blue-50: rgba(37, 99, 235, 0.16);
+      --blue-100: rgba(37, 99, 235, 0.25);
+      --blue-border: rgba(96, 165, 250, 0.35);
+
+      --indigo-50: rgba(79, 70, 229, 0.18);
+      --indigo-border: rgba(129, 140, 248, 0.35);
+
+      --green-50: rgba(5, 150, 105, 0.16);
+      --green-border: rgba(52, 211, 153, 0.3);
+
+      --amber-50: rgba(217, 119, 6, 0.16);
+      --amber-border: rgba(251, 191, 36, 0.35);
+
+      --border: #1f2937;
+      --border-strong: #334155;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: var(--base-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .brand-title span {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .role-pill {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      border: 1px solid var(--blue-border);
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tool-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--blue-600);
+      color: var(--ink-primary);
+    }
+
+    .tool-btn.is-active {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #ffffff;
+    }
+
+    .tool-btn-dark {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    body.is-dark .tool-btn-dark {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+    }
+
+    .tool-btn-dark:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Hero / Summary Card */
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      max-width: 680px;
+    }
+
+    .progress-box {
+      min-width: 220px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-600), var(--green-600));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Controls Bar: Search & Filters */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-wrap span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px var(--blue-50);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--blue-600);
+      color: var(--ink-primary);
+    }
+
+    .filter-pill.is-active {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #ffffff;
+    }
+
+    /* Q&A Cards */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .qa-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .qa-card.is-mastered {
+      border-color: var(--green-border);
+    }
+
+    .qa-head {
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .qa-head:hover {
+      background: var(--bg-subtle);
+    }
+
+    .qa-head-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .qa-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      border: 1px solid var(--blue-border);
+    }
+
+    .q-cat {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--indigo-50);
+      color: var(--indigo-600);
+      border: 1px solid var(--indigo-border);
+    }
+
+    .q-diff {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .qa-question-text {
+      margin: 0;
+      font-size: 1.06em;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.45;
+    }
+
+    .qa-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .master-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .master-btn.is-done {
+      background: var(--green-50);
+      color: var(--green-600);
+      border-color: var(--green-border);
+    }
+
+    .chevron {
+      font-size: 14px;
+      color: var(--ink-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .qa-card.is-open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .qa-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .qa-card.is-open .qa-body {
+      display: block;
+    }
+
+    .section-block {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+    }
+
+    .answer-block {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border);
+    }
+
+    .bangla-block {
+      background: var(--green-50);
+      border: 1px solid var(--green-border);
+    }
+
+    body.hide-bangla .bangla-block {
+      display: none;
+    }
+
+    .block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .answer-block .block-label {
+      color: var(--blue-600);
+    }
+
+    .bangla-block .block-label {
+      color: var(--green-600);
+    }
+
+    .block-text {
+      margin: 0;
+      font-size: 0.96em;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    .block-text code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--bg-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 680px) {
+      .topbar { padding: 10px 12px; }
+      .role-pill { display: none; }
+      .qa-head { padding: 14px 14px; }
+      .qa-body { padding: 0 14px 16px; }
+      .hero-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark">
+        <img src="logo.jpeg" alt="SmartAvatar B.V.">
+      </div>
+      <div class="brand-title">SmartAvatar B.V. <span>· Interview Prep</span></div>
+      <span class="role-pill">20 Q&amp;A · EN + বাংলা</span>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="tool-btn is-active" id="btnToggleBangla" title="Show/Hide Bangla Explanation">🇧🇩 বাংলা ব্যাখ্যা</button>
+      <button type="button" class="tool-btn" id="btnExpandAll" title="Expand or Collapse all answers">Expand All</button>
+      <button type="button" class="tool-btn" id="btnFontDown" title="Decrease font size">A-</button>
+      <button type="button" class="tool-btn" id="btnFontUp" title="Increase font size">A+</button>
+      <button type="button" class="tool-btn" id="btnTheme" title="Toggle Dark/Light mode">🌙</button>
+      <a class="tool-btn" href="guide.html">Briefing Guide</a>
+      <a class="tool-btn tool-btn-dark" href="index.html#slide-01">Slides Deck</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">Technical &amp; Architecture Interview Preparation</h1>
+          <p class="hero-sub">
+            20 high-probability interview questions covering Zero-Trust Industrial Architecture, SPIFFE/SPIRE, Keycloak, OPA, OpenBao, Step-CA, Envoy, WireGuard, OT/ICS security, and scenario-based engineering decisions — with concise English answers and clear Bangla explanations.
+          </p>
+        </div>
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>Practice Progress</span>
+            <span id="progressText">0 / 20 Mastered</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-bar">
+      <div class="search-row">
+        <div class="search-wrap">
+          <span>🔍</span>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search questions, answers, Bangla keywords (e.g. SPIRE, mTLS, OPA, Gazipur, Purdue)..." autocomplete="off">
+        </div>
+      </div>
+      <div class="filter-pills" id="filterPills"></div>
+    </section>
+
+    <section class="qa-list" id="qaList"></section>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        category: "Zero-Trust & Architecture",
+        difficulty: "Core",
+        q: "What is Zero-Trust Architecture, and why is it critical for industrial OT/IT environments instead of a traditional perimeter firewall?",
+        a: "Zero-Trust follows the principle of 'never trust, always verify.' Every user, device, and workload must be cryptographically authenticated and explicitly authorized on every request, regardless of network location. In industrial environments, a traditional castle-and-moat firewall fails because once an attacker breaches the perimeter (e.g., via a compromised vendor laptop or phishing), they can move laterally across flat OT networks. Zero-Trust enforces micro-segmentation and least-privilege access so a single breach stays contained.",
+        bn: "প্রশ্নটি মূলত জানতে চায় যে পুরনো ফায়ারওয়াল-ভিত্তিক নিরাপত্তার বদলে কেন Zero-Trust দরকার। সহজভাবে, আগে মনে করা হতো অফিস বা ফ্যাক্টরির নেটওয়ার্কের ভেতরে ঢুকতে পারলেই সব নিরাপদ (Perimeter Security)। কিন্তু কোনো হ্যাকার একবার ভেতরে ঢুকে পড়লে পুরো ফ্যাক্টরির মেশিনে অবাধে ছড়িয়ে পড়তে পারে (Lateral Movement)। Zero-Trust বলে—'কাউকেই অন্ধভাবে বিশ্বাস করবে না, নেটওয়ার্কের ভেতরে হোক বা বাইরে, প্রতিটি রিকোয়েস্টেই পরিচয় ও অনুমতি যাচাই করতে হবে।' এতে একটি ডিভাইস আক্রান্ত হলেও অন্য ডিভাইস নিরাপদ থাকে।"
+      },
+      {
+        id: 2,
+        category: "Zero-Trust & Architecture",
+        difficulty: "Architecture",
+        q: "How does your proposed architecture connect Delft HQ (Control Plane) with the Gazipur Edge Testbed safely?",
+        a: "Delft HQ hosts the central control plane (Keycloak, central policy/GitOps, and observability), while Gazipur runs a local autonomous edge stack (local SPIRE agent/server federation, OpenBao, OPA, and Envoy) connected via an encrypted WireGuard mesh tunnel. Crucially, the Gazipur edge is designed for disconnected survivability: if the WAN link to Delft drops, local workloads continue authenticating via cached SVIDs and evaluating OPA policies locally without halting factory operations.",
+        bn: "এখানে ইন্টারভিউয়ার দেখতে চান আপনি ক্লাউড/সেন্ট্রাল অফিস (Delft) এবং ফ্যাক্টরি এজ (Gazipur)-এর মধ্যে সংযোগ এবং ইন্টারনেট চলে গেলে কী হবে তা ভেবেছেন কিনা। উত্তর হলো—Delft-এ থাকবে সেন্ট্রাল কন্ট্রোল (যেমন ইউজার আইডেন্টিটি ও পলিসি), আর Gazipur-এ থাকবে লোকাল এজ সার্ভার, যেগুলো WireGuard এনক্রিপ্টেড টানেল দিয়ে যুক্ত। সবচেয়ে বড় সুবিধা হলো 'Local Survivability'—অর্থাৎ ইন্টারনেট বা WAN কানেকশন কেটে গেলেও Gazipur-এর ফ্যাক্টরি থেমে যাবে না, কারণ লোকাল OPA এবং শর্ট-লাইভড সার্টিফিকেট দিয়ে কাজ চলতে থাকবে।"
+      },
+      {
+        id: 3,
+        category: "Identity & Workload",
+        difficulty: "Core",
+        q: "What is the difference between SPIFFE and SPIRE, and what problem do they solve compared to static API keys or passwords?",
+        a: "SPIFFE (Secure Production Identity Framework for Everyone) is the open standard that defines cryptographic workload identities (SPIFFE IDs like spiffe://domain/workload) and X.509/JWT SVIDs. SPIRE is the production runtime implementation that attests nodes and workloads automatically and issues short-lived SVID certificates. Unlike static API keys or passwords—which can be leaked, hard-coded, or forgotten during rotation—SPIRE automates short-lived credential rotation (e.g., every hour) with zero manual secrets.",
+        bn: "SPIFFE হলো একটি স্ট্যান্ডার্ড বা নিয়ম, আর SPIRE হলো সেই নিয়ম অনুযায়ী কাজ করা আসল সফটওয়্যার। সাধারণত সার্ভিসগুলোর মধ্যে কথা বলার জন্য API Key বা পাসওয়ার্ড ব্যবহার করা হয়, যা চুরি হলে বা কোডে থেকে গেলে বড় বিপদ হয়। SPIRE এই ঝামেলা দূর করে—সে নিজেই সার্ভার ও সফটওয়্যারকে যাচাই (Attest) করে প্রতি ঘন্টায় স্বয়ংক্রিয়ভাবে নতুন ডিজিটাল সার্টিফিকেট (SVID) দেয়। ফলে কোনো স্ট্যাটিক পাসওয়ার্ড লিখে রাখতে হয় না।"
+      },
+      {
+        id: 4,
+        category: "Identity & Workload",
+        difficulty: "Deep Dive",
+        q: "Explain how mTLS works and why SPIRE-issued X.509 SVIDs make mTLS practical at scale.",
+        a: "In standard TLS, only the client verifies the server's identity. In mutual TLS (mTLS), both the client and the server present X.509 certificates and verify each other cryptographically before exchanging data. Managing mTLS manually across hundreds of edge services is painful due to certificate expiry and rotation. SPIRE automates issuance, renewal, and trust bundle distribution via the Workload API, making zero-downtime mTLS effortless.",
+        bn: "সাধারণ TLS-এ (যেমন ব্রাউজারে HTTPS) শুধু ক্লায়েন্ট যাচাই করে সার্ভার আসল কিনা। কিন্তু mTLS-এ ক্লায়েন্ট এবং সার্ভার—দুজনই দুজনার সার্টিফিকেট যাচাই করে। ফ্যাক্টরির শত শত সার্ভিসে হাতে হাতে এই সার্টিফিকেট বানানো ও রিনিউ করা প্রায় অসম্ভব। SPIRE ব্যাকগ্রাউন্ডে স্বয়ংক্রিয়ভাবে সবার সার্টিফিকেট তৈরি ও রিনিউ করে দেয় বলে কোনো সার্ভিস বন্ধ না করেই (zero-downtime) শক্তিশালী mTLS চালু রাখা যায়।"
+      },
+      {
+        id: 5,
+        category: "Identity & Workload",
+        difficulty: "Core",
+        q: "Why do you use Keycloak alongside SPIRE? Aren't both of them identity systems?",
+        a: "They solve two different identity layers. Keycloak handles human and external OAuth2/OIDC identities (engineers, operators, MFA, SSO, and RBAC roles), whereas SPIRE handles non-human machine/workload identities (microservices, edge agents, gateways). Combining both ensures both 'who is the human operator' and 'which verified service is making the call' are cryptographically proven.",
+        bn: "এটি খুব কমন একটি প্রশ্ন—দুটোই আইডেন্টিটি সিস্টেম হলে আলাদাভাবে কেন লাগবে? উত্তর হলো: Keycloak হলো মানুষের (যেমন ইঞ্জিনিয়ার, অপারেটর, অ্যাডমিন) লগইন, MFA এবং SSO-এর জন্য। অন্যদিকে SPIRE হলো মেশিন বা সফটওয়্যার সার্ভিসের (যেমন সেন্সর গেটওয়ে, ডাটাবেস, API) পরিচয়ের জন্য। দুটো একসাথে থাকলে আপনি নিশ্চিত হতে পারেন যে সঠিক মানুষটি সঠিক সফটওয়্যারের মাধ্যমেই রিকোয়েস্ট পাঠাচ্ছে।"
+      },
+      {
+        id: 6,
+        category: "Policy & Secrets",
+        difficulty: "Core",
+        q: "What is OPA (Open Policy Agent), and why decouple authorization policies from application code?",
+        a: "OPA is a general-purpose policy engine that evaluates declarative rules written in Rego. By decoupling authorization from application code, security teams can update, audit, version-control, and test access policies centrally without modifying or redeploying application binaries. Envoy or API gateways query OPA on every request to make fast allow/deny decisions based on JWT claims, SPIFFE ID, time of day, or device posture.",
+        bn: "OPA হলো একটি আলাদা পলিসি ইঞ্জিন যেখানে 'কে কী করতে পারবে' তা Rego ভাষায় লেখা থাকে। আমরা যদি এই নিয়মগুলো অ্যাপ্লিকেশনের ভেতরে হার্ডকোড করে রাখি, তাহলে নিয়ম পাল্টালেই পুরো অ্যাপ নতুন করে বিল্ড ও ডিপ্লয় করতে হবে। OPA ব্যবহার করলে নিরাপত্তা নিয়মগুলো আলাদা ফাইলে (Git-এ) থাকে—অ্যাপ্লিকেশনে হাত না দিয়েই আমরা সাথে সাথে অ্যাক্সেস পলিসি আপডেট ও অডিট করতে পারি।"
+      },
+      {
+        id: 7,
+        category: "Policy & Secrets",
+        difficulty: "Deep Dive",
+        q: "How does Envoy Proxy enforce Zero-Trust at the service/edge layer with OPA and SPIRE?",
+        a: "Envoy acts as a sidecar or edge gateway proxy intercepting all ingress and egress traffic. It terminates mTLS using SPIRE-provided X.509 SVIDs (via SDS — Secret Discovery Service) and calls OPA over gRPC (ext_authz filter) before forwarding any request upstream. If the SPIFFE ID or OIDC JWT fails policy checks, Envoy drops the traffic immediately before it reaches the workload or PLC gateway.",
+        bn: "Envoy হলো একটি স্মার্ট প্রক্সি বা দারোয়ান, যা প্রতিটি সার্ভিস বা গেটওয়ের সামনে বসে থাকে। কোনো ট্রাফিক ভেতরে ঢুকতে বা বের হতে চাইলে Envoy প্রথমে SPIRE থেকে পাওয়া সার্টিফিকেট দিয়ে mTLS যাচাই করে, এরপর OPA-কে জিজ্ঞেস করে 'এই রিকোয়েস্ট কি অনুমোদিত?'। OPA 'হ্যাঁ' বললেই কেবল ট্রাফিক মূল সার্ভিসে যায়, নাহলে Envoy সাথে সাথেই তা আটকে দেয়।"
+      },
+      {
+        id: 8,
+        category: "Policy & Secrets",
+        difficulty: "Core",
+        q: "What role does OpenBao play in this architecture, and why choose it over storing secrets in environment variables or .env files?",
+        a: "OpenBao (the open-source fork of HashiCorp Vault) provides centralized, encrypted secrets management, dynamic secrets (e.g., short-lived database credentials), and full audit logging. Storing secrets in .env files or environment variables risks plaintext exposure in Git, container specs, or process dumps. OpenBao encrypts secrets at rest, enforces fine-grained access policies, and leases credentials with automatic expiration.",
+        bn: "OpenBao হলো পাসওয়ার্ড, API কী বা ডাটাবেস ক্রেডেনশিয়াল নিরাপদে রাখার একটি এনক্রিপ্টেড ভল্ট। সাধারণত `.env` ফাইল বা এনভায়রনমেন্ট ভ্যারিয়েবলে পাসওয়ার্ড রাখলে তা Git-এ বা সার্ভার লগে ফাঁস হয়ে যাওয়ার ভয় থাকে। OpenBao শুধু ডেটা এনক্রিপ্ট করেই রাখে না, বরং প্রয়োজন অনুযায়ী স্বল্পমেয়াদী (Dynamic) পাসওয়ার্ড তৈরি করে দেয় যা কিছুক্ষণ পর নিজেই অকার্যকর হয়ে যায়, এবং কে কখন কী ব্যবহার করল তার পুরো অডিট লগ রাখে।"
+      },
+      {
+        id: 9,
+        category: "Policy & Secrets",
+        difficulty: "Architecture",
+        q: "Why include Step-CA alongside SPIRE? What is the distinction between them?",
+        a: "SPIRE is specialized for workload-to-workload identities (SPIFFE SVIDs), whereas Step-CA (Smallstep) acts as an automated internal PKI for infrastructure, human SSH certificates, TLS certificates for web UIs/dashboards, and legacy OT devices that cannot run a SPIRE agent. Together, they eliminate manual OpenSSL scripts and long-lived static certificates.",
+        bn: "অনেকে প্রশ্ন করেন—SPIRE থাকতে আবার Step-CA কেন? এর উত্তর খুব পরিষ্কার: SPIRE শুধু আধুনিক সফটওয়্যার ওয়ার্কলোডকে সার্টিফিকেট দেয়। কিন্তু ফ্যাক্টরির ওয়েব ড্যাশবোর্ড, ইঞ্জিনিয়ারদের SSH অ্যাক্সেস, বা পুরনো যেসব OT ডিভাইসে SPIRE এজেন্ট ইনস্টল করা যায় না—তাদের জন্য Step-CA একটি অটোমেটেড প্রাইভেট CA হিসেবে TLS/SSH সার্টিফিকেট দেয়।"
+      },
+      {
+        id: 10,
+        category: "Network & OT Edge",
+        difficulty: "Core",
+        q: "Why use WireGuard for site-to-site connectivity instead of traditional IPsec VPNs?",
+        a: "WireGuard uses modern, minimal cryptography (Noise protocol framework, ChaCha20, Curve25519) in ~4,000 lines of kernel code, making it faster, easier to audit, and far more resilient to flaky industrial WAN links than legacy IPsec. It handles roaming and packet loss gracefully and supports peer-to-peer micro-tunnels with strict AllowedIPs routing.",
+        bn: "পুরনো IPsec VPN কনফিগার করা জটিল, কোডবেস বিশাল এবং নেটওয়ার্ক দুর্বল হলে কানেকশন বারবার কেটে যায়। WireGuard অনেক হালকা, আধুনিক এনক্রিপশন ব্যবহার করে এবং ফ্যাক্টরির মতো দুর্বল বা ওঠানামা করা ইন্টারনেট লিংকেও দ্রুত রিকানেক্ট হয়ে কাজ চালিয়ে নিতে পারে। তাছাড়া এর AllowedIPs ফিচার দিয়ে কোন আইপি কোথায় যেতে পারবে তা কড়াকড়িভাবে নিয়ন্ত্রণ করা যায়।"
+      },
+      {
+        id: 11,
+        category: "Network & OT Edge",
+        difficulty: "Deep Dive",
+        q: "How do you secure legacy OT protocols like Modbus TCP or OPC-UA that lack built-in Zero-Trust or OIDC support?",
+        a: "Legacy PLCs and sensors cannot run OPA or Keycloak. Instead, we place them behind an identity-aware Edge Gateway / Protocol Proxy (such as an Envoy/industrial gateway) in a segmented OT zone. The gateway terminates mTLS and verifies OPA policies on the IT/edge side, then translates authorized commands to the isolated PLC over a strictly allow-listed local VLAN/interface—never exposing PLCs directly to the corporate or internet network.",
+        bn: "ফ্যাক্টরির পুরনো PLC বা সেন্সর (যেমন Modbus) আধুনিক পাসওয়ার্ড বা সার্টিফিকেট বোঝে না। তাই এগুলোকে সরাসরি নেটওয়ার্কে না রেখে একটি আলাদা আইসোলেটেড OT জোনে রাখা হয় এবং সামনে একটি স্মার্ট Edge Gateway বসানো হয়। বাইরে থেকে আসা যেকোনো রিকোয়েস্ট আগে গেটওয়েতে mTLS ও OPA দিয়ে যাচাই হয়, এরপর অনুমোদিত হলে গেটওয়ে নিজেই PLC-কে কমান্ড পাঠায়। ফলে হ্যাকাররা সরাসরি PLC-তে পৌঁছাতে পারে না।"
+      },
+      {
+        id: 12,
+        category: "Network & OT Edge",
+        difficulty: "Core",
+        q: "How does the Purdue Model (ICS/SCADA zones) align with Zero-Trust micro-segmentation?",
+        a: "The Purdue Model organizes industrial networks into hierarchical levels (Level 0 sensors/actuators, Level 1 PLCs, Level 2 control, Level 3 site operations, Level 3.5 DMZ, Level 4/5 enterprise IT). Zero-Trust modernizes Purdue by replacing implicit trust within a level with cryptographic identity, strict east-west micro-segmentation, and explicit policy checks across every boundary—especially at the Level 3.5 IDMZ.",
+        bn: "Purdue Model হলো ইন্ডাস্ট্রিয়াল নেটওয়ার্ককে লেয়ার অনুযায়ী ভাগ করার একটি জনপ্রিয় কাঠামো (যেমন নিচে সেন্সর ও PLC, মাঝে ফ্যাক্টরি অপারেশন, আর উপরে অফিসের IT নেটওয়ার্ক)। আগে একই লেয়ারের ভেতরে সবাই সবাইকে বিশ্বাস করত। Zero-Trust এই মডেলকে আরও আধুনিক করে—প্রতিটি লেয়ারের ভেতরে এবং বিশেষ করে IT ও OT-এর মাঝের DMZ-এ কড়া ক্রিপ্টোগ্রাফিক যাচাই ও মাইক্রো-সেগমেন্টেশন বসায়।"
+      },
+      {
+        id: 13,
+        category: "Network & OT Edge",
+        difficulty: "Deep Dive",
+        q: "How would you secure MQTT telemetry from edge sensors to the central platform?",
+        a: "Use MQTT over TLS 1.3 (port 8883) with mTLS client certificates issued via Step-CA or SPIRE. Enforce topic-level ACLs on the MQTT broker (e.g., a Gazipur gateway can only publish to `factory/gazipur/telemetry/#` and cannot subscribe to other factories' topics or publish to control topics without explicit authorization). Validate payloads and rate-limit at the broker.",
+        bn: "সেন্সর থেকে আসা MQTT ডেটা নিরাপদ রাখতে প্রথমেই সাধারণ পোর্ট (1883) বন্ধ করে TLS 1.3 (পোর্ট 8883) ও mTLS সার্টিফিকেট ব্যবহার করতে হবে। পাশাপাশি ব্রোকারে Topic-level ACL দিতে হবে—যাতে গাজীপুরের একটি গেটওয়ে শুধু নিজের ফ্যাক্টরির টপিকেই ডেটা পাঠাতে পারে, অন্য ফ্যাক্টরির ডেটা পড়তে বা কমান্ড পাঠাতে না পারে।"
+      },
+      {
+        id: 14,
+        category: "Zero-Trust & Architecture",
+        difficulty: "Architecture",
+        q: "What are the key security requirements of IEC 62443 for industrial control systems, and how does this design address them?",
+        a: "IEC 62443 focuses on Zones and Conduits, defense-in-depth, identification and authentication (FR1), use control (FR2), data confidentiality (FR4), and timely response to events (FR6). Our architecture maps directly: Zones/Conduits via WireGuard + VLAN segmentation, FR1 via Keycloak + SPIRE, FR2 via OPA, FR4 via mTLS/TLS 1.3, and FR6 via centralized audit logging.",
+        bn: "ইন্ডাস্ট্রিয়াল সিকিউরিটির আন্তর্জাতিক মানদণ্ড হলো IEC 62443। এটি মূলত নেটওয়ার্ককে ছোট ছোট Zone ও Conduit-এ ভাগ করা, সঠিক অথেনটিকেশন, ডেটা এনক্রিপশন এবং দ্রুত অডিট/মনিটরিংয়ের কথা বলে। আমাদের আর্কিটেকচারে WireGuard/VLAN দিয়ে Zone, Keycloak+SPIRE দিয়ে অথেনটিকেশন, OPA দিয়ে অ্যাক্সেস কন্ট্রোল এবং mTLS দিয়ে এনক্রিপশন নিশ্চিত করে সরাসরি IEC 62443 পূরণ করা হয়েছে।"
+      },
+      {
+        id: 15,
+        category: "Identity & Workload",
+        difficulty: "Deep Dive",
+        q: "What is Node Attestation and Workload Attestation in SPIRE, and why do both matter?",
+        a: "Node Attestation verifies the identity of the physical/virtual host or edge device (e.g., via TPM 2.0, AWS/GCP instance identity, or join tokens) before allowing a SPIRE Agent to join the trust domain. Workload Attestation verifies the specific process running on that node (e.g., Linux UID/PID, Docker/Kubernetes labels, binary hash) before issuing an SVID. Both are needed so a rogue process on a valid node—or a valid binary on a rogue node—cannot get credentials.",
+        bn: "SPIRE দুটি ধাপে যাচাই করে: প্রথমত Node Attestation—অর্থাৎ সার্ভার বা এজ ডিভাইসটি আসল কিনা (যেমন TPM চিপ বা ক্লাউড আইডেন্টিটি দিয়ে)। দ্বিতীয়ত Workload Attestation—অর্থাৎ ওই সার্ভারের ভেতরে ঠিক কোন প্রোগ্রাম বা কন্টেইনার চলছে (যেমন কন্টেইনার লেবেল বা Linux UID দিয়ে)। দুটিই জরুরি, কারণ আসল সার্ভারে কোনো ভাইরাস ঢুকলেও যেন সে সার্টিফিকেট না পায়, আবার নকল সার্ভারে আসল সফটওয়্যার চালালেও যেন অ্যাক্সেস না পায়।"
+      },
+      {
+        id: 16,
+        category: "Policy & Secrets",
+        difficulty: "Scenario",
+        q: "If a single edge node in Gazipur is physically stolen or compromised, how do you revoke its access and limit the blast radius?",
+        a: "First, revoke the node's SPIRE attestation entry and WireGuard public key from the control plane, and revoke any Step-CA/OpenBao tokens tied to it. Because SPIRE SVIDs are short-lived (e.g., 1 hour), the stolen node cannot renew its credentials. Second, because Gazipur uses micro-segmentation and least-privilege OPA policies, the node only had access to its specific local scope—not Delft HQ or other client factories.",
+        bn: "যদি গাজীপুরের কোনো এজ ডিভাইস চুরি বা হ্যাক হয়, তবে প্রথমেই কন্ট্রোল প্লেন থেকে তার WireGuard কী এবং SPIRE নোড এন্ট্রি বাতিল (Revoke) করে দিতে হবে। যেহেতু SVID সার্টিফিকেটগুলো মাত্র ১ ঘন্টার মতো অল্প সময়ের জন্য বৈধ থাকে, তাই চোর আর নতুন সার্টিফিকেট পাবে না। আর মাইক্রো-সেগমেন্টেশন থাকার কারণে ওই একটি ডিভাইস দিয়ে অন্য ফ্যাক্টরি বা Delft HQ-তে ঢোকা সম্ভব হবে না।"
+      },
+      {
+        id: 17,
+        category: "Scenario & Leadership",
+        difficulty: "Scenario",
+        q: "How would you handle a Discovery Phase (Weeks 1–2) before deploying this architecture to a real brownfield factory?",
+        a: "Never deploy Zero-Trust blindly on live production OT. In Weeks 1–2, I would inventory all assets and legacy PLC protocols, map existing north-south and east-west traffic flows (passive network tap/SPAN), identify latency and uptime constraints, verify regulatory/compliance scope (NIS2, IEC 62443), and start in 'audit/observe-only' mode with OPA and Envoy before switching to strict enforcement.",
+        bn: "চলমান ফ্যাক্টরিতে (Brownfield) হুট করে কড়া সিকিউরিটি বসালে উৎপাদন বন্ধ হয়ে যেতে পারে। তাই প্রথম ১–২ সপ্তাহ Discovery Phase-এ আমরা সব মেশিন ও প্রোটোকলের তালিকা করব, নেটওয়ার্কের ট্রাফিক কোথা থেকে কোথায় যায় তা প্যাসিভভাবে পর্যবেক্ষণ করব, এবং শুরুতে OPA/Envoy-কে 'Audit Mode'-এ (শুধু লগ করবে, ব্লক করবে না) চালাব। সব ঠিকঠাক নিশ্চিত হলে তবেই ব্লকিং বা Enforcement চালু করব।"
+      },
+      {
+        id: 18,
+        category: "Scenario & Leadership",
+        difficulty: "Scenario",
+        q: "What happens if OPA or Keycloak goes down? How do you prevent a security tool outage from causing a factory outage?",
+        a: "We design for high availability and graceful degradation. OPA runs locally as a sidecar/daemon at the edge with in-memory compiled policies, so it has no runtime dependency on Delft. Keycloak is clustered for human logins, while active machine-to-machine traffic relies on SPIRE SVIDs and cached verification keys. Furthermore, Envoy/OPA can be configured with health checks and tested failover behavior appropriate to the safety criticality of the OT zone.",
+        bn: "সিকিউরিটি টুল নষ্ট হলেই যদি পুরো ফ্যাক্টরি বন্ধ হয়ে যায়, তবে সেটি বড় ডিজাইন ত্রুটি। তাই আমাদের ডিজাইনে OPA চলে প্রতিটি এজের ভেতরে লোকালভাবে (মেমোরিতে পলিসি ক্যাশ করা থাকে), ফলে Delft-এর সাথে যোগাযোগ বিচ্ছিন্ন হলেও সমস্যা নেই। আর মেশিন-টু-মেশিন যোগাযোগ চলে SPIRE সার্টিফিকেট দিয়ে, তাই Keycloak সাময়িক ডাউন হলেও চলমান প্রোডাকশন থামবে না।"
+      },
+      {
+        id: 19,
+        category: "Policy & Secrets",
+        difficulty: "Deep Dive",
+        q: "How do you manage, test, and audit OPA Rego policies across multiple client factories without human error?",
+        a: "We treat policies as code (GitOps). All Rego files live in a version-controlled Git repository with mandatory peer review, automated unit tests (`opa test`), and CI/CD validation. Once merged, policy bundles are signed and distributed to edge OPA instances, which pull updates securely and emit decision logs to central observability for compliance auditing.",
+        bn: "একাধিক ফ্যাক্টরির নিরাপত্তা নিয়ম হাতে হাতে সার্ভারের ভেতর গিয়ে এডিট করলে ভুল হওয়ার ঝুঁকি থাকে। তাই আমরা 'Policy-as-Code' (GitOps) ব্যবহার করি। সব Rego পলিসি Git-এ থাকবে, পরিবর্তন করলে অটোমেটেড টেস্ট (`opa test`) ও পিয়ার রিভিউ পার হতে হবে। পাস করলে সাইন্ড (Signed) বান্ডেল হিসেবে এজ সার্ভারগুলোতে পৌঁছে যাবে এবং প্রতিটি অনুমতির লগ সেন্ট্রালে জমা হবে।"
+      },
+      {
+        id: 20,
+        category: "Scenario & Leadership",
+        difficulty: "Architecture",
+        q: "Why did you choose open-source components (Keycloak, SPIRE, OpenBao, Step-CA, OPA, Envoy, WireGuard) instead of a single proprietary vendor suite?",
+        a: "Open-source CNCF and Linux Foundation standards prevent vendor lock-in, allow full code auditability for critical industrial infrastructure, reduce licensing costs as we scale to new client factories, and run consistently across cloud (Delft) and resource-constrained edge hardware (Gazipur). Every component is battle-tested and interoperable via open standards like OIDC, SPIFFE, mTLS, and xDS.",
+        bn: "ইন্টারভিউয়ে প্রায়ই জানতে চাওয়া হয় কেন বড় কোনো পেইড ভেন্ডরের বদলে ওপেন-সোর্স ব্যবহার করা হলো। এর মূল কারণ ৪টি: (১) Vendor lock-in থাকে না—কোনো এক কোম্পানির ওপর নির্ভরশীল হতে হয় না, (২) গুরুত্বপূর্ণ ইন্ডাস্ট্রিয়াল সিস্টেমের কোড নিজেরা অডিট করা যায়, (৩) নতুন নতুন ফ্যাক্টরিতে স্কেল করার সময় লাইসেন্স খরচ আকাশচুম্বী হয় না, এবং (৪) ক্লাউড ও ছোট এজ হার্ডওয়্যার—সব জায়গায় একইভাবে চালানো যায়।"
+      }
+    ];
+
+    const CATEGORIES = [
+      "All",
+      "Zero-Trust & Architecture",
+      "Identity & Workload",
+      "Policy & Secrets",
+      "Network & OT Edge",
+      "Scenario & Leadership"
+    ];
+
+    const STORAGE_KEY = "smartavatar_prep_mastered_v1";
+    const THEME_KEY = "smartavatar_prep_theme";
+
+    let masteredSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activeCategory = "All";
+    let searchQuery = "";
+    let allExpanded = false;
+    let fontSizePx = 16;
+
+    const qaListEl = document.getElementById("qaList");
+    const filterPillsEl = document.getElementById("filterPills");
+    const searchInputEl = document.getElementById("searchInput");
+    const progressTextEl = document.getElementById("progressText");
+    const progressFillEl = document.getElementById("progressFill");
+    const btnToggleBangla = document.getElementById("btnToggleBangla");
+    const btnExpandAll = document.getElementById("btnExpandAll");
+    const btnTheme = document.getElementById("btnTheme");
+    const btnFontUp = document.getElementById("btnFontUp");
+    const btnFontDown = document.getElementById("btnFontDown");
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateProgress() {
+      const count = masteredSet.size;
+      const total = QUESTIONS.length;
+      progressTextEl.textContent = `${count} / ${total} Mastered`;
+      progressFillEl.style.width = `${Math.round((count / total) * 100)}%`;
+    }
+
+    function renderFilters() {
+      filterPillsEl.innerHTML = CATEGORIES.map((cat) => {
+        const count = cat === "All"
+          ? QUESTIONS.length
+          : QUESTIONS.filter((q) => q.category === cat).length;
+        const activeClass = cat === activeCategory ? "is-active" : "";
+        return `<button type="button" class="filter-pill ${activeClass}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
+      }).join("");
+
+      filterPillsEl.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderQuestions();
+        });
+      });
+    }
+
+    function getFilteredQuestions() {
+      const q = searchQuery.trim().toLowerCase();
+      return QUESTIONS.filter((item) => {
+        const catMatch = activeCategory === "All" || item.category === activeCategory;
+        if (!catMatch) return false;
+        if (!q) return true;
+        return (
+          item.q.toLowerCase().includes(q) ||
+          item.a.toLowerCase().includes(q) ||
+          item.bn.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderQuestions() {
+      const items = getFilteredQuestions();
+      if (items.length === 0) {
+        qaListEl.innerHTML = `<div class="empty-state">No matching interview questions found. Try clearing your search or selecting "All".</div>`;
+        return;
+      }
+
+      qaListEl.innerHTML = items.map((item) => {
+        const isMastered = masteredSet.has(item.id);
+        const openClass = allExpanded ? "is-open" : "";
+        const masteredClass = isMastered ? "is-mastered" : "";
+        return `
+          <article class="qa-card ${openClass} ${masteredClass}" data-id="${item.id}">
+            <div class="qa-head" role="button" tabindex="0" aria-expanded="${allExpanded}">
+              <div class="qa-head-left">
+                <div class="qa-meta-row">
+                  <span class="q-num">Q${String(item.id).padStart(2, "0")}</span>
+                  <span class="q-cat">${escapeHtml(item.category)}</span>
+                  <span class="q-diff">· ${escapeHtml(item.difficulty)}</span>
+                </div>
+                <h2 class="qa-question-text">${escapeHtml(item.q)}</h2>
+              </div>
+              <div class="qa-head-right">
+                <button type="button" class="master-btn ${isMastered ? "is-done" : ""}" data-master-id="${item.id}" title="Mark as mastered">
+                  ${isMastered ? "✓ Mastered" : "Mark Done"}
+                </button>
+                <span class="chevron">▾</span>
+              </div>
+            </div>
+            <div class="qa-body">
+              <div class="section-block answer-block">
+                <div class="block-label">English Answer</div>
+                <p class="block-text">${escapeHtml(item.a)}</p>
+              </div>
+              <div class="section-block bangla-block">
+                <div class="block-label">🇧🇩 বাংলা ব্যাখ্যা (Question &amp; Answer Explanation)</div>
+                <p class="block-text">${escapeHtml(item.bn)}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      qaListEl.querySelectorAll(".qa-head").forEach((head) => {
+        head.addEventListener("click", (e) => {
+          if (e.target.closest(".master-btn")) return;
+          const card = head.closest(".qa-card");
+          const isOpen = card.classList.toggle("is-open");
+          head.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+        head.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            head.click();
+          }
+        });
+      });
+
+      qaListEl.querySelectorAll(".master-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = Number(btn.dataset.masterId);
+          if (masteredSet.has(id)) {
+            masteredSet.delete(id);
+          } else {
+            masteredSet.add(id);
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredSet]));
+          updateProgress();
+          const card = btn.closest(".qa-card");
+          const done = masteredSet.has(id);
+          card.classList.toggle("is-mastered", done);
+          btn.classList.toggle("is-done", done);
+          btn.textContent = done ? "✓ Mastered" : "Mark Done";
+        });
+      });
+    }
+
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderQuestions();
+    });
+
+    btnToggleBangla.addEventListener("click", () => {
+      const hidden = document.body.classList.toggle("hide-bangla");
+      btnToggleBangla.classList.toggle("is-active", !hidden);
+    });
+
+    btnExpandAll.addEventListener("click", () => {
+      allExpanded = !allExpanded;
+      btnExpandAll.textContent = allExpanded ? "Collapse All" : "Expand All";
+      btnExpandAll.classList.toggle("is-active", allExpanded);
+      qaListEl.querySelectorAll(".qa-card").forEach((card) => {
+        card.classList.toggle("is-open", allExpanded);
+        const head = card.querySelector(".qa-head");
+        if (head) head.setAttribute("aria-expanded", allExpanded ? "true" : "false");
+      });
+    });
+
+    btnFontUp.addEventListener("click", () => {
+      fontSizePx = Math.min(21, fontSizePx + 1);
+      document.documentElement.style.setProperty("--base-size", `${fontSizePx}px`);
+    });
+
+    btnFontDown.addEventListener("click", () => {
+      fontSizePx = Math.max(13, fontSizePx - 1);
+      document.documentElement.style.setProperty("--base-size", `${fontSizePx}px`);
+    });
+
+    function applyTheme(dark) {
+      document.body.classList.toggle("is-dark", dark);
+      btnTheme.textContent = dark ? "☀️" : "🌙";
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+    }
+
+    btnTheme.addEventListener("click", () => {
+      applyTheme(!document.body.classList.contains("is-dark"));
+    });
+
+    if (localStorage.getItem(THEME_KEY) === "dark") {
+      applyTheme(true);
+    }
+
+    updateProgress();
+    renderFilters();
+    renderQuestions();
+  </script>
+</body>
+</html>
