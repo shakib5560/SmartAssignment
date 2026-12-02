@@ -25,6 +25,7 @@
   const btnFullscreen = document.getElementById('btnFullscreen');
 
   const counterEl = document.getElementById('slideCounter');
+  const btnGuideLink = document.getElementById('btnGuideLink');
   const progressEl = document.getElementById('progressFill');
   const overviewOverlay = document.getElementById('overviewOverlay');
   const overviewGrid = document.getElementById('overviewGrid');
@@ -92,6 +93,7 @@
 
     if (updateHash && !isEmbedded) {
       const targetHash = `#slide-${pad2(clamped + 1)}`;
+      if (btnGuideLink) btnGuideLink.href = `guide.html${targetHash}`;
       if (window.location.hash !== targetHash) {
         history.replaceState(null, '', targetHash);
       }
