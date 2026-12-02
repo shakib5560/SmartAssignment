@@ -550,7 +550,7 @@
     <section class="slide" id="slide-06" aria-label="Slide 6: Authentication vs. Authorization Architecture">
       <header class="slide-header">
         <div class="slide-header-left">
-          <div class="eyebrow"><span>06 / ACT II · AUTHENTICATION & AUTHORIZATION</span></div>
+          <div class="eyebrow"><span>06 / ACT II · AUTHENTICATION &amp; AUTHORIZATION</span></div>
           <h1 class="slide-title">Authentication vs. Authorization</h1>
           <p class="slide-subtitle">Clear separation between transport encryption, cryptographic identity proof, policy decisions, and enforcement</p>
         </div>
@@ -562,177 +562,169 @@
           <div class="slide-num-pill">06 / 15</div>
         </div>
       </header>
-      <div class="slide-body" style="gap:14px">
-        <div class="illus-frame" style="height:302px; padding:12px 16px">
-          <svg viewBox="0 0 1160 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-stage model: Transport Connectivity, Gate 1 Authentication, Gate 2 OPA Authorization, Gate 3 Envoy and Mosquitto Enforcement">
-            <defs>
-  <marker id="s06-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
-  </marker>
-  <marker id="s06-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
-  </marker>
-  <marker id="s06-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
-  </marker>
-  <marker id="s06-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
-  </marker>
-  <marker id="s06-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
-  </marker>
-  <marker id="s06-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
-  </marker>
-</defs>
+      <div class="slide-body" style="gap:8px; padding-top:10px; padding-bottom:6px;">
+        <div class="s06-stage">
+          <!-- Top 4-Stage Architectural Flow -->
+          <div class="s06-top-row">
+            <!-- Col 0: Transport Layer -->
+            <div class="s06-gate-card s06-gate-card--transport">
+              <div class="s06-gate-label" style="color:#737b84;">TRANSPORT LAYER</div>
+              <div class="s06-item-pill">
+                <svg class="s06-item-icon" viewBox="0 0 24 24" fill="none" stroke="#547a96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <div>
+                  <div class="s06-item-title">TLS 1.3 Web / API</div>
+                  <div class="s06-item-sub">Engineers &amp; external partners</div>
+                </div>
+              </div>
+              <div class="s06-item-pill" style="border-color:#9eb9cd;">
+                <img src="assets/logos/wireguard.svg" alt="" class="s06-item-icon">
+                <div>
+                  <div class="s06-item-title">WireGuard L3 Tunnel</div>
+                  <div class="s06-item-sub" style="color:#547a96;">Netherlands ↔ Gazipur, Bangladesh</div>
+                </div>
+              </div>
+              <div class="s06-item-pill">
+                <svg class="s06-item-icon" viewBox="0 0 24 24" fill="none" stroke="#20252b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></svg>
+                <div>
+                  <div class="s06-item-title">Isolated OT VLAN</div>
+                  <div class="s06-item-sub">MQTTS :8883 &amp; legacy adapters</div>
+                </div>
+              </div>
+              <div class="s06-gate-foot" style="color:#737b84;">PIPE ONLY · ZERO APP PRIVILEGE</div>
+            </div>
 
-            <!-- COL 0: TRANSPORT -->
-            <rect x="12" y="12" width="224" height="248" rx="3" fill="#F8F8F5" stroke="#C9CED3"/>
-            <text x="24" y="32" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#737B84">TRANSPORT LAYER</text>
+            <div class="s06-arrow-col">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 7h14M10 2l5 5-5 5" stroke="#547a96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
 
-            <rect x="24" y="46" width="200" height="54" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
-            <g transform="translate(34,56) scale(0.6667)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
-  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-  <path d="M2 12h20" /></g>
-            <text x="58" y="69" font-size="12" font-weight="600" fill="#20252B">TLS 1.3 Web / API</text>
-            <text x="34" y="88" font-size="10.5" fill="#737B84">Engineers &amp; external partners</text>
+            <!-- Col 1: Gate 1 Authentication -->
+            <div class="s06-gate-card s06-gate-card--authn">
+              <div class="s06-gate-label" style="color:#36566e;">GATE 1 · AUTHENTICATION ("WHO?")</div>
+              <div class="s06-item-pill" style="border-color:#9eb9cd;">
+                <img src="assets/logos/keycloak.svg" alt="" class="s06-item-icon">
+                <div>
+                  <div class="s06-item-title">Keycloak OIDC + MFA</div>
+                  <div class="s06-item-sub" style="color:#36566e;">Signed JWT (sub, org, roles, acr)</div>
+                </div>
+              </div>
+              <div class="s06-item-pill" style="border-color:#9eb9cd;">
+                <img src="assets/logos/spire.svg" alt="" class="s06-item-icon">
+                <div>
+                  <div class="s06-item-title">SPIRE X.509-SVID mTLS</div>
+                  <div class="s06-item-sub" style="color:#36566e;">spiffe://site/workload proof</div>
+                </div>
+              </div>
+              <div class="s06-item-pill s06-item-pill--warm">
+                <img src="assets/logos/smallstep.svg" alt="" class="s06-item-icon">
+                <div>
+                  <div class="s06-item-title">Step-CA X.509 / Adapter</div>
+                  <div class="s06-item-sub" style="color:#8a6116;">Device cert (CN) or adapter tag</div>
+                </div>
+              </div>
+              <div class="s06-gate-foot" style="color:#36566e;">CRYPTOGRAPHIC IDENTITY VERIFIED</div>
+            </div>
 
-            <rect x="24" y="112" width="200" height="54" rx="2" fill="#FFFFFF" stroke="#547A96"/>
-            <image href="assets/logos/wireguard.svg" x="34" y="121" width="16" height="16"/>
-            <text x="58" y="135" font-size="12" font-weight="600" fill="#20252B">WireGuard L3 Tunnel</text>
-            <text x="34" y="154" font-size="10.5" fill="#547A96">Netherlands ↔ Gazipur, Bangladesh</text>
+            <div class="s06-arrow-col">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 7h14M10 2l5 5-5 5" stroke="#547a96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
 
-            <rect x="24" y="178" width="200" height="54" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
-            <g transform="translate(34,188) scale(0.6667)" fill="none" stroke="#20252B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" />
-  <path d="M19.075 4.933a10 10 0 0 1 0 14.134" />
-  <path d="M4.925 19.067a10 10 0 0 1 0-14.134" />
-  <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />
-  <circle cx="12" cy="12" r="2" /></g>
-            <text x="58" y="201" font-size="12" font-weight="600" fill="#20252B">Isolated OT VLAN</text>
-            <text x="34" y="220" font-size="10.5" fill="#737B84">MQTTS :8883 &amp; legacy adapters</text>
+            <!-- Col 2: Gate 2 Authorization -->
+            <div class="s06-gate-card s06-gate-card--authz">
+              <div class="s06-gate-label" style="color:#8a6116;">GATE 2 · AUTHORIZATION ("WHAT?")</div>
+              <div class="s06-opa-box">
+                <div style="display:flex; align-items:center; gap:7px; margin-bottom:1px;">
+                  <img src="assets/logos/opa.svg" alt="" class="s06-item-icon">
+                  <div>
+                    <div class="s06-item-title">OPA Policy Engine (PDP)</div>
+                    <div class="s06-item-sub">Combines identity + Rego bundle rules:</div>
+                  </div>
+                </div>
+                <div class="s06-opa-rule">1. Role Check (RBAC) — Allowed action?</div>
+                <div class="s06-opa-rule">2. Scope (ABAC) — Site, tenant, device?</div>
+                <div class="s06-opa-rule">3. Mode — Online vs. bounded offline</div>
+                <div class="s06-opa-rule s06-opa-rule--warn">4. Freshness — not_after + clock + deny</div>
+              </div>
+              <div class="s06-gate-foot" style="color:#8a6116;">SIGNED CACHE ≠ UNCONDITIONAL TRUST</div>
+            </div>
 
-            <text x="124" y="250" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#737B84">PIPE ONLY · ZERO APP PRIVILEGE</text>
+            <div class="s06-arrow-col">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><path d="M1 7h14M10 2l5 5-5 5" stroke="#547a96" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
 
-            <!-- COL 1: GATE 1 AUTHENTICATION -->
-            <rect x="268" y="12" width="282" height="248" rx="3" fill="#DCE8EF" stroke="#547A96" stroke-width="1.4"/>
-            <text x="282" y="32" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#36566E">GATE 1 · AUTHENTICATION ("WHO?")</text>
+            <!-- Col 3: Gate 3 Enforce & Audit -->
+            <div class="s06-gate-card s06-gate-card--enforce">
+              <div class="s06-gate-label" style="color:#20252b;">GATE 3 · ENFORCE &amp; AUDIT</div>
+              <div class="s06-item-pill" style="flex-direction:column; align-items:flex-start; gap:2px; padding:6px 8px; background:#f8f8f5; border-color:#bfd2df;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <img src="assets/logos/envoy.svg" alt="" style="width:14px; height:14px;">
+                  <span class="s06-item-title">Envoy Proxy (PEP)</span>
+                </div>
+                <div style="font-size:9.5px; font-weight:600; color:#2c7a5b;">Allow → Scoped API / Twin</div>
+                <div style="font-size:9.5px; font-weight:600; color:#b54747;">Deny → HTTP 403 / Block</div>
+                <div style="font-size:8.8px; color:#737b84;">ext_authz fails closed on error</div>
+              </div>
+              <div class="s06-item-pill" style="flex-direction:column; align-items:flex-start; gap:2px; padding:6px 8px; background:#f8f8f5; border-color:#bfd2df;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <img src="assets/logos/mosquitto.svg" alt="" style="width:14px; height:14px;">
+                  <span class="s06-item-title">Mosquitto &amp; Audit</span>
+                </div>
+                <div style="font-size:9.5px; font-weight:600; color:#2c7a5b;">mTLS CN → Own topic ACL</div>
+                <div style="font-size:9.2px; color:#5a626b;">Drop cross-device / denied</div>
+                <div style="font-size:8.8px; color:#737b84;">Hash-chained audit → SIEM</div>
+              </div>
+              <div class="s06-gate-foot" style="color:#20252b;">FAIL-CLOSED · ZERO BYPASS</div>
+            </div>
+          </div>
 
-            <rect x="282" y="46" width="254" height="54" rx="2" fill="#FFFFFF" stroke="#547A96"/>
-            <image href="assets/logos/keycloak.svg" x="292" y="55" width="18" height="18"/>
-            <text x="318" y="69" font-size="12" font-weight="600" fill="#20252B">Keycloak OIDC + MFA</text>
-            <text x="292" y="88" font-size="10.2" fill="#36566E">Signed JWT (sub, org, roles, acr)</text>
-
-            <rect x="282" y="112" width="254" height="54" rx="2" fill="#FFFFFF" stroke="#547A96"/>
-            <image href="assets/logos/spire.svg" x="292" y="121" width="18" height="18"/>
-            <text x="318" y="135" font-size="12" font-weight="600" fill="#20252B">SPIRE X.509-SVID mTLS</text>
-            <text x="292" y="154" font-size="10.2" fill="#36566E">spiffe://site/workload proof</text>
-
-            <rect x="282" y="178" width="254" height="54" rx="2" fill="#FFFFFF" stroke="#F2D594"/>
-            <image href="assets/logos/smallstep.svg" x="292" y="187" width="18" height="18"/>
-            <text x="318" y="201" font-size="12" font-weight="600" fill="#20252B">Step-CA X.509 / Adapter</text>
-            <text x="292" y="220" font-size="10.2" fill="#8A6116">Device cert (CN) or adapter tag</text>
-
-            <text x="409" y="250" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#36566E">CRYPTOGRAPHIC IDENTITY VERIFIED</text>
-
-            <!-- COL 2: GATE 2 AUTHORIZATION -->
-            <rect x="582" y="12" width="288" height="248" rx="3" fill="#FEF7E6" stroke="#F2D594" stroke-width="1.5"/>
-            <text x="596" y="32" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#8A6116">GATE 2 · AUTHORIZATION ("WHAT?")</text>
-
-            <rect x="596" y="46" width="260" height="186" rx="2" fill="#FFFFFF" stroke="#F2D594"/>
-            <image href="assets/logos/opa.svg" x="610" y="58" width="22" height="22"/>
-            <text x="640" y="74" font-size="13.5" font-weight="600" fill="#20252B">OPA Policy Engine (PDP)</text>
-            <text x="610" y="96" font-size="10.5" fill="#737B84">Combines identity + Rego bundle rules:</text>
-
-            <rect x="610" y="106" width="232" height="26" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
-            <text x="620" y="123" font-size="10.5" font-weight="600" fill="#20252B">1. Role Check (RBAC) — Allowed action?</text>
-
-            <rect x="610" y="138" width="232" height="26" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
-            <text x="620" y="155" font-size="10.5" font-weight="600" fill="#20252B">2. Scope (ABAC) — Site, tenant, device?</text>
-
-            <rect x="610" y="170" width="232" height="26" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
-            <text x="620" y="187" font-size="10.2" font-weight="600" fill="#20252B">3. Mode — Online vs. Bounded Offline</text>
-
-            <rect x="610" y="202" width="232" height="24" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
-            <text x="620" y="218" font-size="10" font-weight="600" fill="#8A6116">4. Freshness — not_after + clock + deny</text>
-
-            <text x="726" y="250" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.2" font-weight="600" fill="#8A6116">SIGNED CACHE ≠ UNCONDITIONAL TRUST</text>
-
-            <!-- COL 3: GATE 3 ENFORCEMENT & AUDIT -->
-            <rect x="902" y="12" width="246" height="248" rx="3" fill="#FFFFFF" stroke="#20252B" stroke-width="1.4"/>
-            <text x="916" y="32" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#20252B">GATE 3 · ENFORCE &amp; AUDIT</text>
-
-            <rect x="916" y="46" width="218" height="86" rx="2" fill="#F8F8F5" stroke="#547A96"/>
-            <image href="assets/logos/envoy.svg" x="926" y="56" width="18" height="18"/>
-            <text x="952" y="70" font-size="12.5" font-weight="600" fill="#20252B">Envoy Proxy (PEP)</text>
-            <text x="926" y="89" font-size="10.8" font-weight="600" fill="#2C7A5B">Allow → Scoped API / Twin</text>
-            <text x="926" y="106" font-size="10.8" font-weight="600" fill="#B54747">Deny → HTTP 403 / Block</text>
-            <text x="926" y="122" font-size="10" fill="#737B84">ext_authz fails closed on error</text>
-
-            <rect x="916" y="144" width="218" height="88" rx="2" fill="#F8F8F5" stroke="#547A96"/>
-            <image href="assets/logos/mosquitto.svg" x="926" y="154" width="18" height="18"/>
-            <text x="952" y="168" font-size="12.5" font-weight="600" fill="#20252B">Mosquitto &amp; Audit</text>
-            <text x="926" y="187" font-size="10.8" font-weight="600" fill="#2C7A5B">mTLS CN → Own topic ACL</text>
-            <text x="926" y="204" font-size="10.5" fill="#5A626B">Drop cross-device / denied</text>
-            <text x="926" y="220" font-size="10" fill="#737B84">Hash-chained audit → SIEM</text>
-
-            <text x="1025" y="250" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#20252B">FAIL-CLOSED · ZERO BYPASS</text>
-
-            <!-- Connecting Arrows -->
-            <line x1="236" y1="73" x2="262" y2="73" stroke="#547A96" stroke-width="2" marker-end="url(#s06-blue)"/>
-            <line x1="236" y1="139" x2="262" y2="139" stroke="#547A96" stroke-width="2" marker-end="url(#s06-blue)"/>
-            <line x1="236" y1="205" x2="262" y2="205" stroke="#737B84" stroke-width="2" marker-end="url(#s06-grey)"/>
-
-            <line x1="550" y1="73" x2="576" y2="73" stroke="#547A96" stroke-width="2.2" marker-end="url(#s06-blue)"/>
-            <line x1="550" y1="139" x2="576" y2="139" stroke="#547A96" stroke-width="2.2" marker-end="url(#s06-blue)"/>
-            <line x1="550" y1="205" x2="576" y2="205" stroke="#B58119" stroke-width="2.2" marker-end="url(#s06-yellow)"/>
-
-            <line x1="870" y1="89" x2="896" y2="89" stroke="#20252B" stroke-width="2.2" marker-end="url(#s06-charcoal)"/>
-            <line x1="870" y1="188" x2="896" y2="188" stroke="#547A96" stroke-width="2.2" marker-end="url(#s06-blue)"/>
+          <!-- Connector Lines Linking Top Cards to Isometric Scene -->
+          <svg class="s06-connectors" viewBox="0 0 1184 415" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Transport -> Engineer Workstation -->
+            <polyline points="130,171 130,218 402,218 402,258" fill="none" stroke="#6d96b8" stroke-width="1.25"/>
+            <circle cx="402" cy="258" r="3" fill="#6d96b8"/>
+            <!-- Gate 1 -> Blue Shield Portal -->
+            <polyline points="424,171 424,202 512,202 512,228" fill="none" stroke="#547a96" stroke-width="1.35"/>
+            <circle cx="512" cy="228" r="3" fill="#547a96"/>
+            <!-- Gate 2 -> Policy Routing Junction -->
+            <polyline points="738,171 738,204 636,204 636,246" fill="none" stroke="#d4a43a" stroke-width="1.35"/>
+            <circle cx="636" cy="246" r="3" fill="#d4a43a"/>
+            <!-- Gate 3 -> Glass Server Pavilion -->
+            <polyline points="1056,171 1056,218 820,218 820,238" fill="none" stroke="#6d96b8" stroke-width="1.25"/>
+            <circle cx="820" cy="238" r="3" fill="#6d96b8"/>
           </svg>
+
+          <!-- Centered Seamless Isometric Illustration -->
+          <div class="s06-illus-wrap">
+            <img src="assets/illustrations/illus-06-authentication-authorization.jpg" alt="Isometric security flow from engineer workstation through identity portal and policy gate to protected Digital Twin server pavilion" class="s06-illus-img">
+          </div>
         </div>
 
-        <div class="illus-seamless" style="height:142px; flex-shrink:0; margin:2px 0;">
-          <img src="assets/illustrations/illus-06-authentication-authorization.jpg" alt="Engineer passing through encrypted transport, identity verification, and permission enforcement checkpoints" class="illus-img" style="max-height:100%; width:auto; object-fit:contain;">
+        <!-- Bottom 3 Principle Cards -->
+        <div class="s06-bottom-row">
+          <div class="s06-bottom-card" style="border:1px solid #bfd2df;">
+            <div class="panel-heading" style="margin-bottom:0;">
+              <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg> <span>1. Transport Is Not Trust</span></span>
+              <span class="chip chip-blue">LAYER SPLIT</span>
+            </div>
+            <p class="lead-line" style="font-size:10.8px; line-height:1.35;">Being inside the WireGuard tunnel or OT network grants <strong>zero application rights</strong>. Every request still passes both AuthN and AuthZ.</p>
+          </div>
+
+          <div class="s06-bottom-card" style="border:1px solid #f2d594;">
+            <div class="panel-heading" style="margin-bottom:0;">
+              <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg> <span>2. Portable AuthN Proofs</span></span>
+              <span class="chip chip-yellow">STATELESS CHECK</span>
+            </div>
+            <p class="lead-line" style="font-size:10.8px; line-height:1.35;">Signed Keycloak JWTs, SPIRE SVIDs, and Step-CA X.509 certs verify identity cryptographically without granting permissions.</p>
+          </div>
+
+          <div class="s06-bottom-card" style="border:1px solid #c9ced3;">
+            <div class="panel-heading" style="margin-bottom:0;">
+              <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> <span>3. Fail-Closed Policy PEPs</span></span>
+              <span class="chip">DEFAULT DENY</span>
+            </div>
+            <p class="lead-line" style="font-size:10.8px; line-height:1.35;">Envoy (<span class="mono-pill">ext_authz</span>) and Mosquitto (ACLs) sit directly in the traffic path. Missing claims, denylists, or expired <span class="mono-pill">not_after</span> fail closed.</p>
+          </div>
         </div>
-
-        <div class="grid-3" style="gap:10px; flex:1 1 auto; min-height:0;">
-          <div class="surface-blue col-stack" style="justify-content:space-between; gap:8px">
-            <div>
-              <div class="panel-heading">
-                <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1" />
-  <rect x="2" y="16" width="6" height="6" rx="1" />
-  <rect x="9" y="2" width="6" height="6" rx="1" />
-  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
-  <path d="M12 12V8" /></svg> <span>1. Transport Is Not Trust</span></span>
-                <span class="chip chip-blue">LAYER SPLIT</span>
-              </div>
-              <p class="lead-line" style="font-size:11.2px">Being inside the WireGuard tunnel or OT network grants <strong>zero application rights</strong>. Every request still passes both Authentication and Authorization.</p>
-            </div>
-          </div>
-
-          <div class="surface-yellow col-stack" style="justify-content:space-between; gap:8px">
-            <div>
-              <div class="panel-heading">
-                <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
-  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg> <span>2. Portable AuthN Proofs</span></span>
-                <span class="chip chip-yellow">STATELESS CHECK</span>
-              </div>
-              <p class="lead-line" style="font-size:11.2px">Signed Keycloak JWTs, SPIRE SVIDs, and Step-CA X.509 certs verify identity cryptographically (AuthN) without granting permissions—a valid cached cert still requires AuthZ.</p>
-            </div>
-          </div>
-
-          <div class="surface col-stack" style="justify-content:space-between; gap:8px; border-top:2px solid var(--ink-primary)">
-            <div>
-              <div class="panel-heading">
-                <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-  <path d="m9 12 2 2 4-4" /></svg> <span>3. Fail-Closed Policy PEPs</span></span>
-                <span class="chip">DEFAULT DENY</span>
-              </div>
-              <p class="lead-line" style="font-size:11.2px">Envoy (<span class="mono-pill">ext_authz</span>) and Mosquitto (ACLs) sit directly in the traffic path. Missing claims, denylisted certs, clock skew, or expired <span class="mono-pill">not_after</span> fail closed.</p>
-            </div>
-          </div>
-                          </div>
-</div>
+      </div>
       <footer class="slide-footer">
         <div>Zero-Trust rule: Transport proves connectivity; Keycloak/SPIRE/Step-CA prove identity (AuthN); OPA + Envoy/Mosquitto enforce permission (AuthZ).</div>
         <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
