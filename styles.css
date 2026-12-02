@@ -1207,7 +1207,7 @@ body {
 
 .s06-item-icon {
   width: 16px;
-  height: 16px;
+  height: 20px;
   flex-shrink: 0;
   object-fit: contain;
 }
@@ -1686,3 +1686,224 @@ body {
 .s07-code-box .kw { color: #79c0ff; font-weight: 600; }
 .s07-code-box .str { color: #f2cc60; }
 .s07-code-box .cm { color: #8b949e; }
+
+
+/* ==========================================================================
+   Slide 08: 5-Step Isometric Cards + WireGuard Tunnel Bar + 4 Tech Cards
+   ========================================================================== */
+.s08-flow-stage {
+  position: relative;
+  height: 326px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.s08-cards-grid {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 20px 1fr 20px 1fr 20px 1fr 20px 1fr;
+  align-items: stretch;
+}
+
+.s08-step-card {
+  border-radius: 10px;
+  padding: 12px 12px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(32, 37, 43, 0.04);
+  overflow: hidden;
+}
+
+.s08-step-card--grey { background: #f4f6f9; border: 1.2px solid #d5dde5; }
+.s08-step-card--blue { background: #e8f1f9; border: 1.2px solid #b5cfe5; }
+.s08-step-card--yellow { background: #fef6e4; border: 1.2px solid #edd08c; }
+
+.s08-step-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.15;
+}
+
+.s08-num-badge {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.s08-step-desc {
+  font-size: 10.2px;
+  line-height: 1.3;
+  color: #475569;
+  min-height: 28px;
+}
+
+.s08-step-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s08-card-art {
+  position: relative;
+  width: calc(100% - 10px);
+  margin: auto 5px 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.s08-card-art img {
+  position: absolute;
+  top: 50%;
+  width: 485%;
+  max-width: none;
+  height: auto;
+  transform: translateY(-49%);
+  filter: brightness(1.02) contrast(1.02);
+}
+
+.s08-card-art--1 img { left: -2.5%; }
+.s08-card-art--2 img { left: -97%; }
+.s08-card-art--3 img { left: -192%; }
+.s08-card-art--4 img { left: -287%; }
+.s08-card-art--5 img { left: -381.5%; }
+
+.s08-drops-row {
+  display: grid;
+  grid-template-columns: 1fr 20px 1fr 20px 1fr 20px 1fr 20px 1fr;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.s08-drop-line {
+  display: flex;
+  justify-content: center;
+}
+
+.s08-drop-line span {
+  width: 0;
+  height: 100%;
+  border-left: 1.5px dashed #94a3b8;
+}
+
+.s08-tunnel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.s08-site-pill {
+  background: #eef2f6;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 16px;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.s08-tunnel-bar {
+  flex: 1 1 auto;
+  height: 100%;
+  background: #172536;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(23, 37, 54, 0.14);
+}
+
+.s08-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.s08-tech-card {
+  background: #ffffff;
+  border: 1px solid #d5dde5;
+  border-radius: 10px;
+  padding: 12px 13px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 2px 6px rgba(32, 37, 43, 0.03);
+}
+
+.s08-tech-card--yellow {
+  background: #fefaf0;
+  border-color: #eed69c;
+}
+
+.s08-tech-card--purple {
+  background: #f8f6fc;
+  border-color: #dcd4ef;
+}
+
+.s08-tech-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.s08-tech-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.s08-tech-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 3px;
+}
+
+.s08-tech-desc {
+  font-size: 10.2px;
+  line-height: 1.35;
+  color: #475569;
+}
+
+.s08-tech-pill {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
