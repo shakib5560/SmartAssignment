@@ -1475,9 +1475,9 @@
     <section class="slide" id="slide-11" aria-label="Slide 11: Detect. Isolate. Recover.">
       <header class="slide-header">
         <div class="slide-header-left">
-          <div class="eyebrow"><span>11 / ACT IV · THREAT MODEL, MONITORING & RESPONSE</span></div>
+          <div class="eyebrow"><span>11 / ACT IV · THREAT MODEL, MONITORING &amp; RESPONSE</span></div>
           <h1 class="slide-title">Detect. Isolate. Recover.</h1>
-          <p class="slide-subtitle">Key industrial threat vectors mapped cleanly to Zero-Trust controls, telemetry, and incident response</p>
+          <p class="slide-subtitle">Key industrial threat vectors mapped clearly to Zero-Trust controls, telemetry, and incident response.</p>
         </div>
         <div class="slide-brand-lockup">
           <div class="brand-mark">
@@ -1487,223 +1487,198 @@
           <div class="slide-num-pill">11 / 15</div>
         </div>
       </header>
-      <div class="slide-body" style="gap:8px">
-        <div class="grid-40-60" style="gap:14px; flex:1 1 auto; min-height:0">
-          <!-- Left Column: Attack-Surface Trust Boundary + Audit Integrity Chain -->
-          <div class="col-stack" style="gap:8px; justify-content:space-between; min-height:0">
-            <div class="illus-frame" style="padding:7px 9px; flex:1 1 auto">
-              <svg viewBox="0 0 440 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trust boundary attack surface showing threat entry points T1 to T10 and independent PLC hardware safety boundary">
-                <defs>
-  <marker id="s11-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
-  </marker>
-  <marker id="s11-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
-  </marker>
-</defs>
-                <text x="6" y="13" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9" font-weight="700" fill="#B54747">ATTACK-SURFACE BOUNDARIES (T1–T10 ENTRY VECTORS)</text>
-
-                <!-- Zone 1: External / Cloud -->
-                <rect x="6" y="22" width="204" height="82" rx="2" fill="#DCE8EF" stroke="#547A96"/>
-                <text x="14" y="37" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8.5" font-weight="700" fill="#36566E">ZONE A · DELFT CLOUD + PARTNERS</text>
-                <text x="14" y="53" font-size="8.8" fill="#20252B">T3 Partner API · T10 Admin Creds</text>
-                <text x="14" y="67" font-size="8.8" fill="#20252B">T4 Workload RCE · T6 Priv Esc</text>
-                <text x="14" y="83" font-size="8.2" fill="#36566E">Guards: HW MFA, Envoy, OPA, SPIRE</text>
-
-                <!-- Zone 2: Partition / WAN -->
-                <rect x="224" y="22" width="210" height="82" rx="2" fill="#FEF7E6" stroke="#B58119"/>
-                <text x="232" y="37" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8.5" font-weight="700" fill="#8A6116">ZONE B · WAN &amp; EDGE GATEWAY</text>
-                <text x="232" y="53" font-size="8.8" fill="#20252B">T2 GW Root · T7 Bundle Tamper</text>
-                <text x="232" y="67" font-size="8.8" fill="#20252B">T8 Log Tamper · T9 WAN Partition</text>
-                <text x="232" y="83" font-size="8.2" fill="#8A6116">Guards: Secure Boot, TPM-LUKS, WAL</text>
-
-                <line x1="210" y1="63" x2="222" y2="63" stroke="#547A96" stroke-width="2" marker-end="url(#s11-blue)"/>
-
-                <!-- Zone 3: OT Floor -->
-                <rect x="6" y="114" width="216" height="62" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
-                <text x="14" y="129" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8.5" font-weight="700" fill="#20252B">ZONE C · OT FLOOR (VLAN)</text>
-                <text x="14" y="145" font-size="8.8" fill="#B54747">T1 Stolen Device Cert · T5 Topic Abuse</text>
-                <text x="14" y="161" font-size="8.2" fill="#5A626B">Guards: CN ACL, dynsec, CRL, assurance=low</text>
-
-                <!-- Zone 4: Hardware Safety Wall -->
-                <rect x="234" y="114" width="200" height="62" rx="2" fill="#FBF0F0" stroke="#B54747" stroke-width="1.5"/>
-                <text x="242" y="129" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8.5" font-weight="700" fill="#B54747">HARDWARE SAFETY BOUNDARY</text>
-                <text x="242" y="145" font-size="8.8" font-weight="600" fill="#20252B">Hardwired PLC Interlocks / E-Stop</text>
-                <text x="242" y="161" font-size="8.2" fill="#B54747">Software NEVER replaces safety</text>
-
-                <!-- Bottom note inside SVG -->
-                <rect x="6" y="184" width="428" height="40" rx="2" fill="#20252B"/>
-                <text x="16" y="200" font-size="8.8" font-weight="600" fill="#FDCB6E">Honest Security Posture:</text>
-                <text x="16" y="214" font-size="8.3" fill="#F8F8F5">Zero-Trust limits blast radius &amp; speeds detection; physical life-safety stays independent.</text>
-              </svg>
+      <div class="slide-body" style="gap:10px; padding-top:10px; padding-bottom:6px;">
+        <!-- Top Split: Attack Surface + Protected Facility Illustration | Threat Model & Controls Matrix -->
+        <div class="s11-top-grid">
+          <div class="s11-visual-stage">
+            <!-- Left Attack Surface Panel -->
+            <div class="s11-attack-card">
+              <div class="s11-attack-title">Attack Surface</div>
+              <div class="s11-attack-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 3a13 13 0 0 0 0 18 13 13 0 0 0 0-18"/><path d="M3 12h18"/></svg>
+                <span>External<br>(Internet)</span>
+              </div>
+              <div class="s11-attack-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.5 19H9a6 6 0 1 1 5.7-7.8A4.2 4.2 0 1 1 17.5 19Z"/></svg>
+                <span>Cloud Services</span>
+              </div>
+              <div class="s11-attack-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 12.5a9 9 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="18.5" r="1.2" fill="currentColor"/></svg>
+                <span>IoT Devices</span>
+              </div>
+              <div class="s11-attack-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M21 21v-2a3.5 3.5 0 0 0-2.5-3.3"/><path d="M16 3.5a3.5 3.5 0 0 1 0 6.8"/></svg>
+                <span>Internal Access</span>
+              </div>
             </div>
 
-            <!-- Audit Log Integrity 5-Stage Pipeline (Issue 3) -->
-            <div class="surface-blue" style="padding:7px 9px; flex-shrink:0">
-              <div class="split-card-head" style="margin-bottom:4px">
-                <span style="font-family:var(--font-mono); font-size:8.8px; font-weight:700; color:var(--accent-blue)">AUDIT LOG INTEGRITY (TAMPER-EVIDENT ≠ TAMPER-PROOF)</span>
-                <span class="chip chip-yellow" style="font-size:7.5px">TPM CHECKPOINTS</span>
-              </div>
-              <svg viewBox="0 0 432 54" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:48px; display:block" role="img" aria-label="Audit integrity pipeline: Local Audit Events to Hash Chain to Periodic Signed Checkpoints to Secure Off-Site Replication to Central Integrity Verification">
-                <defs>
-  <marker id="s11a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
-  </marker>
-</defs>
-                <rect x="1" y="4" width="76" height="46" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
-                <text x="39" y="20" text-anchor="middle" font-size="8.2" font-weight="700" fill="#20252B">1. Events</text>
-                <text x="39" y="34" text-anchor="middle" font-size="7.4" fill="#5A626B">seq + ts +</text>
-                <text x="39" y="44" text-anchor="middle" font-size="7.4" fill="#5A626B">payload</text>
+            <!-- Bracket Connector Merging into Defense Ring -->
+            <svg class="s11-bracket-svg" viewBox="0 0 36 220" fill="none" aria-hidden="true">
+              <path d="M 2 28 H 14 V 192 H 2" stroke="#94a3b8" stroke-width="1.4"/>
+              <path d="M 2 83 H 14 M 2 137 H 14" stroke="#94a3b8" stroke-width="1.4"/>
+              <path d="M 14 110 H 33" stroke="#547a96" stroke-width="1.6"/>
+              <path d="M 28 105 L 34 110 L 28 115" stroke="#547a96" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
 
-                <rect x="89" y="4" width="76" height="46" rx="2" fill="#FFFFFF" stroke="#547A96"/>
-                <text x="127" y="20" text-anchor="middle" font-size="8.2" font-weight="700" fill="#20252B">2. Hash Chain</text>
-                <text x="127" y="34" text-anchor="middle" font-size="7.4" fill="#5A626B">SHA-256</text>
-                <text x="127" y="44" text-anchor="middle" font-size="7.4" fill="#5A626B">linked log</text>
-
-                <rect x="177" y="4" width="80" height="46" rx="2" fill="#FEF7E6" stroke="#B58119"/>
-                <text x="217" y="20" text-anchor="middle" font-size="8.2" font-weight="700" fill="#8A6116">3. Checkpoints</text>
-                <text x="217" y="34" text-anchor="middle" font-size="7.4" fill="#20252B">TPM-signed</text>
-                <text x="217" y="44" text-anchor="middle" font-size="7.4" fill="#8A6116">periodic tip</text>
-
-                <rect x="269" y="4" width="76" height="46" rx="2" fill="#DCE8EF" stroke="#547A96"/>
-                <text x="307" y="20" text-anchor="middle" font-size="8.2" font-weight="700" fill="#36566E">4. Off-Site</text>
-                <text x="307" y="34" text-anchor="middle" font-size="7.4" fill="#20252B">WG + mTLS</text>
-                <text x="307" y="44" text-anchor="middle" font-size="7.4" fill="#36566E">WAL buffer</text>
-
-                <rect x="357" y="4" width="74" height="46" rx="2" fill="#20252B"/>
-                <text x="394" y="20" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FDCB6E">5. Verify</text>
-                <text x="394" y="34" text-anchor="middle" font-size="7.4" fill="#F8F8F5">Sig + seq</text>
-                <text x="394" y="44" text-anchor="middle" font-size="7.4" fill="#F8F8F5">gap detect</text>
-
-                <line x1="77" y1="27" x2="87" y2="27" stroke="#547A96" stroke-width="1.6" marker-end="url(#s11a-blue)"/>
-                <line x1="165" y1="27" x2="175" y2="27" stroke="#547A96" stroke-width="1.6" marker-end="url(#s11a-blue)"/>
-                <line x1="257" y1="27" x2="267" y2="27" stroke="#547A96" stroke-width="1.6" marker-end="url(#s11a-blue)"/>
-                <line x1="345" y1="27" x2="355" y2="27" stroke="#547A96" stroke-width="1.6" marker-end="url(#s11a-blue)"/>
+            <!-- Center Protected Industrial Facility + OPA & Zero-Trust Arc -->
+            <div class="s11-hub-wrap">
+              <svg class="s11-arc-svg" viewBox="0 0 420 340" fill="none" aria-hidden="true">
+                <ellipse cx="210" cy="170" rx="164" ry="136" stroke="#9eb9cd" stroke-width="1.6" stroke-dasharray="4,5"/>
               </svg>
-              <div style="font-size:8.6px; color:var(--ink-secondary); margin-top:4px; line-height:1.3">
-                <strong>Compromise Limit:</strong> Local hash chaining alone can be rewritten by <span class="mono-pill">root</span>. External checkpoints + TPM signing limit history forgery; un-synced events created after <span class="mono-pill">root</span> compromise remain exposed until replicated.
+
+              <div class="s11-opa-badge">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2L4 5v6.5c0 5.5 3.4 10 8 11.5 4.6-1.5 8-6 8-11.5V5l-8-3z" fill="#172536"/>
+                  <circle cx="12" cy="11.5" r="1.6" fill="#ffffff"/>
+                  <path d="M12 7.5v2.4M12 13.1v2.4M8.5 9.5l2 1.2M13.5 12.3l2 1.2M15.5 9.5l-2 1.2M10.5 12.3l-2 1.2" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <strong>OPA</strong>
+                  <span>Policy Engine</span>
+                </div>
+              </div>
+
+              <div class="s11-hub-img-wrap">
+                <img src="assets/illustrations/illus-11-threat-defense.jpg" alt="Defense-in-depth concentric Zero-Trust walls protecting industrial machinery and edge workloads" class="s11-hub-img">
+              </div>
+
+              <div class="s11-zt-badge">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2L4 5v6.5c0 5.5 3.4 10 8 11.5 4.6-1.5 8-6 8-11.5V5l-8-3z" fill="#2c7a5b"/>
+                  <path d="m8.8 12.2 2.2 2.2 4.4-4.4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                  <strong>Zero-Trust Controls</strong>
+                  <span>Verify · Enforce · Monitor</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: 10-Threat Structured Matrix -->
-          <div class="surface col-stack" style="padding:6px 9px; justify-content:space-between">
-            <table class="data-table compact" style="font-size:8.5px; line-height:1.18">
+          <!-- Top-Right Threat Model & Controls Matrix -->
+          <div class="s11-matrix-card">
+            <div class="s11-matrix-head">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+              <span>Threat Model &amp; Zero-Trust Controls Matrix (T1–T10)</span>
+            </div>
+            <table class="s11-matrix-table">
               <thead>
                 <tr>
-                  <th style="width:19%">Threat (Actor · Prereq)</th>
-                  <th style="width:18%">Asset &amp; Impact</th>
-                  <th style="width:24%">Preventive Control</th>
-                  <th style="width:23%">Detective &amp; Recovery</th>
-                  <th style="width:16%">Residual Risk</th>
+                  <th>Threat Vector</th>
+                  <th>Primary Control</th>
+                  <th>Detect &amp; Contain</th>
+                  <th>Residual Risk</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>T1 Stolen Device Cert</strong><br><span style="color:var(--ink-muted)">Insider/thief · key copy</span></td>
-                  <td>Device ID · Spoofed sensor data</td>
-                  <td>TPM keys, <span class="mono-pill">7d</span> cert, CN topic ACL</td>
-                  <td>Anomaly alert · <span class="mono-pill">dynsec</span> kill + CRL + re-enroll</td>
-                  <td>Offline CRL lag until <span class="mono-pill">site-op</span>/WAN</td>
+                  <td><div class="s11-vec-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a9 9 0 0 1 14 0"/><circle cx="12" cy="18" r="1.5"/></svg><span>T1/T5 Stolen Cert · Spoof</span></div></td>
+                  <td><span class="s10-pill s10-pill--green">mTLS + CN ACL</span></td>
+                  <td><span class="s10-pill s10-pill--blue">dynsec + CRL</span></td>
+                  <td><span class="s10-pill s10-pill--green">Low</span></td>
                 </tr>
                 <tr>
-                  <td><strong>T2 Compromised Gateway</strong><br><span style="color:var(--ink-muted)">Attacker · OS/app RCE</span></td>
-                  <td>WAL, OPA, OT path · Pivot/tamper</td>
-                  <td>Secure Boot, TPM-LUKS, <span class="mono-pill">nftables</span></td>
-                  <td>Wazuh FIM + SPIRE fail · <span class="mono-pill">wg set remove</span> + re-image</td>
-                  <td>Root alters pre-sync local state</td>
+                  <td><div class="s11-vec-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg><span>T2/T7 GW &amp; Bundle Tamper</span></div></td>
+                  <td><span class="s10-pill s10-pill--green">TPM-LUKS + Sig</span></td>
+                  <td><span class="s10-pill s10-pill--yellow">Wazuh FIM</span></td>
+                  <td><span class="s10-pill s10-pill--yellow">Medium</span></td>
                 </tr>
                 <tr>
-                  <td><strong>T3 Malicious Partner</strong><br><span style="color:var(--ink-muted)">Rogue partner · valid OIDC</span></td>
-                  <td>Twin APIs · Cross-tenant leak</td>
-                  <td>Keycloak <span class="mono-pill">exp</span>, Envoy <span class="mono-pill">tenant==org</span></td>
-                  <td>OpenSearch audit · Kill OIDC + OPA denylist</td>
-                  <td>Abuse within own read scope</td>
+                  <td><div class="s11-vec-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/></svg><span>T3/T4 Partner API · Svc RCE</span></div></td>
+                  <td><span class="s10-pill s10-pill--blue">SPIRE + Envoy</span></td>
+                  <td><span class="s10-pill s10-pill--blue">OPA Denylist</span></td>
+                  <td><span class="s10-pill s10-pill--green">Low</span></td>
                 </tr>
                 <tr>
-                  <td><strong>T4 Compromised Workload</strong><br><span style="color:var(--ink-muted)">Attacker · svc vuln</span></td>
-                  <td>Twin/Forwarder · Lateral access</td>
-                  <td>SPIRE SVID mTLS + Envoy <span class="mono-pill">ext_authz</span></td>
-                  <td>SPIRE/Wazuh alert · Revoke ID + redeploy</td>
-                  <td>Abuse inside workload's ACL</td>
+                  <td><div class="s11-vec-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>T6/T10 Priv Esc · Admin</span></div></td>
+                  <td><span class="s10-pill s10-pill--blue">HW MFA + 15m JWT</span></td>
+                  <td><span class="s10-pill s10-pill--red">Kill Session + CA</span></td>
+                  <td><span class="s10-pill s10-pill--yellow">Medium</span></td>
                 </tr>
                 <tr>
-                  <td><strong>T5 MQTT Topic Abuse</strong><br><span style="color:var(--ink-muted)">Rogue client · valid cert</span></td>
-                  <td>Mosquitto · Cross-sensor spoof</td>
-                  <td><span class="mono-pill">use_identity_as_username</span> + CN ACL</td>
-                  <td>ACL drop log · <span class="mono-pill">dynsec disableClient</span></td>
-                  <td>Flooding own allowed topic</td>
+                  <td><div class="s11-vec-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>T8 Audit Log Tamper</span></div></td>
+                  <td><span class="s10-pill s10-pill--blue">SHA-256 + TPM</span></td>
+                  <td><span class="s10-pill s10-pill--yellow">Seq-Gap Check</span></td>
+                  <td><span class="s10-pill s10-pill--green">Low</span></td>
                 </tr>
                 <tr>
-                  <td><strong>T6 Privilege Escalation</strong><br><span style="color:var(--ink-muted)">User/svc · RBAC flaw</span></td>
-                  <td>Admin/PLC · Unauth actuation</td>
-                  <td>OPA RBAC+ABAC, HW MFA, online cmd gate</td>
-                  <td>OPA decision log · Revoke role + <span class="mono-pill">opa test</span></td>
-                  <td>Policy bug (mitigated in CI)</td>
+                  <td><div class="s11-vec-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a6 6 0 1 1 5.7-7.8"/></svg><span>T9 24h WAN Partition</span></div></td>
+                  <td><span class="s10-pill s10-pill--blue">WAL + 72h SVID</span></td>
+                  <td><span class="s10-pill s10-pill--yellow">48h Bundle TTL</span></td>
+                  <td><span class="s10-pill s10-pill--yellow">Bounded</span></td>
                 </tr>
                 <tr>
-                  <td><strong>T7 Policy Bundle Tamper</strong><br><span style="color:var(--ink-muted)">MitM/disk · file edit</span></td>
-                  <td>Edge OPA · Weakened auth</td>
-                  <td>Signed <span class="mono-pill">.signatures.json</span> + <span class="mono-pill">not_after</span> + LUKS</td>
-                  <td>Sig fail-closed + FIM · Pull signed bundle</td>
-                  <td>RTC tamper (monotonic check)</td>
-                </tr>
-                <tr>
-                  <td><strong>T8 Audit Log Manipulation</strong><br><span style="color:var(--ink-muted)">Root attacker · host control</span></td>
-                  <td>Local audit · Hide intrusion</td>
-                  <td>SHA-256 chain + TPM-signed checkpoints</td>
-                  <td>Central sig &amp; seq-gap check · Freeze &amp; rebuild</td>
-                  <td>Pre-sync window on root box</td>
-                </tr>
-                <tr>
-                  <td><strong>T9 Network Partition</strong><br><span style="color:var(--ink-muted)">Fiber/ISP cut · WAN down</span></td>
-                  <td>Delft↔Edge · Data/auth stall</td>
-                  <td>SQLCipher WAL + 72h SVID + 48h OPA</td>
-                  <td>Tunnel/WAL alerts · Priority backfill + NTP</td>
-                  <td>&gt;36–48h outage fails closed</td>
-                </tr>
-                <tr>
-                  <td><strong>T10 Compromised Admin</strong><br><span style="color:var(--ink-muted)">Phisher · stolen creds</span></td>
-                  <td>Keycloak/PKI · Global breach</td>
-                  <td>HW FIDO2 MFA + <span class="mono-pill">15m</span> JWT + Offline Root</td>
-                  <td>Auth/PKI alerts · Kill session + rotate Int. CA</td>
-                  <td>Actions inside <span class="mono-pill">15m</span> window</td>
+                  <td><div class="s11-vec-cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 5v6.5c0 5.5 3.4 10 8 11.5 4.6-1.5 8-6 8-11.5V5l-8-3z"/></svg><span>PLC Safety Boundary</span></div></td>
+                  <td><span class="s10-pill s10-pill--red">Hardwired E-Stop</span></td>
+                  <td><span class="s10-pill s10-pill--green">Independent OT</span></td>
+                  <td><span class="s10-pill s10-pill--green">Isolated</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="grid-2" style="gap:14px; flex-shrink:0">
-          <div class="surface-blue" style="padding:7px 12px; display:flex; align-items:center; gap:9px">
-            <img src="assets/logos/prometheus.svg" alt="Prometheus" class="tech-logo-sm">
-            <img src="assets/logos/grafana.svg" alt="Grafana OSS" class="tech-logo-sm">
-            <img src="assets/logos/wazuh.svg" alt="Wazuh" class="tech-logo-sm">
-            <img src="assets/logos/opensearch.svg" alt="OpenSearch" class="tech-logo-sm">
-            <div>
-              <div style="font-size:11px; font-weight:600; color:var(--ink-primary)">Observability — Prometheus, Grafana OSS, Wazuh &amp; OpenSearch</div>
-              <div style="font-size:9.5px; color:var(--ink-secondary)">Tracks auth failures, cert TTLs, WAL depth, FIM alerts, checkpoint sigs &amp; seq gaps.</div>
-            </div>
+        <!-- Bottom Incident Response Flow -->
+        <div class="s11-ir-wrap">
+          <div class="s11-ir-tab">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2.2"><path d="M12 2L4 5v6.5c0 5.5 3.4 10 8 11.5 4.6-1.5 8-6 8-11.5V5l-8-3z"/><path d="M12 8v4M12 16h.01"/></svg>
+            <span>Incident Response Flow</span>
           </div>
+          <div class="s11-ir-box">
+            <div class="s11-ir-step">
+              <div class="s11-ir-head"><span class="s11-ir-num">1</span><span>Detect</span></div>
+              <div class="s11-ir-sub">Alerts &amp; Anomalies (Wazuh / SIEM)</div>
+              <svg width="26" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m6 11 3-3 3 3 5-5"/></svg>
+            </div>
 
-          <div class="surface" style="padding:7px 12px; display:flex; align-items:center; justify-content:space-between; gap:6px">
-            <div class="chip chip-blue">1. DETECT</div>
-            <span style="color:var(--ink-muted)">→</span>
-            <div class="chip chip-yellow">2. CONTAIN (dynsec / WG)</div>
-            <span style="color:var(--ink-muted)">→</span>
-            <div class="chip chip-red">3. REVOKE PKI</div>
-            <span style="color:var(--ink-muted)">→</span>
-            <div class="chip chip-green">4. RE-ATTEST</div>
+            <div class="s11-ir-arrow">
+              <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="#475569" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+
+            <div class="s11-ir-step">
+              <div class="s11-ir-head"><span class="s11-ir-num">2</span><span>Isolate</span></div>
+              <div class="s11-ir-sub">Contain the Threat (dynsec / WG)</div>
+              <svg width="26" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="1.8"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/><circle cx="7" cy="6" r=".8" fill="#1e293b"/><circle cx="7" cy="12" r=".8" fill="#1e293b"/><circle cx="7" cy="18" r=".8" fill="#1e293b"/></svg>
+            </div>
+
+            <div class="s11-ir-arrow">
+              <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="#475569" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+
+            <div class="s11-ir-step">
+              <div class="s11-ir-head"><span class="s11-ir-num">3</span><span>Investigate</span></div>
+              <div class="s11-ir-sub">Analyze &amp; Revoke (CRL + OPA)</div>
+              <svg width="26" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            </div>
+
+            <div class="s11-ir-arrow">
+              <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="#475569" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+
+            <div class="s11-ir-step">
+              <div class="s11-ir-head"><span class="s11-ir-num">4</span><span>Recover</span></div>
+              <div class="s11-ir-sub">Restore Services &amp; Re-provision</div>
+              <svg width="26" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            </div>
+
+            <div class="s11-ir-arrow">
+              <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h10M7 2l4 4-4 4" stroke="#475569" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+
+            <div class="s11-ir-step">
+              <div class="s11-ir-head"><span class="s11-ir-num">5</span><span>Reconcile</span></div>
+              <div class="s11-ir-sub">Sync &amp; Audit (TPM Checkpoints)</div>
+              <svg width="26" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="1.8"><rect x="4" y="3" width="14" height="18" rx="2"/><path d="M8 7h6M8 11h6M8 15h3"/><circle cx="17.5" cy="17.5" r="4" fill="#172536" stroke="#172536"/><path d="m15.8 17.5 1.2 1.2 2.2-2.2" stroke="#ffffff" stroke-width="1.6"/></svg>
+            </div>
           </div>
         </div>
       </div>
       <footer class="slide-footer">
-        <div>Hash chaining provides tamper evidence—not prevention against root. TPM-signed checkpoints, off-site SIEM &amp; PLC interlocks bound residual risk.</div>
+        <div>Comprehensive threat detection across IT/OT landscape: Prometheus, Grafana OSS, Wazuh &amp; OpenSearch verify controls while hardwired PLC safety stays independent.</div>
         <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
       </footer>
       <aside class="speaker-notes">
-        <p><strong>Time target: ~2.0 min.</strong> Slide 11 covers ten concrete threat vectors with actor, prerequisite, asset, impact, preventive, detective, recovery, and residual risk—paired with our hardware PLC safety boundary and honest audit integrity architecture.</p>
-        <p>Notice the audit integrity distinction: a local SHA-256 hash chain alone does not stop a privileged root attacker from rewriting unsynced records and recomputing hashes. Therefore, we pair sequence-numbered hash chains with periodic TPM-backed signed checkpoints replicated to OpenSearch, enabling central signature verification and sequence-gap detection—while candidly acknowledging that events occurring on a root-compromised box prior to off-site sync remain at risk.</p>
+        <p><strong>Time target: ~2.0 min.</strong> Slide 11 presents our full 10-threat model and honest security posture. Every threat vector—from stolen device certificates (T1) and gateway root compromise (T2) to partner API misuse (T3), MQTT topic spoofing (T5), policy bundle tampering (T7), audit log manipulation (T8), and admin credential compromise (T10)—is mapped to primary controls, detection signals, containment actions, and residual risk. Notice two critical principles: first, audit integrity relies on tamper-evident SHA-256 hash chaining plus periodic TPM-signed checkpoints replicated off-site, never falsely claiming tamper-proof local storage if root is lost. Second, Zero-Trust software limits blast radius and speeds containment, while physical life-safety remains isolated in hardwired PLC interlocks and E-stops.</p>
       </aside>
     </section>
 
