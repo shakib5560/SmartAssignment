@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartAvatar B.V. — Zero-Trust Industrial Architecture</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="deck-shell" id="deckShell">
+    <main class="stage" id="stage" aria-label="Architecture Presentation Canvas">
+      <div class="deck-viewport" id="deckViewport">
+    <section class="slide is-active" id="slide-01" aria-label="Slide 1: Zero-Trust Industrial Architecture">
+      <div class="slide-body" style="padding:8px 0 4px 0; justify-content:space-between; gap:8px">
+        <div style="display:flex; align-items:center; justify-content:space-between">
+          <div style="display:flex; align-items:center; gap:10px">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." style="width:32px; height:32px; object-fit:contain; mix-blend-mode:multiply">
+            <div>
+              <div style="font-size:13px; font-weight:600; color:var(--ink-primary); letter-spacing:-0.01em">SmartAvatar B.V.</div>
+              <div style="font-family:var(--font-mono); font-size:9.5px; color:var(--accent-blue); letter-spacing:0.08em; text-transform:uppercase">Zero-Trust Architecture · Delft, Netherlands × Gazipur, Bangladesh × Partners</div>
+            </div>
+          </div>
+          <div class="slide-num-pill">01 / 15</div>
+        </div>
+
+        <div style="text-align:center; max-width:880px; margin:0 auto">
+          <h1 class="slide-title" style="margin:0 0 8px 0; font-size:38px; font-weight:600; letter-spacing:-0.03em; line-height:1.1">Zero-Trust Industrial Architecture</h1>
+          <p style="margin:0; font-size:15.5px; font-weight:400; color:var(--ink-secondary); line-height:1.45">Connecting people, workloads, partner ecosystems and industrial systems through continuous trust.</p>
+        </div>
+
+        <div class="illus-seamless" style="flex:1 1 auto; display:flex; align-items:center; justify-content:center">
+          <div style="position:relative; height:100%; max-height:445px; aspect-ratio:1376/768">
+            <img src="assets/illustrations/illus-01-vision.jpg" alt="Netherlands Control Plane, Gazipur, Bangladesh Edge, Partner Ecosystem and Industrial Systems linked by Continuous Trust" class="illus-img" style="width:100%; height:100%">
+            <svg class="svg-overlay" viewBox="0 0 1376 768" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="108" y="108" width="232" height="48" rx="2" fill="#FFFFFF" stroke="#F2D594" stroke-width="1.4"/>
+              <text x="224" y="129" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="13.5" font-weight="600" fill="#8A6116">PARTNER ECOSYSTEM</text>
+              <text x="224" y="147" text-anchor="middle" font-size="11.5" fill="#737B84">Federated OIDC / SAML · Scoped APIs</text>
+
+              <rect x="1036" y="108" width="232" height="48" rx="2" fill="#FFFFFF" stroke="#C9CED3" stroke-width="1.4"/>
+              <text x="1152" y="129" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="13.5" font-weight="600" fill="#20252B">INDUSTRIAL SYSTEMS</text>
+              <text x="1152" y="147" text-anchor="middle" font-size="11.5" fill="#737B84">Client Factories, PLCs &amp; OT Assets</text>
+
+              <rect x="578" y="472" width="220" height="34" rx="2" fill="#FEF7E6" stroke="#F2D594" stroke-width="1.4"/>
+              <text x="688" y="494" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="13" font-weight="600" fill="#8A6116">CONTINUOUS TRUST</text>
+
+              <rect x="162" y="624" width="276" height="46" rx="2" fill="#FFFFFF" stroke="#BFD2DF" stroke-width="1.4"/>
+              <text x="300" y="644" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="12.5" font-weight="600" fill="#547A96">DELFT, NETHERLANDS CONTROL PLANE</text>
+              <text x="300" y="661" text-anchor="middle" font-size="11.5" fill="#737B84">Central IAM, PKI, OPA &amp; Twin Core</text>
+
+              <rect x="954" y="624" width="264" height="46" rx="2" fill="#FFFFFF" stroke="#C9CED3" stroke-width="1.4"/>
+              <text x="1086" y="644" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="13.5" font-weight="600" fill="#20252B">GAZIPUR, BANGLADESH EDGE TESTBED</text>
+              <text x="1086" y="661" text-anchor="middle" font-size="11.5" fill="#737B84">Local Gateway &amp; Autonomous OT Lab</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Proposed pilot blueprint · Delft, Netherlands HQ &amp; Gazipur, Bangladesh Lab connected with partner ecosystems and industrial systems.</div>
+        <div class="footer-mono">01 / 15 · The Vision</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.0 min.</strong> Welcome. Today I will present an implementable, open-source Zero-Trust security architecture for SmartAvatar B.V.'s Digital Twin and IoT ecosystem.</p>
+        <p>As illustrated here, our architecture unifies four connected environments through one continuous trust hub: the Delft, Netherlands Central Control Plane for governance, the Gazipur, Bangladesh Edge for autonomous local OT operations, the Partner Ecosystem via federated OIDC/SAML access, and broader Industrial Systems across client factories—all without ripping and replacing existing infrastructure.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-02" aria-label="Slide 2: One Architecture. Two Environments.">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>02 / ACT I · ARCHITECTURE TOPOLOGY</span></div>
+          <h1 class="slide-title">One Architecture. Two Environments.</h1>
+          <p class="slide-subtitle">Unifying central governance in the Netherlands with resilient local operations in Gazipur, Bangladesh</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">02 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body" style="gap:12px">
+        <div class="illus-seamless fill-h" style="flex:1 1 auto">
+          <div style="position:relative; height:100%; max-height:455px; aspect-ratio:1376/768">
+            <img src="assets/illustrations/illus-02-two-envs.jpg" alt="Two-environment architecture connecting Netherlands Control Plane and Gazipur, Bangladesh Edge" class="illus-img" style="width:100%; height:100%">
+            <svg class="svg-overlay" viewBox="0 0 1376 768" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+  <marker id="s02-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s02-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s02-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s02-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s02-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s02-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+              <rect x="110" y="34" width="440" height="58" rx="2" fill="#FFFFFF" stroke="#BFD2DF" stroke-width="1.5"/>
+              <text x="130" y="59" font-size="18" font-weight="600" fill="#20252B">Delft, Netherlands — Control Plane</text>
+              <text x="130" y="80" font-size="14" fill="#547A96">Central IAM, PKI, OPA policy, Partner API &amp; Twin core</text>
+
+              <rect x="826" y="34" width="440" height="58" rx="2" fill="#FFFFFF" stroke="#C9CED3" stroke-width="1.5"/>
+              <text x="846" y="59" font-size="18" font-weight="600" fill="#20252B">Gazipur, Bangladesh — Edge</text>
+              <text x="846" y="80" font-size="14" fill="#737B84">Local industrial gateway, broker &amp; autonomous OT lab</text>
+
+              <line x1="560" y1="362" x2="808" y2="362" stroke="#547A96" stroke-width="4" marker-start="url(#s02-blue)" marker-end="url(#s02-blue)"/>
+              <line x1="560" y1="398" x2="808" y2="398" stroke="#B58119" stroke-width="2.5" stroke-dasharray="8,5" marker-end="url(#s02-yellow)"/>
+
+              <rect x="576" y="294" width="224" height="50" rx="2" fill="#DCE8EF" stroke="#547A96" stroke-width="1.5"/>
+              <g transform="translate(590,307) scale(0.9167)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></g>
+              <text x="622" y="317" font-size="14" font-weight="700" fill="#20252B">WireGuard + mTLS</text>
+              <text x="622" y="335" font-size="12" fill="#547A96">Encrypted site connectivity</text>
+
+              <rect x="588" y="416" width="200" height="32" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
+              <text x="688" y="437" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="12" font-weight="600" fill="#8A6116">Policy &amp; Telemetry Sync</text>
+
+              <rect x="130" y="654" width="400" height="58" rx="2" fill="#FFFFFF" stroke="#E2E4E6"/>
+              <g transform="translate(148,672) scale(0.8333)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></g>
+              <text x="178" y="679" font-size="15" font-weight="600" fill="#20252B">Central Identity &amp; Policy</text>
+              <text x="178" y="699" font-size="13" fill="#737B84">Governs humans, partners, workloads &amp; RBAC rules</text>
+
+              <rect x="558" y="654" width="260" height="58" rx="2" fill="#FFFFFF" stroke="#E2E4E6"/>
+              <g transform="translate(574,672) scale(0.8333)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" /></g>
+              <text x="602" y="679" font-size="15" font-weight="600" fill="#20252B">Secure Site Connectivity</text>
+              <text x="602" y="699" font-size="13" fill="#737B84">Encrypted tunnel + verified peers</text>
+
+              <rect x="846" y="654" width="400" height="58" rx="2" fill="#FFFFFF" stroke="#E2E4E6"/>
+              <g transform="translate(864,672) scale(0.8333)" fill="none" stroke="#20252B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16h.01" />
+  <path d="M16 16h.01" />
+  <path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" />
+  <path d="M8 16h.01" /></g>
+              <text x="894" y="679" font-size="15" font-weight="600" fill="#20252B">Local Industrial Operations</text>
+              <text x="894" y="699" font-size="13" fill="#737B84">Gateway, local broker, sensors, HVAC &amp; PLCs</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>One unified security pattern scales from the Delft, Netherlands–Gazipur, Bangladesh pilot to future client factories and partner platforms.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.3 min.</strong> Slide 2 sets the geographic boundary: the Netherlands holds the central control plane (human and partner IAM, PKI, OPA policy, and Digital Twin core), while Gazipur, Bangladesh runs the physical edge testbed.</p>
+        <p>WireGuard provides encrypted site-to-site transport, while mutual TLS authenticates communicating services across that link.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-03" aria-label="Slide 3: Establishing a Central Trust Layer">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>03 / ACT I · DELFT, NETHERLANDS CONTROL PLANE</span></div>
+          <h1 class="slide-title">Establishing a Central Trust Layer</h1>
+          <p class="slide-subtitle">Grouped cloud capabilities governing identity, secrets, policy, Digital Twin state and observability</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">03 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body" style="gap:10px">
+        <div class="illus-frame fill-h" style="padding:12px">
+          <svg viewBox="0 0 1160 465" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Layered Central Control Plane Architecture in the Netherlands">
+            <defs>
+  <marker id="s03-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s03-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s03-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s03-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s03-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s03-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+            <rect x="14" y="10" width="1132" height="445" rx="4" fill="#F8F8F5" stroke="#BFD2DF" stroke-width="1.6" stroke-dasharray="6,4"/>
+            <g transform="translate(30,22) scale(0.8333)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></g>
+            <text x="58" y="37" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="11.5" font-weight="600" fill="#547A96">DELFT, NETHERLANDS CONTROL PLANE [TRUST BOUNDARY · PROPOSED CLOUD]</text>
+
+            <text x="32" y="70" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#737B84">LAYER 01 · IDENTITY, PKI &amp; SECRETS FOUNDATION</text>
+
+            <rect x="32" y="82" width="256" height="106" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+            <rect x="32" y="82" width="256" height="4" fill="#547A96"/>
+            <image href="assets/logos/keycloak.svg" x="48" y="98" width="24" height="24"/>
+            <text x="82" y="114" font-size="13.5" font-weight="600" fill="#20252B">Human &amp; Partner IAM</text>
+            <text x="48" y="138" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="11" font-weight="600" fill="#547A96">Keycloak</text>
+            <text x="48" y="156" font-size="11" fill="#737B84">SSO · OIDC / SAML Federation</text>
+            <text x="48" y="173" font-size="11" fill="#737B84">MFA &amp; RBAC for staff &amp; partners</text>
+
+            <rect x="312" y="82" width="256" height="106" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+            <rect x="312" y="82" width="256" height="4" fill="#547A96"/>
+            <image href="assets/logos/spire.svg" x="328" y="98" width="24" height="24"/>
+            <text x="362" y="114" font-size="13.5" font-weight="600" fill="#20252B">Workload Identity</text>
+            <text x="328" y="138" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="11" font-weight="600" fill="#547A96">SPIRE / SPIFFE</text>
+            <text x="328" y="156" font-size="11" fill="#737B84">Automated workload &amp; GW attest</text>
+            <text x="328" y="173" font-size="11" fill="#737B84">Short-lived X.509-SVID rotation</text>
+
+            <rect x="592" y="82" width="256" height="106" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+            <rect x="592" y="82" width="256" height="4" fill="#FDCB6E"/>
+            <image href="assets/logos/smallstep.svg" x="608" y="98" width="24" height="24"/>
+            <text x="642" y="114" font-size="13.5" font-weight="600" fill="#20252B">Device PKI</text>
+            <text x="608" y="138" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="11" font-weight="600" fill="#8A6116">Smallstep Step-CA</text>
+            <text x="608" y="156" font-size="11" fill="#737B84">Device X.509 issuance (ACME/RA)</text>
+            <text x="608" y="173" font-size="11" fill="#737B84">Certificate lifecycle &amp; CRLs</text>
+
+            <rect x="872" y="82" width="256" height="106" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+            <rect x="872" y="82" width="256" height="4" fill="#FDCB6E"/>
+            <image href="assets/logos/openbao.svg" x="888" y="98" width="24" height="24"/>
+            <text x="922" y="114" font-size="13.5" font-weight="600" fill="#20252B">Secrets Management</text>
+            <text x="888" y="138" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="11" font-weight="600" fill="#8A6116">OpenBao</text>
+            <text x="888" y="156" font-size="11" fill="#737B84">Auto-unseal (KMS) &amp; key custody</text>
+            <text x="888" y="173" font-size="11" fill="#737B84">Root/Int. CA &amp; OPA signing keys</text>
+
+            <line x1="160" y1="188" x2="160" y2="225" stroke="#547A96" stroke-width="2" marker-end="url(#s03-blue)"/>
+            <line x1="440" y1="188" x2="440" y2="225" stroke="#547A96" stroke-width="2" marker-end="url(#s03-blue)"/>
+            <line x1="720" y1="188" x2="720" y2="225" stroke="#B58119" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#s03-yellow)"/>
+            <line x1="1000" y1="188" x2="1000" y2="225" stroke="#B58119" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#s03-yellow)"/>
+
+            <text x="32" y="218" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#737B84">LAYER 02 · POLICY GOVERNANCE &amp; ENFORCEMENT</text>
+
+            <rect x="32" y="230" width="700" height="84" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
+            <image href="assets/logos/opa.svg" x="50" y="252" width="32" height="32"/>
+            <text x="96" y="264" font-size="14" font-weight="600" fill="#20252B">Central Authorization &amp; Policy Hub — Open Policy Agent (OPA)</text>
+            <text x="96" y="284" font-size="11.5" fill="#5A626B">Declarative Rego RBAC + ABAC policies · Compiles &amp; signs bundles pushed to Envoy &amp; edge gateways</text>
+            <text x="96" y="301" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" fill="#8A6116">Continuous role, tenant, site, device &amp; TTL verification</text>
+
+            <rect x="752" y="230" width="376" height="84" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+            <image href="assets/logos/envoy.svg" x="770" y="254" width="28" height="28"/>
+            <text x="812" y="264" font-size="13.5" font-weight="600" fill="#20252B">Cloud Ingress &amp; Tunnel</text>
+            <text x="812" y="284" font-size="11.5" fill="#36566E">Envoy Proxy (mTLS + ext_authz)</text>
+            <text x="812" y="301" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" fill="#547A96">WireGuard Peer Hub → Edge Sites</text>
+
+            <line x1="380" y1="314" x2="380" y2="349" stroke="#20252B" stroke-width="2" marker-end="url(#s03-charcoal)"/>
+            <line x1="880" y1="314" x2="880" y2="349" stroke="#547A96" stroke-width="2" marker-end="url(#s03-blue)"/>
+
+            <text x="32" y="344" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#737B84">LAYER 03 · DIGITAL TWIN CORE &amp; CENTRAL OBSERVABILITY</text>
+
+            <rect x="32" y="354" width="540" height="84" rx="2" fill="#FFFFFF" stroke="#547A96" stroke-width="1.4"/>
+            <g transform="translate(48,376) scale(1.0000)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></g>
+            <text x="84" y="384" font-size="14" font-weight="600" fill="#20252B">Digital Twin Core</text>
+            <text x="84" y="403" font-size="11.5" fill="#5A626B">Time-series asset state synchronization across sites &amp; tenants</text>
+            <text x="84" y="421" font-size="11.5" fill="#5A626B">Authenticated command dispatch (subject to edge safety validation)</text>
+
+            <rect x="592" y="354" width="536" height="84" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+            <image href="assets/logos/prometheus.svg" x="608" y="370" width="21" height="21"/>
+            <image href="assets/logos/grafana.svg" x="634" y="370" width="21" height="21"/>
+            <image href="assets/logos/wazuh.svg" x="608" y="398" width="21" height="21"/>
+            <image href="assets/logos/opensearch.svg" x="634" y="398" width="21" height="21"/>
+            <text x="672" y="384" font-size="14" font-weight="600" fill="#20252B">Monitoring &amp; Security Telemetry</text>
+            <text x="672" y="403" font-size="11.5" fill="#5A626B">Prometheus metrics · Grafana OSS dashboards</text>
+            <text x="672" y="421" font-size="11.5" fill="#5A626B">Wazuh &amp; OpenSearch audit log correlation &amp; access review</text>
+          </svg>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Clean role separation: Keycloak handles humans/partners, SPIRE handles workloads, Step-CA + OpenBao handle devices/secrets, and OPA evaluates policy.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.5 min.</strong> Inside the Netherlands Control Plane, each open-source component owns a distinct trust layer: Keycloak handles staff and partner SSO/MFA, SPIRE handles workload and gateway attestation, Step-CA with OpenBao governs device PKI and secrets, OPA compiles signed RBAC+ABAC bundles, Envoy plus WireGuard handles ingress, and the Twin Core sits alongside Prometheus, Grafana, Wazuh, and OpenSearch.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-04" aria-label="Slide 4: Bringing Trust to the Industrial Edge">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>04 / ACT I · GAZIPUR, BANGLADESH EDGE TESTBED</span></div>
+          <h1 class="slide-title">Bringing Trust to the Industrial Edge</h1>
+          <p class="slide-subtitle">The Edge Gateway acts as the local enforcement boundary bridging physical OT devices to the cloud</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">04 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body grid-58-42 fill-h" style="gap:18px">
+        <div class="illus-frame fill-h" style="padding:10px">
+          <div style="position:relative; width:100%; height:100%; max-width:675px; aspect-ratio:1200/896; margin:auto">
+            <img src="assets/illustrations/illus-04-edge-gateway.jpg" alt="Industrial sensors, PLC, HVAC and smart lock connecting into the Edge Gateway" class="illus-img" style="width:100%; height:100%">
+            <svg class="svg-overlay" viewBox="0 0 1200 896" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+  <marker id="s04-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s04-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s04-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s04-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s04-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s04-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+              <rect x="18" y="30" width="170" height="32" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+              <text x="103" y="51" text-anchor="middle" font-size="14" font-weight="600" fill="#20252B">Industrial Sensors</text>
+              <path d="M 305 135 L 472 135 L 472 280" fill="none" stroke="#547A96" stroke-width="3.2" marker-end="url(#s04-blue)"/>
+              <rect x="330" y="106" width="122" height="22" rx="2" fill="#DCE8EF"/>
+              <text x="391" y="121" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="11" font-weight="600" fill="#36566E">MQTTS :8883</text>
+
+              <rect x="18" y="232" width="150" height="32" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+              <text x="93" y="253" text-anchor="middle" font-size="14" font-weight="600" fill="#20252B">PLCs &amp; Control</text>
+              <line x1="312" y1="340" x2="466" y2="340" stroke="#B58119" stroke-width="3.2" stroke-dasharray="8,5" marker-start="url(#s04-yellow)" marker-end="url(#s04-yellow)"/>
+              <rect x="328" y="306" width="126" height="22" rx="2" fill="#FEF7E6"/>
+              <text x="391" y="321" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="11" font-weight="600" fill="#8A6116">Safety Interlock</text>
+
+              <rect x="18" y="446" width="150" height="32" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+              <text x="93" y="467" text-anchor="middle" font-size="14" font-weight="600" fill="#20252B">HVAC Systems</text>
+              <line x1="312" y1="546" x2="466" y2="546" stroke="#547A96" stroke-width="3.2" marker-start="url(#s04-blue)" marker-end="url(#s04-blue)"/>
+
+              <rect x="18" y="646" width="150" height="32" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+              <text x="93" y="667" text-anchor="middle" font-size="14" font-weight="600" fill="#20252B">Smart Access</text>
+              <path d="M 305 745 L 472 745 L 472 620" fill="none" stroke="#547A96" stroke-width="3.2" marker-end="url(#s04-blue)"/>
+
+              <rect x="550" y="48" width="460" height="44" rx="2" fill="#20252B"/>
+              <text x="780" y="75" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="15" font-weight="600" fill="#F8F8F5">GAZIPUR, BANGLADESH LINUX EDGE GATEWAY</text>
+
+              <line x1="1062" y1="450" x2="1178" y2="450" stroke="#547A96" stroke-width="4" marker-start="url(#s04-blue)" marker-end="url(#s04-blue)"/>
+              <rect x="920" y="788" width="260" height="58" rx="2" fill="#DCE8EF" stroke="#547A96" stroke-width="1.5"/>
+              <text x="1050" y="813" text-anchor="middle" font-size="14" font-weight="700" fill="#20252B">To Netherlands Cloud →</text>
+              <text x="1050" y="833" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="12" fill="#547A96">WireGuard + mTLS</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="col-stack" style="justify-content:space-between; gap:10px">
+          <div class="surface-blue" style="padding:11px 14px">
+            <h2 class="panel-heading">
+              <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></svg> <span>Edge Gateway Responsibilities</span></span>
+              <span class="chip chip-blue">LOCAL TRUST ANCHOR</span>
+            </h2>
+            <p class="lead-line">Isolates the OT shop floor from the WAN, terminates device mTLS, enforces local policy, and protects the 24h+ WAL buffer, SQLCipher keys &amp; OPA bundles at rest via <strong>Secure Boot + TPM 2.0-bound LUKS</strong>.</p>
+          </div>
+
+          <div class="grid-2" style="gap:10px; flex:1 1 auto">
+            <div class="surface col-stack" style="padding:10px 12px; justify-content:space-between; gap:6px">
+              <div>
+                <div class="panel-heading" style="margin-bottom:4px"><span class="panel-heading-left"><img src="assets/logos/envoy.svg" alt="Envoy" class="tech-logo-sm"> <span>Envoy</span></span></div>
+                <p class="lead-line" style="font-size:11px">API gateway &amp; mTLS enforcement point for upstream and local traffic.</p>
+              </div>
+              <span class="chip" style="align-self:flex-start">PEP / mTLS</span>
+            </div>
+
+            <div class="surface col-stack" style="padding:10px 12px; justify-content:space-between; gap:6px">
+              <div>
+                <div class="panel-heading" style="margin-bottom:4px"><span class="panel-heading-left"><img src="assets/logos/opa.svg" alt="Local OPA" class="tech-logo-sm"> <span>Local OPA</span></span></div>
+                <p class="lead-line" style="font-size:11px">Evaluates signed cached policy bundles locally—online or offline.</p>
+              </div>
+              <span class="chip chip-yellow" style="align-self:flex-start">SIGNED REGO</span>
+            </div>
+
+            <div class="surface col-stack" style="padding:10px 12px; justify-content:space-between; gap:6px">
+              <div>
+                <div class="panel-heading" style="margin-bottom:4px"><span class="panel-heading-left"><img src="assets/logos/mosquitto.svg" alt="MQTT Broker" class="tech-logo-sm"> <span>MQTT Broker</span></span></div>
+                <p class="lead-line" style="font-size:11px">Mosquitto over mTLS with per-device topic ACLs (<span class="mono-pill">dynsec</span> <span class="mono-pill">disableClient</span> kicks active sessions + <span class="mono-pill">SIGHUP</span> CRL blocks new handshakes).</p>
+              </div>
+              <span class="chip chip-blue" style="align-self:flex-start">MQTTS + ACL</span>
+            </div>
+
+            <div class="surface col-stack" style="padding:10px 12px; justify-content:space-between; gap:6px">
+              <div>
+                <div class="panel-heading" style="margin-bottom:4px"><span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg> <span>Device Registry</span></span></div>
+                <p class="lead-line" style="font-size:11px">Tracks enrolled devices, trust roots, CRLs, and legacy adapter tags.</p>
+              </div>
+              <span class="chip" style="align-self:flex-start">TRUST &amp; CRL</span>
+            </div>
+
+            <div class="surface col-stack" style="padding:10px 12px; justify-content:space-between; gap:6px">
+              <div>
+                <div class="panel-heading" style="margin-bottom:4px"><span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+  <path d="M3 12A9 3 0 0 0 21 12" /></svg> <span>Local Buffer</span></span></div>
+                <p class="lead-line" style="font-size:11px">Encrypted persistent queue retaining 24h+ telemetry during WAN loss.</p>
+              </div>
+              <span class="chip chip-green" style="align-self:flex-start">24H+ WAL</span>
+            </div>
+
+            <div class="surface col-stack" style="padding:10px 12px; justify-content:space-between; gap:6px">
+              <div>
+                <div class="panel-heading" style="margin-bottom:4px"><span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="m9 15 2 2 4-4" /></svg> <span>Audit Logs</span></span></div>
+                <p class="lead-line" style="font-size:11px">Tamper-evident hash-chained local records synced to SIEM.</p>
+              </div>
+              <span class="chip" style="align-self:flex-start">HASH-CHAINED</span>
+            </div>
+          </div>
+
+          <div class="surface-yellow" style="padding:9px 12px">
+            <p class="lead-line" style="font-size:10.5px"><strong>No Rip-and-Replace:</strong> Legacy OT equipment connects via isolated protocol adapters on the gateway, flagged with reduced identity assurance in policy.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>All physical sensors, HVAC, access locks, and PLCs terminate locally at the Edge Gateway—never directly exposed to the internet.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.5 min.</strong> In Gazipur, Bangladesh, OT devices never expose endpoints directly to the cloud. Sensors, PLCs, HVAC, and smart door locks terminate locally at the Linux Edge Gateway—hardened with Secure Boot and TPM 2.0-bound LUKS full-disk encryption—which houses Envoy, Local OPA, Mosquitto, the Device Registry, a 24h+ encrypted telemetry buffer, and hash-chained audit logs. Legacy equipment without native TLS connects through isolated protocol adapters with reduced identity assurance.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-05" aria-label="Slide 5: Five Identities, Full Lifecycle">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>05 / ACT II · IDENTITY & ONBOARDING LIFECYCLE</span></div>
+          <h1 class="slide-title">Five Identities, Full Lifecycle</h1>
+          <p class="slide-subtitle">Identity provisioning, key custody, federation, and onboarding across people, partners, workloads, gateways, and OT devices</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">05 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body" style="gap:14px">
+        <div class="grid-3" style="flex:1 1 auto">
+          <div class="surface-blue col-stack" style="gap:10px; justify-content:space-between">
+            <div>
+              <div class="panel-heading">
+                <span class="panel-heading-left"><img src="assets/logos/keycloak.svg" alt="Keycloak" class="tech-logo"> <span>1. People &amp; Partners</span></span>
+                <span class="chip chip-blue">KEYCLOAK</span>
+              </div>
+              <p class="lead-line" style="font-size:11.5px">Admins, Twin engineers, site operators &amp; external partners.</p>
+            </div>
+            <ul class="clean-list" style="gap:9px; font-size:11.2px">
+              <li><span class="dot"></span><span><strong>OIDC &amp; SAML Federation</strong> integrates existing corporate (Entra ID, Google, LDAP) &amp; partner IdPs</span></li>
+              <li><span class="dot"></span><span><strong>Mandatory MFA</strong> &amp; role/tenant claims issued in short-lived signed JWTs (<span class="mono-pill">15m</span> TTL)</span></li>
+              <li><span class="dot"></span><span><strong>Quarterly Access Review</strong> &amp; instant central session kill</span></li>
+            </ul>
+            <div class="chip" style="align-self:flex-start">Verifies: Who is the user or partner?</div>
+          </div>
+
+          <div class="surface-blue col-stack" style="gap:10px; justify-content:space-between">
+            <div>
+              <div class="panel-heading">
+                <span class="panel-heading-left"><img src="assets/logos/spire.svg" alt="SPIRE" class="tech-logo"> <span>2. Workloads &amp; Gateways</span></span>
+                <span class="chip chip-blue">SPIRE / SPIFFE</span>
+              </div>
+              <p class="lead-line" style="font-size:11.5px">Digital Twin services, Envoy proxies &amp; Linux Edge Gateways.</p>
+            </div>
+            <ul class="clean-list" style="gap:6.5px; font-size:10.8px">
+              <li><span class="dot"></span><span><strong>Node &amp; Workload Attestation</strong> replaces static API keys &amp; long-lived secrets</span></li>
+              <li><span class="dot"></span><span><strong>X.509-SVIDs</strong> auto-rotated (<span class="mono-pill">1h</span> cloud / <span class="mono-pill">48h</span> edge offline grace)</span></li>
+              <li><span class="dot"></span><span><strong>WireGuard Peer Keys:</strong> Curve25519 keys sealed in OpenBao/TPM, rotated on schedule &amp; revoked on Delft, Netherlands hub (<span class="mono-pill">wg set … remove</span>)</span></li>
+              <li><span class="dot"></span><span><strong>Trust Domain Isolation</strong> per pilot site &amp; future client factory</span></li>
+            </ul>
+            <div class="chip" style="align-self:flex-start">Verifies: Which service or gateway?</div>
+          </div>
+
+          <div class="surface-yellow col-stack" style="gap:10px; justify-content:space-between">
+            <div>
+              <div class="panel-heading">
+                <span class="panel-heading-left"><img src="assets/logos/smallstep.svg" alt="Step-CA" class="tech-logo"> <span>3. Devices &amp; Legacy OT</span></span>
+                <span class="chip chip-yellow">STEP-CA + OPENBAO</span>
+              </div>
+              <p class="lead-line" style="font-size:11.5px">Sensors, PLCs, door locks &amp; existing brownfield hardware.</p>
+            </div>
+            <ul class="clean-list" style="gap:6.5px; font-size:10.8px">
+              <li><span class="dot dot-yellow"></span><span><strong>OpenBao</strong> (auto-unseal) seals Root/Int. CA &amp; OPA signing keys; <strong>Step-CA</strong> issues <span class="mono-pill">7d</span> device certs (TPM 2.0)</span></li>
+              <li><span class="dot dot-yellow"></span><span><strong>Non-TPM Bootstrap:</strong> <span class="mono-pill">site-op</span> stages devices on isolated onboarding VLAN via single-use, serial/MAC-bound <span class="mono-pill">Step-CA</span> JWK token</span></li>
+              <li><span class="dot dot-yellow"></span><span><strong>Legacy OT Adapters</strong> isolated on gateway VLAN &amp; tagged <span class="mono-pill">assurance=low</span></span></li>
+            </ul>
+            <div class="chip chip-yellow" style="align-self:flex-start">Verifies: Which physical OT device?</div>
+          </div>
+        </div>
+
+        <div class="illus-frame" style="height:178px; flex-shrink:0; padding:10px 18px">
+          <svg viewBox="0 0 1160 152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Onboarding and Cryptographic Identity Lifecycle: Onboard, Issue, Verify, Auto-Rotate, Review and Revoke">
+            <defs>
+  <marker id="s05-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s05-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s05-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s05-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s05-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s05-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+            <text x="10" y="18" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10.5" font-weight="600" fill="#547A96">ONBOARDING, KEY CUSTODY &amp; IDENTITY LIFECYCLE</text>
+
+            <rect x="10" y="34" width="206" height="84" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
+            <g transform="translate(22,46) scale(0.7083)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+  <path d="M9 9h.01" />
+  <path d="M15 9h.01" /></g>
+            <text x="46" y="59" font-size="13" font-weight="600" fill="#20252B">1. Onboard</text>
+            <text x="22" y="81" font-size="10.8" fill="#5A626B">Attest device / gateway / IdP</text>
+            <text x="22" y="99" font-size="10.8" fill="#737B84">Register site &amp; role scope</text>
+
+            <rect x="242" y="34" width="206" height="84" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
+            <g transform="translate(254,46) scale(0.7083)" fill="none" stroke="#8A6116" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></g>
+            <text x="278" y="59" font-size="13" font-weight="600" fill="#20252B">2. Issue &amp; Seal</text>
+            <text x="254" y="81" font-size="10.8" fill="#5A626B">OpenBao + Step-CA / SPIRE</text>
+            <text x="254" y="99" font-size="10.8" fill="#8A6116">Signed JWT, SVID or X.509</text>
+
+            <rect x="474" y="34" width="206" height="84" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+            <g transform="translate(486,46) scale(0.7083)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></g>
+            <text x="510" y="59" font-size="13" font-weight="600" fill="#20252B">3. Verify</text>
+            <text x="486" y="81" font-size="10.8" fill="#20252B">mTLS + token validation</text>
+            <text x="486" y="99" font-size="10.8" fill="#36566E">Enforce before traffic flows</text>
+
+            <rect x="706" y="34" width="206" height="84" rx="2" fill="#EDF6F1" stroke="#B9DBC8"/>
+            <g transform="translate(718,46) scale(0.7083)" fill="none" stroke="#2C7A5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" /></g>
+            <text x="742" y="59" font-size="13" font-weight="600" fill="#20252B">4. Auto-Rotate</text>
+            <text x="718" y="81" font-size="10.8" fill="#5A626B">Short-lived TTL renewal</text>
+            <text x="718" y="99" font-size="10.8" fill="#2C7A5B">Limits leaked-key blast radius</text>
+
+            <rect x="938" y="34" width="212" height="84" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+            <g transform="translate(950,46) scale(0.7083)" fill="none" stroke="#B54747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m14.5 9.5-5 5" />
+  <path d="m9.5 9.5 5 5" /></g>
+            <text x="974" y="59" font-size="13" font-weight="600" fill="#B54747">5. Review &amp; Revoke</text>
+            <text x="950" y="81" font-size="10.8" fill="#20252B">Quarterly access review</text>
+            <text x="950" y="99" font-size="10.8" fill="#B54747">CRL, kill session &amp; wipe key</text>
+
+            <line x1="216" y1="76" x2="236" y2="76" stroke="#B58119" stroke-width="2" marker-end="url(#s05-yellow)"/>
+            <line x1="448" y1="76" x2="468" y2="76" stroke="#547A96" stroke-width="2" marker-end="url(#s05-blue)"/>
+            <line x1="680" y1="76" x2="700" y2="76" stroke="#2C7A5B" stroke-width="2" marker-end="url(#s05-green)"/>
+            <line x1="912" y1="76" x2="932" y2="76" stroke="#B54747" stroke-width="2" marker-end="url(#s05-red)"/>
+
+            <path d="M 809 118 L 809 140 L 577 140 L 577 124" fill="none" stroke="#2C7A5B" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#s05-green)"/>
+            <rect x="602" y="131" width="182" height="17" rx="2" fill="#FFFFFF" stroke="#B9DBC8"/>
+            <text x="693" y="143" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#2C7A5B">Automated Zero-Downtime Loop</text>
+          </svg>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Covers all 5 actors: humans &amp; partners (Keycloak), workloads &amp; gateways (SPIRE), and devices (Step-CA + OpenBao).</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.8 min.</strong> Before enforcing permissions, every entity needs verifiable identity. Notice how all five entities map cleanly: people and external partners federate through Keycloak with MFA, workloads and edge gateways receive short-lived SPIRE X.509-SVIDs (with WireGuard Curve25519 keys sealed in OpenBao/TPM, rotated on schedule, and revocable via <code>wg set … remove</code>), and physical OT devices enroll through Step-CA backed by OpenBao—using single-use serial/MAC-bound JWK tokens staged by <code>site-op</code> on an onboarding VLAN when TPM 2.0 is absent, or isolated gateway adapters for legacy non-TLS hardware.</p>
+        <p>At the bottom, notice the 5-step lifecycle runs continuously from onboarding and key sealing through automatic rotation and quarterly access reviews or immediate revocation.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-06" aria-label="Slide 6: Authentication vs. Authorization Architecture">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>06 / ACT II · AUTHENTICATION & AUTHORIZATION</span></div>
+          <h1 class="slide-title">Authentication vs. Authorization</h1>
+          <p class="slide-subtitle">Clear separation between transport encryption, cryptographic identity proof, policy decisions, and enforcement</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">06 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body" style="gap:14px">
+        <div class="illus-frame" style="height:302px; padding:12px 16px">
+          <svg viewBox="0 0 1160 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-stage model: Transport Connectivity, Gate 1 Authentication, Gate 2 OPA Authorization, Gate 3 Envoy and Mosquitto Enforcement">
+            <defs>
+  <marker id="s06-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s06-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s06-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s06-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s06-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s06-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+
+            <!-- COL 0: TRANSPORT -->
+            <rect x="12" y="12" width="224" height="248" rx="3" fill="#F8F8F5" stroke="#C9CED3"/>
+            <text x="24" y="32" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#737B84">TRANSPORT LAYER</text>
+
+            <rect x="24" y="46" width="200" height="54" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+            <g transform="translate(34,56) scale(0.6667)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></g>
+            <text x="58" y="69" font-size="12" font-weight="600" fill="#20252B">TLS 1.3 Web / API</text>
+            <text x="34" y="88" font-size="10.5" fill="#737B84">Engineers &amp; external partners</text>
+
+            <rect x="24" y="112" width="200" height="54" rx="2" fill="#FFFFFF" stroke="#547A96"/>
+            <image href="assets/logos/wireguard.svg" x="34" y="121" width="16" height="16"/>
+            <text x="58" y="135" font-size="12" font-weight="600" fill="#20252B">WireGuard L3 Tunnel</text>
+            <text x="34" y="154" font-size="10.5" fill="#547A96">Netherlands ↔ Gazipur, Bangladesh</text>
+
+            <rect x="24" y="178" width="200" height="54" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+            <g transform="translate(34,188) scale(0.6667)" fill="none" stroke="#20252B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" />
+  <path d="M19.075 4.933a10 10 0 0 1 0 14.134" />
+  <path d="M4.925 19.067a10 10 0 0 1 0-14.134" />
+  <path d="M7.753 16.239a6 6 0 0 1 0-8.478" />
+  <circle cx="12" cy="12" r="2" /></g>
+            <text x="58" y="201" font-size="12" font-weight="600" fill="#20252B">Isolated OT VLAN</text>
+            <text x="34" y="220" font-size="10.5" fill="#737B84">MQTTS :8883 &amp; legacy adapters</text>
+
+            <text x="124" y="250" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#737B84">PIPE ONLY · ZERO APP PRIVILEGE</text>
+
+            <!-- COL 1: GATE 1 AUTHENTICATION -->
+            <rect x="268" y="12" width="282" height="248" rx="3" fill="#DCE8EF" stroke="#547A96" stroke-width="1.4"/>
+            <text x="282" y="32" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#36566E">GATE 1 · AUTHENTICATION ("WHO?")</text>
+
+            <rect x="282" y="46" width="254" height="54" rx="2" fill="#FFFFFF" stroke="#547A96"/>
+            <image href="assets/logos/keycloak.svg" x="292" y="55" width="18" height="18"/>
+            <text x="318" y="69" font-size="12" font-weight="600" fill="#20252B">Keycloak OIDC + MFA</text>
+            <text x="292" y="88" font-size="10.2" fill="#36566E">Signed JWT (sub, org, roles, acr)</text>
+
+            <rect x="282" y="112" width="254" height="54" rx="2" fill="#FFFFFF" stroke="#547A96"/>
+            <image href="assets/logos/spire.svg" x="292" y="121" width="18" height="18"/>
+            <text x="318" y="135" font-size="12" font-weight="600" fill="#20252B">SPIRE X.509-SVID mTLS</text>
+            <text x="292" y="154" font-size="10.2" fill="#36566E">spiffe://site/workload proof</text>
+
+            <rect x="282" y="178" width="254" height="54" rx="2" fill="#FFFFFF" stroke="#F2D594"/>
+            <image href="assets/logos/smallstep.svg" x="292" y="187" width="18" height="18"/>
+            <text x="318" y="201" font-size="12" font-weight="600" fill="#20252B">Step-CA X.509 / Adapter</text>
+            <text x="292" y="220" font-size="10.2" fill="#8A6116">Device cert (CN) or adapter tag</text>
+
+            <text x="409" y="250" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#36566E">CRYPTOGRAPHIC IDENTITY VERIFIED</text>
+
+            <!-- COL 2: GATE 2 AUTHORIZATION -->
+            <rect x="582" y="12" width="288" height="248" rx="3" fill="#FEF7E6" stroke="#F2D594" stroke-width="1.5"/>
+            <text x="596" y="32" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#8A6116">GATE 2 · AUTHORIZATION ("WHAT?")</text>
+
+            <rect x="596" y="46" width="260" height="186" rx="2" fill="#FFFFFF" stroke="#F2D594"/>
+            <image href="assets/logos/opa.svg" x="610" y="58" width="22" height="22"/>
+            <text x="640" y="74" font-size="13.5" font-weight="600" fill="#20252B">OPA Policy Engine (PDP)</text>
+            <text x="610" y="96" font-size="10.5" fill="#737B84">Combines identity + Rego bundle rules:</text>
+
+            <rect x="610" y="106" width="232" height="26" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
+            <text x="620" y="123" font-size="10.5" font-weight="600" fill="#20252B">1. Role Check (RBAC) — Allowed action?</text>
+
+            <rect x="610" y="138" width="232" height="26" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
+            <text x="620" y="155" font-size="10.5" font-weight="600" fill="#20252B">2. Scope (ABAC) — Site, tenant, device?</text>
+
+            <rect x="610" y="170" width="232" height="26" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
+            <text x="620" y="187" font-size="10.5" font-weight="600" fill="#20252B">3. Context — MFA level &amp; WAN state?</text>
+
+            <rect x="610" y="202" width="232" height="24" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
+            <text x="620" y="218" font-size="10.2" font-weight="600" fill="#8A6116">4. TTL &amp; CRL — not_after + denylist</text>
+
+            <text x="726" y="250" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#8A6116">CLOUD PDP + SIGNED EDGE CACHE</text>
+
+            <!-- COL 3: GATE 3 ENFORCEMENT & AUDIT -->
+            <rect x="902" y="12" width="246" height="248" rx="3" fill="#FFFFFF" stroke="#20252B" stroke-width="1.4"/>
+            <text x="916" y="32" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10" font-weight="600" fill="#20252B">GATE 3 · ENFORCE &amp; AUDIT</text>
+
+            <rect x="916" y="46" width="218" height="86" rx="2" fill="#F8F8F5" stroke="#547A96"/>
+            <image href="assets/logos/envoy.svg" x="926" y="56" width="18" height="18"/>
+            <text x="952" y="70" font-size="12.5" font-weight="600" fill="#20252B">Envoy Proxy (PEP)</text>
+            <text x="926" y="89" font-size="10.8" font-weight="600" fill="#2C7A5B">Allow → Scoped API / Twin</text>
+            <text x="926" y="106" font-size="10.8" font-weight="600" fill="#B54747">Deny → HTTP 403 / Block</text>
+            <text x="926" y="122" font-size="10" fill="#737B84">ext_authz fails closed on error</text>
+
+            <rect x="916" y="144" width="218" height="88" rx="2" fill="#F8F8F5" stroke="#547A96"/>
+            <image href="assets/logos/mosquitto.svg" x="926" y="154" width="18" height="18"/>
+            <text x="952" y="168" font-size="12.5" font-weight="600" fill="#20252B">Mosquitto &amp; Audit</text>
+            <text x="926" y="187" font-size="10.8" font-weight="600" fill="#2C7A5B">mTLS CN → Own topic ACL</text>
+            <text x="926" y="204" font-size="10.5" fill="#5A626B">Drop cross-device / denied</text>
+            <text x="926" y="220" font-size="10" fill="#737B84">Hash-chained audit → SIEM</text>
+
+            <text x="1025" y="250" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#20252B">FAIL-CLOSED · ZERO BYPASS</text>
+
+            <!-- Connecting Arrows -->
+            <line x1="236" y1="73" x2="262" y2="73" stroke="#547A96" stroke-width="2" marker-end="url(#s06-blue)"/>
+            <line x1="236" y1="139" x2="262" y2="139" stroke="#547A96" stroke-width="2" marker-end="url(#s06-blue)"/>
+            <line x1="236" y1="205" x2="262" y2="205" stroke="#737B84" stroke-width="2" marker-end="url(#s06-grey)"/>
+
+            <line x1="550" y1="73" x2="576" y2="73" stroke="#547A96" stroke-width="2.2" marker-end="url(#s06-blue)"/>
+            <line x1="550" y1="139" x2="576" y2="139" stroke="#547A96" stroke-width="2.2" marker-end="url(#s06-blue)"/>
+            <line x1="550" y1="205" x2="576" y2="205" stroke="#B58119" stroke-width="2.2" marker-end="url(#s06-yellow)"/>
+
+            <line x1="870" y1="89" x2="896" y2="89" stroke="#20252B" stroke-width="2.2" marker-end="url(#s06-charcoal)"/>
+            <line x1="870" y1="188" x2="896" y2="188" stroke="#547A96" stroke-width="2.2" marker-end="url(#s06-blue)"/>
+          </svg>
+        </div>
+
+        <div class="grid-3" style="flex:1 1 auto">
+          <div class="surface-blue col-stack" style="justify-content:space-between; gap:8px">
+            <div>
+              <div class="panel-heading">
+                <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" /></svg> <span>1. Transport Is Not Trust</span></span>
+                <span class="chip chip-blue">LAYER SPLIT</span>
+              </div>
+              <p class="lead-line" style="font-size:11.2px">Being inside the WireGuard tunnel or OT network grants <strong>zero application rights</strong>. Every request still passes both Authentication and Authorization.</p>
+            </div>
+          </div>
+
+          <div class="surface-yellow col-stack" style="justify-content:space-between; gap:8px">
+            <div>
+              <div class="panel-heading">
+                <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg> <span>2. Portable AuthN Proofs</span></span>
+                <span class="chip chip-yellow">STATELESS CHECK</span>
+              </div>
+              <p class="lead-line" style="font-size:11.2px">Signed Keycloak JWTs, SPIRE SVIDs, and Step-CA X.509 certs verify cryptographically at cloud or edge proxies without querying a central database per packet.</p>
+            </div>
+          </div>
+
+          <div class="surface col-stack" style="justify-content:space-between; gap:8px; border-top:2px solid var(--ink-primary)">
+            <div>
+              <div class="panel-heading">
+                <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></svg> <span>3. Fail-Closed Policy PEPs</span></span>
+                <span class="chip">DEFAULT DENY</span>
+              </div>
+              <p class="lead-line" style="font-size:11.2px">Envoy (<span class="mono-pill">ext_authz</span>) and Mosquitto (ACLs) sit directly in the traffic path. Missing claims, denylisted certs, or expired bundles automatically deny access.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Zero-Trust rule: Transport proves connectivity; Keycloak/SPIRE/Step-CA prove identity (AuthN); OPA + Envoy/Mosquitto enforce permission (AuthZ).</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.8 min.</strong> This slide explains the exact difference between connectivity, authentication, and authorization—and makes it easy to walk through.</p>
+        <p>First, Transport (WireGuard or TLS) only protects bytes on the wire. Second, Gate 1 handles Authentication—proving who is calling using Keycloak JWTs for humans and partners, SPIRE SVIDs for workloads and gateways, and Step-CA X.509 certificates for devices. Third, Gate 2 handles Authorization inside OPA, combining the caller's role, tenant or site attributes, MFA state, and bundle TTL. Finally, Gate 3 enforces that decision fail-closed at Envoy or Mosquitto while logging to Wazuh and OpenSearch.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-07" aria-label="Slide 7: Role-Based and Context-Aware Authorization">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>07 / ACT II · ROLE-BASED AUTHORIZATION (RBAC + ABAC)</span></div>
+          <h1 class="slide-title">Role-Based & Context-Aware Authorization</h1>
+          <p class="slide-subtitle">How Keycloak roles, tenant scopes, and real-time OPA attributes enforce least privilege across organizations</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">07 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body" style="gap:10px">
+        <!-- Top Decision Formula Banner -->
+        <div class="illus-frame" style="height:60px; flex-shrink:0; padding:4px 12px">
+          <svg viewBox="0 0 1160 50" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Authorization Formula: Verified Identity plus Role RBAC plus Context ABAC yields Scoped Permit or Deny">
+            <defs>
+  <marker id="s07-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s07-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s07-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s07-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s07-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s07-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+            <rect x="4" y="6" width="242" height="38" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+            <text x="125" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#20252B">1. Verified Identity</text>
+            <text x="125" y="37" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" fill="#36566E">JWT / X.509-SVID / Device Cert</text>
+
+            <text x="266" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#547A96">+</text>
+
+            <rect x="286" y="6" width="244" height="38" rx="2" fill="#FFFFFF" stroke="#547A96"/>
+            <text x="408" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#20252B">2. Assigned Role (RBAC)</text>
+            <text x="408" y="37" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" fill="#5A626B">5 Least-Privilege Actor Roles</text>
+
+            <text x="550" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#B58119">+</text>
+
+            <rect x="570" y="6" width="290" height="38" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
+            <text x="715" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#8A6116">3. Context Attributes (ABAC)</text>
+            <text x="715" y="37" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" fill="#8A6116">site · tenant · device · mfa · wan · TTL</text>
+
+            <line x1="866" y1="25" x2="900" y2="25" stroke="#20252B" stroke-width="2.2" marker-end="url(#s07-charcoal)"/>
+
+            <rect x="908" y="6" width="248" height="38" rx="2" fill="#20252B"/>
+            <text x="1032" y="22" text-anchor="middle" font-size="11" font-weight="600" fill="#FDCB6E">OPA Decision (PEP)</text>
+            <text x="1032" y="37" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" fill="#F8F8F5">Scoped Allow or 403 Deny</text>
+          </svg>
+        </div>
+
+        <!-- Middle 5-Role Permission Matrix -->
+        <div class="surface" style="padding:8px 12px; flex:1 1 auto; display:flex; flex-direction:column; justify-content:center">
+          <table class="data-table" style="font-size:10px">
+            <thead>
+              <tr>
+                <th style="width:18%">Role / Principal</th>
+                <th style="width:19%">Identity &amp; AuthN Proof</th>
+                <th style="width:31%">Permitted Actions (RBAC Grant)</th>
+                <th style="width:32%">Context Guard &amp; Hard Deny (ABAC Scope)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="chip chip-blue" style="margin-bottom:2px">sec-admin</span><br><span style="font-size:9.2px; color:var(--ink-muted)">Platform / Sec · Delft, Netherlands</span></td>
+                <td>Keycloak OIDC + <strong>Hardware MFA</strong></td>
+                <td>Manage Keycloak realms, Step-CA/OpenBao policy, OPA bundle signing, CRLs &amp; audit review</td>
+                <td>Requires <span class="mono-pill">mfa=hw_key</span>; <strong>cannot</strong> bypass PLC safety interlocks or edit append-only audit logs</td>
+              </tr>
+              <tr>
+                <td><span class="chip chip-blue" style="margin-bottom:2px">twin-eng</span><br><span style="font-size:9.2px; color:var(--ink-muted)">Twin Eng · Delft, Netherlands</span></td>
+                <td>Keycloak OIDC + <strong>MFA JWT</strong></td>
+                <td>Read telemetry across authorized sites, edit Twin schemas, dispatch approved ops commands</td>
+                <td>Write blocked unless <span class="mono-pill">mfa=true</span> &amp; <span class="mono-pill">wan=online</span>; offline remote actuation fails closed</td>
+              </tr>
+              <tr>
+                <td><span class="chip chip-yellow" style="margin-bottom:2px">site-op</span><br><span style="font-size:9.2px; color:var(--ink-muted)">Site Op · Gazipur, Bangladesh</span></td>
+                <td>Keycloak OIDC (online) / <strong>Local FIDO2 Ed25519-SK SSH</strong> (offline)</td>
+                <td>Local Gazipur, Bangladesh diagnostics, device onboarding &amp; local <span class="mono-pill">dynsec</span> denylisting</td>
+                <td>Pinned to <span class="mono-pill">site==gazipur</span>; offline CLI scoped to Edge Registry/Mosquitto &amp; hash-chained audit</td>
+              </tr>
+              <tr>
+                <td><span class="chip" style="margin-bottom:2px">partner-ro</span><br><span style="font-size:9.2px; color:var(--ink-muted)">External Partner / Client</span></td>
+                <td>Partner IdP → Keycloak <strong>SAML / OIDC</strong></td>
+                <td>Scoped read-only Twin REST APIs &amp; approved event streams (<span class="mono-pill">/twins/&#123;tenant&#125;/*</span>)</td>
+                <td>Enforces <span class="mono-pill">tenant==token.org</span> at Envoy; <strong>zero</strong> OT LAN access, lateral move, or command write</td>
+              </tr>
+              <tr>
+                <td><span class="chip chip-green" style="margin-bottom:2px">edge-svc / ot-dev</span><br><span style="font-size:9.2px; color:var(--ink-muted)">Gateway, Twin &amp; OT Device</span></td>
+                <td>SPIRE <span class="mono-pill">X.509-SVID</span> / Step-CA X.509</td>
+                <td>Workload mTLS sync or MQTT <span class="mono-pill">pub telemetry/&#123;site&#125;/&#123;id&#125;/#</span> via Mosquitto</td>
+                <td>Mosquitto locks ACL to cert <span class="mono-pill">CN</span>; cross-device topics dropped; adapters tagged <span class="mono-pill">low</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom Synchronized Dual Panel: Rego Snippet + Reviewability -->
+        <div class="grid-2" style="gap:14px; flex-shrink:0">
+          <div class="surface-yellow col-stack" style="padding:9px 12px; gap:6px">
+            <div style="display:flex; align-items:center; justify-content:space-between">
+              <span class="panel-heading-left" style="font-size:11.5px; font-weight:600; color:var(--ink-primary)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19h8" />
+  <path d="m4 17 6-6-6-6" /></svg> <span>Why RBAC Alone Is Not Enough (OPA Rego Policy)</span></span>
+              <span class="chip chip-yellow">HYBRID RBAC + ABAC</span>
+            </div>
+            <pre class="rego-code"><span class="kw">allow if</span> &#123;
+  <span class="kw">"twin-eng"</span> <span class="kw">in</span> input.user.roles          <span class="cm"># 1. RBAC: role check</span>
+  input.user.mfa == <span class="kw">true</span>                   <span class="cm"># 2. AuthN assurance</span>
+  input.context.wan == <span class="kw">"online"</span>            <span class="cm"># 3. Fail-closed offline</span>
+  input.target.site <span class="kw">in</span> input.user.sites    <span class="cm"># 4. ABAC: tenant/site boundary</span>
+  time.now_ns() &lt; data.bundle.not_after    <span class="cm"># 5. Hourly sync → 48h TTL runway</span>
+&#125;
+<span class="kw">deny if</span> &#123; input.device.assurance == <span class="kw">"low"</span>; input.action == <span class="kw">"actuate"</span> &#125; <span class="cm"># Read-only OT</span></pre>
+          </div>
+
+          <div class="surface-blue col-stack" style="padding:9px 12px; justify-content:space-between; gap:5px">
+            <div style="display:flex; align-items:center; justify-content:space-between">
+              <span class="panel-heading-left" style="font-size:11.5px; font-weight:600; color:var(--ink-primary)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" /></svg> <span>Reviewable &amp; Revocable Access Over Time</span></span>
+              <span class="chip chip-blue">CONTINUOUS GOVERNANCE</span>
+            </div>
+            <ul class="clean-list" style="gap:4.5px; font-size:10.3px">
+              <li><span class="dot"></span><span><strong>Time-Bound Partner Grants:</strong> Contractor &amp; partner entitlements carry explicit expiry dates (<span class="mono-pill">exp</span>) in Keycloak.</span></li>
+              <li><span class="dot"></span><span><strong>Periodic Access Reviews:</strong> Quarterly role/group recertification cross-checked against Wazuh &amp; OpenSearch logs.</span></li>
+              <li><span class="dot"></span><span><strong>Rapid Revocation:</strong> Kill Keycloak session + revoke Step-CA CRL + push signed OPA bundle &amp; edge denylist.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Easy to audit and explain: Role grants baseline capability (RBAC), while OPA attributes lock every request to its exact tenant, site, and safety context.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.8 min.</strong> This slide makes Role-Based Access Control straightforward to walk through in the interview. We define five clear roles across staff, partners, gateways, and OT devices. A Security Admin manages PKI and policy but cannot bypass physical PLC safety interlocks. A Digital Twin Engineer needs MFA and online context to dispatch approved commands. A Gazipur, Bangladesh Operator uses Keycloak OIDC online and a hardware FIDO2 Ed25519-SK SSH/CLI break-glass offline (strictly scoped to local diagnostics and revocation), pinned to Gazipur, Bangladesh. External partners federate into read-only tenant-scoped APIs only.</p>
+        <p>At the bottom left, the five-line OPA rule plus the low-assurance guard shows why RBAC alone isn't enough—every request checks role, MFA, online WAN status, site boundary, and hourly-synced 48h bundle expiry together, while denying PLC actuation for legacy <code>assurance=low</code> adapters.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-08" aria-label="Slide 8: Trust Every Request. Authorize Every Action.">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>08 / ACT III · END-TO-END FLOW 01 · ACCESS & POLICY</span></div>
+          <h1 class="slide-title">Trust Every Request. Authorize Every Action.</h1>
+          <p class="slide-subtitle">End-to-end human & partner access flow applying WireGuard, mTLS, OPA RBAC+ABAC, and Envoy enforcement</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">08 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body" style="gap:14px">
+        <div class="illus-frame" style="height:292px; padding:12px 16px">
+          <svg viewBox="0 0 1160 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zero-trust request workflow: Request, Identity Verification, OPA RBAC and ABAC Decision, Envoy Enforcement, and Audit">
+            <defs>
+  <marker id="s08-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s08-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s08-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s08-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s08-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s08-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+            <text x="12" y="20" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="11" font-weight="600" fill="#547A96">END-TO-END HUMAN / PARTNER / WORKLOAD FLOW (RBAC + ABAC IN ACTION)</text>
+
+            <rect x="12" y="44" width="186" height="130" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
+            <g transform="translate(26,60) scale(0.8333)" fill="none" stroke="#20252B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 11 2 2 4-4" />
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" /></g>
+            <text x="54" y="75" font-size="14" font-weight="600" fill="#20252B">1. Request</text>
+            <text x="26" y="102" font-size="11.5" fill="#5A626B">Engineer or partner calls</text>
+            <text x="26" y="120" font-size="11.5" fill="#5A626B">Twin / Gazipur, Bangladesh API via</text>
+            <text x="26" y="138" font-size="11.5" font-weight="600" fill="#547A96">TLS / WireGuard Tunnel</text>
+
+            <rect x="242" y="44" width="206" height="130" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+            <g transform="translate(256,60) scale(0.8333)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></g>
+            <text x="284" y="75" font-size="14" font-weight="600" fill="#20252B">2. AuthN Verify</text>
+            <text x="256" y="102" font-size="11.2" fill="#20252B">Human/Partner: TLS 1.3 + JWT</text>
+            <text x="256" y="120" font-size="11.2" fill="#36566E">Service/GW Hop: SPIRE mTLS</text>
+            <text x="256" y="138" font-size="11.2" fill="#36566E">Verifies role, org, mfa, SVID</text>
+
+            <rect x="492" y="44" width="214" height="130" rx="2" fill="#FEF7E6" stroke="#F2D594" stroke-width="1.5"/>
+            <image href="assets/logos/opa.svg" x="506" y="58" width="22" height="22"/>
+            <text x="536" y="75" font-size="14" font-weight="600" fill="#20252B">3. OPA AuthZ</text>
+            <text x="506" y="102" font-size="11.5" fill="#20252B">Checks RBAC role + ABAC</text>
+            <text x="506" y="120" font-size="11.5" fill="#5A626B">tenant, site, device ID,</text>
+            <text x="506" y="138" font-size="11.5" fill="#8A6116">MFA state &amp; bundle TTL</text>
+
+            <rect x="750" y="44" width="206" height="130" rx="2" fill="#FFFFFF" stroke="#547A96" stroke-width="1.6"/>
+            <image href="assets/logos/envoy.svg" x="764" y="58" width="22" height="22"/>
+            <text x="794" y="75" font-size="14" font-weight="600" fill="#20252B">4. Envoy Enforce</text>
+            <text x="764" y="102" font-size="11.5" fill="#2C7A5B" font-weight="600">Allow → Scoped resource</text>
+            <text x="764" y="121" font-size="11.5" fill="#B54747" font-weight="600">Deny → 403 Blocked at PEP</text>
+            <text x="764" y="140" font-size="11" fill="#737B84">Fail-closed on error</text>
+
+            <rect x="1000" y="44" width="148" height="130" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
+            <g transform="translate(1014,60) scale(0.8333)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" /></g>
+            <text x="1042" y="75" font-size="14" font-weight="600" fill="#20252B">5. Audit</text>
+            <text x="1014" y="102" font-size="11.5" fill="#5A626B">Role, decision ID &amp;</text>
+            <text x="1014" y="120" font-size="11.5" fill="#5A626B">attributes logged</text>
+            <text x="1014" y="138" font-size="11.5" fill="#737B84">to local + SIEM</text>
+
+            <line x1="198" y1="109" x2="236" y2="109" stroke="#547A96" stroke-width="2.4" marker-end="url(#s08-blue)"/>
+            <line x1="448" y1="109" x2="486" y2="109" stroke="#B58119" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#s08-yellow)"/>
+            <line x1="706" y1="109" x2="744" y2="109" stroke="#547A96" stroke-width="2.4" marker-end="url(#s08-blue)"/>
+            <line x1="956" y1="109" x2="994" y2="109" stroke="#737B84" stroke-width="2.2" stroke-dasharray="3,3" marker-end="url(#s08-grey)"/>
+
+            <rect x="12" y="198" width="1136" height="48" rx="2" fill="#F2F2EE" stroke="#C9CED3"/>
+            <text x="30" y="226" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="12" font-weight="600" fill="#20252B">DELFT, NETHERLANDS HQ</text>
+            <line x1="175" y1="222" x2="965" y2="222" stroke="#547A96" stroke-width="3.2" marker-start="url(#s08-blue)" marker-end="url(#s08-blue)"/>
+            <rect x="330" y="209" width="470" height="26" rx="2" fill="#FFFFFF" stroke="#547A96"/>
+            <text x="565" y="226" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="11.5" font-weight="600" fill="#547A96">WireGuard Encrypted Tunnel + mTLS Service Auth</text>
+            <text x="1130" y="226" text-anchor="end" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="12" font-weight="600" fill="#20252B">GAZIPUR, BANGLADESH GATEWAY</text>
+          </svg>
+        </div>
+
+        <div class="grid-4" style="flex:1 1 auto">
+          <div class="surface-blue col-stack" style="justify-content:space-between; gap:8px">
+            <div>
+              <div class="panel-heading">
+                <span class="panel-heading-left"><img src="assets/logos/wireguard.svg" alt="WireGuard" class="tech-logo"> <span>WireGuard</span></span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" /></svg>
+              </div>
+              <p class="lead-line" style="font-size:11.5px; margin-bottom:5px"><strong>Encrypted Connectivity</strong></p>
+              <p class="lead-line" style="font-size:11px; color:var(--ink-muted)">Builds the site-to-site L3 tunnel. Does <strong>not</strong> authorize application requests.</p>
+            </div>
+            <span class="chip chip-blue" style="align-self:flex-start">TRANSPORT ONLY</span>
+          </div>
+
+          <div class="surface-blue col-stack" style="justify-content:space-between; gap:8px">
+            <div>
+              <div class="panel-heading">
+                <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> <span>Mutual TLS</span></span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg>
+              </div>
+              <p class="lead-line" style="font-size:11.5px; margin-bottom:5px"><strong>Service Authentication</strong></p>
+              <p class="lead-line" style="font-size:11px; color:var(--ink-muted)">Cryptographically verifies both communicating endpoints via X.509 certificates.</p>
+            </div>
+            <span class="chip chip-blue" style="align-self:flex-start">PEER IDENTITY</span>
+          </div>
+
+          <div class="surface-yellow col-stack" style="justify-content:space-between; gap:8px">
+            <div>
+              <div class="panel-heading">
+                <span class="panel-heading-left"><img src="assets/logos/opa.svg" alt="OPA" class="tech-logo"> <span>OPA</span></span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" /></svg>
+              </div>
+              <p class="lead-line" style="font-size:11.5px; margin-bottom:5px"><strong>Authorization Decision</strong></p>
+              <p class="lead-line" style="font-size:11px; color:var(--ink-muted)">Evaluates hybrid RBAC + ABAC Rego policy per request and context.</p>
+            </div>
+            <span class="chip chip-yellow" style="align-self:flex-start">POLICY DECISION</span>
+          </div>
+
+          <div class="surface col-stack" style="justify-content:space-between; gap:8px; border-top:2px solid var(--ink-primary)">
+            <div>
+              <div class="panel-heading">
+                <span class="panel-heading-left"><img src="assets/logos/envoy.svg" alt="Envoy" class="tech-logo"> <span>Envoy</span></span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></svg>
+              </div>
+              <p class="lead-line" style="font-size:11.5px; margin-bottom:5px"><strong>Access Enforcement</strong></p>
+              <p class="lead-line" style="font-size:11px; color:var(--ink-muted)">Intercepts traffic, queries OPA via <span class="mono-pill">ext_authz</span>, and permits or blocks.</p>
+            </div>
+            <span class="chip" style="align-self:flex-start">PEP ENFORCEMENT</span>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>End-to-End Flow 01 applies Slides 06–07 in runtime: encrypted tunnel + verified identity + OPA RBAC/ABAC + fail-closed Envoy PEP.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.8 min.</strong> Now we see the rules from Slides 6 and 7 running end to end. An engineer or federated partner makes an API call over TLS 1.3 with a Keycloak JWT; WireGuard protects the L3 path to Gazipur while internal service and gateway hops authenticate via SPIRE X.509-SVID mTLS; OPA checks the caller's role and attributes via ext_authz; and Envoy returns the scoped response or blocks with HTTP 403 while logging to SIEM / Wazuh.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-09" aria-label="Slide 9: From Physical Signals to Digital Intelligence">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>09 / ACT III · END-TO-END FLOW 02 · TELEMETRY & CONTROL</span></div>
+          <h1 class="slide-title">From Physical Signals to Digital Intelligence</h1>
+          <p class="slide-subtitle">Topic-scoped MQTT mTLS telemetry upward; OPA-authorized & hardware-interlocked control downward</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">09 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body" style="gap:10px">
+        <div class="surface-blue" style="padding:8px 14px">
+          <svg viewBox="0 0 1140 62" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:56px; display:block" role="img" aria-label="Telemetry flow: Sensors and Equipment to Edge Gateway to Mosquitto mTLS CN ACL to WireGuard Cloud Sync to Digital Twin Core">
+            <defs>
+  <marker id="s09a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s09a-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s09a-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s09a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s09a-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s09a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+            <text x="4" y="14" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#547A96">PRIMARY TELEMETRY FLOW (DEVICE → DIGITAL TWIN WORKLOAD)</text>
+
+            <rect x="4" y="24" width="186" height="34" rx="2" fill="#F8F8F5" stroke="#C9CED3"/>
+            <text x="97" y="45" text-anchor="middle" font-size="11.5" font-weight="600" fill="#20252B">Sensors / Equipment</text>
+
+            <rect x="234" y="24" width="186" height="34" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+            <text x="327" y="45" text-anchor="middle" font-size="11.5" font-weight="600" fill="#20252B">Edge Gateway</text>
+
+            <rect x="464" y="24" width="212" height="34" rx="2" fill="#F8F8F5" stroke="#547A96"/>
+            <text x="570" y="45" text-anchor="middle" font-size="11.5" font-weight="600" fill="#20252B">Mosquitto (mTLS + CN ACL)</text>
+
+            <rect x="720" y="24" width="190" height="34" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+            <text x="815" y="45" text-anchor="middle" font-size="11.5" font-weight="600" fill="#20252B">WireGuard + SVID Sync</text>
+
+            <rect x="954" y="24" width="182" height="34" rx="2" fill="#20252B"/>
+            <text x="1045" y="45" text-anchor="middle" font-size="11.5" font-weight="600" fill="#F8F8F5">Digital Twin Core</text>
+
+            <line x1="190" y1="41" x2="228" y2="41" stroke="#547A96" stroke-width="2.2" marker-end="url(#s09a-blue)"/>
+            <line x1="420" y1="41" x2="458" y2="41" stroke="#547A96" stroke-width="2.2" marker-end="url(#s09a-blue)"/>
+            <line x1="676" y1="41" x2="714" y2="41" stroke="#547A96" stroke-width="2.2" marker-end="url(#s09a-blue)"/>
+            <line x1="910" y1="41" x2="948" y2="41" stroke="#547A96" stroke-width="2.2" marker-end="url(#s09a-blue)"/>
+          </svg>
+        </div>
+
+        <div class="illus-seamless" style="flex:1 1 auto; display:flex; align-items:center; justify-content:center">
+          <div style="position:relative; height:100%; max-height:290px; aspect-ratio:1376/768">
+            <img src="assets/illustrations/illus-07-iot-twin.jpg" alt="Physical industrial equipment mirroring into translucent Digital Twin geometry" class="illus-img" style="width:100%; height:100%">
+            <svg class="svg-overlay" viewBox="0 0 1376 768" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="130" y="654" width="290" height="36" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+              <text x="275" y="677" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="13.5" font-weight="600" fill="#20252B">PHYSICAL OT ASSETS (GAZIPUR, BANGLADESH)</text>
+
+              <rect x="936" y="654" width="310" height="36" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+              <text x="1091" y="677" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="13.5" font-weight="600" fill="#36566E">DIGITAL TWIN MODEL (CLOUD)</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="surface-yellow" style="padding:8px 14px">
+          <svg viewBox="0 0 1140 82" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:76px; display:block" role="img" aria-label="Command safety flow: Digital Twin to OPA RBAC/ABAC Authorization to Local Safety Validation to PLC and Independent Hardware Safety Interlocks">
+            <defs>
+  <marker id="s09b-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s09b-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s09b-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s09b-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s09b-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s09b-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+            <text x="4" y="14" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#8A6116">REVERSE COMMAND FLOW — SOFTWARE AUTHZ SEPARATED FROM HARDWARE LIFE-SAFETY</text>
+
+            <rect x="4" y="24" width="194" height="36" rx="2" fill="#20252B"/>
+            <text x="101" y="46" text-anchor="middle" font-size="11.5" font-weight="600" fill="#F8F8F5">Digital Twin Command</text>
+
+            <rect x="246" y="24" width="218" height="36" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
+            <text x="355" y="46" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8A6116">OPA RBAC + ABAC Check</text>
+
+            <rect x="512" y="24" width="244" height="36" rx="2" fill="#F8F8F5" stroke="#547A96"/>
+            <text x="634" y="46" text-anchor="middle" font-size="11.5" font-weight="600" fill="#20252B">Local Safety Validation (Replay/Bounds)</text>
+
+            <rect x="804" y="24" width="332" height="36" rx="2" fill="#FBF0F0" stroke="#B54747" stroke-width="1.6"/>
+            <text x="970" y="46" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B54747">PLC / Controller + Hardware Safety Interlocks</text>
+
+            <line x1="198" y1="42" x2="240" y2="42" stroke="#B58119" stroke-width="2.2" marker-end="url(#s09b-yellow)"/>
+            <line x1="464" y1="42" x2="506" y2="42" stroke="#547A96" stroke-width="2.2" marker-end="url(#s09b-blue)"/>
+            <line x1="756" y1="42" x2="798" y2="42" stroke="#B54747" stroke-width="2.2" marker-end="url(#s09b-red)"/>
+
+            <text x="355" y="76" text-anchor="middle" font-size="9.5" fill="#737B84">Software verifies who may request</text>
+            <text x="970" y="76" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B54747">Hardwired PLC E-stops &amp; limits act independently of OPA/cloud</text>
+          </svg>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>End-to-End Flow 02: Device X.509 CN binds Mosquitto topic ACLs upward; OPA + local safety + hardware interlocks guard actuation downward.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.8 min.</strong> Slide 9 walks through our second end-to-end flow: industrial devices connecting via Step-CA mTLS certificates into Mosquitto (where the certificate CN locks each device to its own MQTT topic), syncing securely over WireGuard with SPIRE workload SVIDs into the Digital Twin Core.</p>
+        <p>Going downward, software authorization in OPA never replaces physical engineering: local replay and range checks run at the gateway, and hardwired PLC safety interlocks enforce physical limits independently.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-10" aria-label="Slide 10: The Edge Keeps Operating">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>10 / ACT III · 24-HOUR OFFLINE & STOLEN CREDENTIAL SCENARIO</span></div>
+          <h1 class="slide-title">The Edge Keeps Operating</h1>
+          <p class="slide-subtitle">Sustaining approved local operations across a 24h WAN outage—even if a device credential is suspected stolen</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">10 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body grid-42-58 fill-h" style="gap:18px">
+        <div class="col-stack" style="gap:10px">
+          <div class="illus-frame fill-h" style="padding:8px">
+            <div style="position:relative; width:100%; height:100%; aspect-ratio:1200/896; margin:auto">
+              <img src="assets/illustrations/illus-08-offline.jpg" alt="Edge gateway operating locally inside trust ring while upstream cloud is disconnected" class="illus-img" style="width:100%; height:100%">
+              <svg class="svg-overlay" viewBox="0 0 1200 896" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="330" y="138" width="235" height="44" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+                <g transform="translate(344,148) scale(0.9167)" fill="none" stroke="#B54747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01" />
+  <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+  <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+  <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+  <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+  <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+  <path d="m2 2 20 20" /></g>
+                <text x="374" y="166" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="14" font-weight="600" fill="#B54747">WAN LINK OFFLINE (24H)</text>
+
+                <rect x="90" y="766" width="1020" height="88" rx="2" fill="#FFFFFF" stroke="#F2D594" stroke-width="1.6"/>
+                <text x="600" y="802" text-anchor="middle" font-size="18.5" font-weight="600" fill="#20252B">Active Local Edge Stack (Autonomous Containment)</text>
+                <text x="600" y="832" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="14" font-weight="600" fill="#8A6116">Signed OPA Cache · Local MQTT · Registry &amp; Denylist · WAL Buffer · Audit</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-stack" style="justify-content:space-between; gap:10px">
+          <div class="grid-2" style="gap:12px; flex:1 1 auto">
+            <div class="surface col-stack" style="border-top:2px solid var(--semantic-green); gap:11px; justify-content:center">
+              <div class="panel-heading" style="margin-bottom:2px">
+                <span class="panel-heading-left" style="color:var(--semantic-green); font-size:13px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg> <span>Continues Locally</span></span>
+              </div>
+              <ul class="clean-list" style="gap:8px; font-size:10.8px">
+                <li><span class="dot dot-green"></span><span><strong>Sensor collection</strong> for valid, non-denylisted device certs</span></li>
+                <li><span class="dot dot-green"></span><span><strong>Approved local automation</strong> via hourly-synced OPA bundles</span></li>
+                <li><span class="dot dot-green"></span><span><strong>Local telemetry buffering</strong> in encrypted 24h+ WAL queue</span></li>
+                <li><span class="dot dot-green"></span><span><strong>Offline <span class="mono-pill">site-op</span> break-glass:</strong> Hardware FIDO2 <span class="mono-pill">Ed25519-SK</span> SSH/CLI (audit-logged)</span></li>
+              </ul>
+            </div>
+
+            <div class="surface col-stack" style="border-top:2px solid var(--semantic-red); gap:11px; justify-content:center">
+              <div class="panel-heading" style="margin-bottom:2px">
+                <span class="panel-heading-left" style="color:var(--semantic-red); font-size:13px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></svg> <span>Blocked / Containment</span></span>
+              </div>
+              <ul class="clean-list" style="gap:8px; font-size:10.8px">
+                <li><span class="dot dot-red"></span><span><strong>Stolen device credential:</strong> <span class="mono-pill">dynsec</span> <span class="mono-pill">disableClient</span> kills active session; <span class="mono-pill">SIGHUP</span> CRL blocks new handshakes</span></li>
+                <li><span class="dot dot-red"></span><span><strong>Compromised gateway / remote cmds:</strong> Delft, Netherlands hub revokes WireGuard peer (<span class="mono-pill">wg set … remove</span>)</span></li>
+                <li><span class="dot dot-red"></span><span><strong>Cloud Admin, Twin Eng &amp; Partner calls</strong> fail closed offline (<span class="mono-pill">15m</span> JWT); only <span class="mono-pill">site-op</span> FIDO2 CLI remains</span></li>
+                <li><span class="dot dot-red"></span><span><strong>Expired OPA / clock tamper:</strong> Rego <span class="mono-pill">not_after</span> (<span class="mono-pill">48h</span>) &amp; RTC drift bounds fail closed</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="surface" style="padding:10px 14px">
+            <svg viewBox="0 0 660 66" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:60px; display:block" role="img" aria-label="Recovery workflow: Disconnect, Local Containment and Operation, Reconnect, Secure Synchronization">
+              <defs>
+  <marker id="s10-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s10-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s10-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s10-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s10-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s10-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+              <text x="2" y="13" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#547A96">DISCONNECT &amp; RECOVERY LIFECYCLE</text>
+              <rect x="2" y="24" width="130" height="36" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+              <text x="67" y="46" text-anchor="middle" font-size="11" font-weight="600" fill="#B54747">1. Disconnect</text>
+
+              <rect x="162" y="24" width="166" height="36" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
+              <text x="245" y="46" text-anchor="middle" font-size="11" font-weight="600" fill="#8A6116">2. Local Contain &amp; Ops</text>
+
+              <rect x="358" y="24" width="126" height="36" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+              <text x="421" y="46" text-anchor="middle" font-size="11" font-weight="600" fill="#20252B">3. Reconnect</text>
+
+              <rect x="514" y="24" width="144" height="36" rx="2" fill="#EDF6F1" stroke="#2C7A5B"/>
+              <text x="586" y="46" text-anchor="middle" font-size="11" font-weight="600" fill="#2C7A5B">4. CRL &amp; Buffer Sync</text>
+
+              <line x1="132" y1="42" x2="158" y2="42" stroke="#B58119" stroke-width="2" marker-end="url(#s10-yellow)"/>
+              <line x1="328" y1="42" x2="354" y2="42" stroke="#547A96" stroke-width="2" marker-end="url(#s10-blue)"/>
+              <line x1="484" y1="42" x2="510" y2="42" stroke="#2C7A5B" stroke-width="2" marker-end="url(#s10-green)"/>
+            </svg>
+          </div>
+
+          <div class="surface-yellow" style="padding:9px 13px">
+            <p class="lead-line" style="font-size:10.5px"><strong>Offline TTL, Clock &amp; Revocation Boundary:</strong> Hourly online OPA bundle sync ensures <span class="mono-pill">48h</span> <span class="mono-pill">not_after</span> leaves ≥44h offline runway; hardware RTC drift bounds (&lt;±5s/24h) + authenticated NTP on reconnect prevent clock-skew bypass. <span class="mono-pill">site-op</span> uses local FIDO2 <span class="mono-pill">Ed25519-SK</span> SSH to run <span class="mono-pill">dynsec disableClient</span> (kicks active sessions) + <span class="mono-pill">SIGHUP</span> CRL reload (blocks new TLS).</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Panel constraint ready: Stolen credential isolated via local denylist &amp; ACL strip while safe operations continue and fail-closed RBAC holds.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~2.0 min.</strong> Slide 10 directly answers the 24-hour disconnection plus suspected stolen device credential panel scenario.</p>
+        <p>While WAN is down, healthy devices keep publishing into the 24h+ encrypted WAL queue, and hourly-synced OPA bundles (48h not_after, leaving ≥44h offline runway) enforce safe local automation. Hardware RTC drift bounds (&lt;±5s/24h) and monotonic clocks prevent offline clock-skew bypass, failing closed on tamper and resyncing via authenticated NTP on reconnect. Edge SPIRE SVIDs use a 48h offline grace TTL, device certs use 7d TTLs, and Step-CA CRLs are issued with <code>nextUpdate &gt;= 72h</code> so offline CRL validation does not expire mid-outage. When a device credential is suspected stolen, the local <code>site-op</code> authenticates via hardware FIDO2 Ed25519-SK SSH/CLI (logged to the hash-chained audit log), denylists the cert, runs Mosquitto <code>dynsec disableClient</code> (matched via <code>use_identity_as_username</code> CN) to terminate active connections immediately, and reloads CRLs via <code>SIGHUP</code> to block new TLS handshakes; if an edge gateway itself is compromised, the Delft, Netherlands hub removes its WireGuard peer (<code>wg set … remove</code>). Remote CRLs sync immediately upon reconnect.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-11" aria-label="Slide 11: Detect. Isolate. Recover.">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>11 / ACT IV · THREAT MODEL, MONITORING & RESPONSE</span></div>
+          <h1 class="slide-title">Detect. Isolate. Recover.</h1>
+          <p class="slide-subtitle">Key industrial threat vectors mapped cleanly to Zero-Trust controls, telemetry, and incident response</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">11 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body" style="gap:7px">
+        <div class="illus-frame fill-h" style="padding:7px 14px">
+          <svg viewBox="0 0 1160 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapping 8 key industrial threats with Severity and Likelihood to 6 Zero-Trust security controls">
+            <defs>
+  <marker id="s11-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s11-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s11-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s11-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s11-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s11-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+            <text x="16" y="16" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10.5" font-weight="600" fill="#B54747">KEY THREAT VECTORS (8 RISKS · SEV / LIKELIHOOD)</text>
+            <text x="588" y="16" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10.5" font-weight="600" fill="#737B84">ZERO-TRUST CONTROL MAPPING</text>
+            <text x="844" y="16" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10.5" font-weight="600" fill="#547A96">TECHNICAL MITIGATIONS</text>
+
+            <rect x="16" y="28" width="322" height="35" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+            <g transform="translate(26,37) scale(0.6667)" fill="none" stroke="#B54747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></g>
+            <text x="48" y="50" font-size="11.5" font-weight="600" fill="#20252B">1. Credential Theft &amp; Token Leak</text>
+            <text x="330" y="49" text-anchor="end" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9" font-weight="600" fill="#B54747">CRIT/MED</text>
+
+            <rect x="16" y="69" width="322" height="35" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+            <g transform="translate(26,78) scale(0.6667)" fill="none" stroke="#B54747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" /></g>
+            <text x="48" y="91" font-size="11.5" font-weight="600" fill="#20252B">2. Device Spoofing</text>
+            <text x="330" y="90" text-anchor="end" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9" font-weight="600" fill="#B54747">HIGH/MED</text>
+
+            <rect x="16" y="110" width="322" height="35" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+            <g transform="translate(26,119) scale(0.6667)" fill="none" stroke="#B54747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" /></g>
+            <text x="48" y="132" font-size="11.5" font-weight="600" fill="#20252B">3. Man-in-the-Middle (MitM)</text>
+            <text x="330" y="131" text-anchor="end" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9" font-weight="600" fill="#8A6116">HIGH/LOW</text>
+
+            <rect x="16" y="151" width="322" height="35" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+            <g transform="translate(26,160) scale(0.6667)" fill="none" stroke="#B54747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m14.5 9.5-5 5" />
+  <path d="m9.5 9.5 5 5" /></g>
+            <text x="48" y="173" font-size="11.5" font-weight="600" fill="#20252B">4. Lateral / Over-Privileged Access</text>
+            <text x="330" y="172" text-anchor="end" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9" font-weight="600" fill="#B54747">CRIT/MED</text>
+
+            <rect x="16" y="192" width="322" height="35" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+            <g transform="translate(26,201) scale(0.6667)" fill="none" stroke="#B54747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" /></g>
+            <text x="48" y="214" font-size="11.5" font-weight="600" fill="#20252B">5. Command Replay</text>
+            <text x="330" y="213" text-anchor="end" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9" font-weight="600" fill="#8A6116">HIGH/LOW</text>
+
+            <rect x="16" y="233" width="322" height="35" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+            <g transform="translate(26,242) scale(0.6667)" fill="none" stroke="#B54747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M9 17v-2a2 2 0 0 0-4 0v2" />
+  <rect width="8" height="5" x="3" y="17" rx="1" /></g>
+            <text x="48" y="255" font-size="11.5" font-weight="600" fill="#20252B">6. Policy / Bundle Tampering</text>
+            <text x="330" y="254" text-anchor="end" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9" font-weight="600" fill="#B54747">CRIT/LOW</text>
+
+            <rect x="16" y="274" width="322" height="35" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+            <g transform="translate(26,283) scale(0.6667)" fill="none" stroke="#B54747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></g>
+            <text x="48" y="296" font-size="11.5" font-weight="600" fill="#20252B">7. Gateway Compromise</text>
+            <text x="330" y="295" text-anchor="end" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9" font-weight="600" fill="#B54747">CRIT/LOW</text>
+
+            <rect x="16" y="315" width="322" height="35" rx="2" fill="#FBF0F0" stroke="#EBC5C5"/>
+            <g transform="translate(26,324) scale(0.6667)" fill="none" stroke="#B54747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></g>
+            <text x="48" y="337" font-size="11.5" font-weight="600" fill="#20252B">8. Insider &amp; Physical Tampering</text>
+            <text x="330" y="336" text-anchor="end" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9" font-weight="600" fill="#8A6116">HIGH/MED</text>
+
+            <rect x="844" y="28" width="300" height="45" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+            <g transform="translate(856,42) scale(0.7083)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 11 2 2 4-4" />
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" /></g>
+            <text x="882" y="55" font-size="12.2" font-weight="600" fill="#20252B">Keycloak MFA, Short TTL &amp; Session Kill</text>
+
+            <rect x="844" y="83" width="300" height="45" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+            <g transform="translate(856,97) scale(0.7083)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></g>
+            <text x="882" y="110" font-size="12.2" font-weight="600" fill="#20252B">WireGuard + mTLS + TPM Hardware Keys</text>
+
+            <rect x="844" y="138" width="300" height="45" rx="2" fill="#FFFFFF" stroke="#547A96"/>
+            <g transform="translate(856,152) scale(0.7083)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></g>
+            <text x="882" y="165" font-size="12.2" font-weight="600" fill="#20252B">Envoy RBAC/ABAC + Mosquitto ACLs</text>
+
+            <rect x="844" y="193" width="300" height="45" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
+            <g transform="translate(856,207) scale(0.7083)" fill="none" stroke="#8A6116" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></g>
+            <text x="882" y="220" font-size="12.2" font-weight="600" fill="#20252B">Command UUID, Nonce &amp; Expiry Envelope</text>
+
+            <rect x="844" y="248" width="300" height="45" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
+            <g transform="translate(856,262) scale(0.7083)" fill="none" stroke="#8A6116" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="m9 15 2 2 4-4" /></g>
+            <text x="882" y="275" font-size="12.2" font-weight="600" fill="#20252B">Signed OPA Bundles + Rego TTL Gate</text>
+
+            <rect x="844" y="303" width="300" height="45" rx="2" fill="#FFFFFF" stroke="#20252B"/>
+            <g transform="translate(856,317) scale(0.7083)" fill="none" stroke="#20252B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" /></g>
+            <text x="882" y="330" font-size="11.8" font-weight="600" fill="#20252B">Secure Boot, TPM-LUKS FDE &amp; Wazuh FIM</text>
+
+            <path d="M 338 45 C 480 45, 660 50, 838 50" fill="none" stroke="#547A96" stroke-width="2" marker-end="url(#s11-blue)"/>
+            <path d="M 338 86 C 480 86, 660 100, 838 100" fill="none" stroke="#547A96" stroke-width="2" marker-end="url(#s11-blue)"/>
+            <path d="M 338 127 C 480 127, 660 112, 838 112" fill="none" stroke="#547A96" stroke-width="2" marker-end="url(#s11-blue)"/>
+            <path d="M 338 168 C 480 168, 660 160, 838 160" fill="none" stroke="#547A96" stroke-width="2" marker-end="url(#s11-blue)"/>
+            <path d="M 338 209 C 480 209, 660 215, 838 215" fill="none" stroke="#B58119" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#s11-yellow)"/>
+            <path d="M 338 250 C 480 250, 660 270, 838 270" fill="none" stroke="#B58119" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#s11-yellow)"/>
+            <path d="M 338 291 C 480 291, 660 320, 838 320" fill="none" stroke="#20252B" stroke-width="2" marker-end="url(#s11-charcoal)"/>
+            <path d="M 338 332 C 480 332, 660 335, 838 335" fill="none" stroke="#20252B" stroke-width="1.8" stroke-dasharray="3,3" marker-end="url(#s11-charcoal)"/>
+          </svg>
+        </div>
+
+        <div class="surface-yellow" style="padding:6px 12px; flex-shrink:0">
+          <p class="lead-line" style="font-size:10px"><strong>Residual Risk:</strong> (1) Legacy non-TLS OT devices behind gateway adapters remain <span class="mono-pill">assurance=low</span> and rely on VLAN isolation + PLC hardware safety interlocks; (2) Cloud-issued CRLs face propagation delay during a WAN cut until reconnect unless locally denylisted by <span class="mono-pill">site-op</span>.</p>
+        </div>
+
+        <div class="grid-2" style="gap:14px; flex-shrink:0">
+          <div class="surface-blue" style="padding:9px 14px; display:flex; align-items:center; gap:10px">
+            <img src="assets/logos/prometheus.svg" alt="Prometheus" class="tech-logo">
+            <img src="assets/logos/grafana.svg" alt="Grafana OSS" class="tech-logo">
+            <img src="assets/logos/wazuh.svg" alt="Wazuh" class="tech-logo">
+            <img src="assets/logos/opensearch.svg" alt="OpenSearch" class="tech-logo">
+            <div>
+              <div style="font-size:12px; font-weight:600; color:var(--ink-primary)">Observability — Prometheus, Grafana OSS, Wazuh &amp; OpenSearch</div>
+              <div style="font-size:10.5px; color:var(--ink-secondary)">Tracks auth failures, cert TTLs, buffer depth, FIM alerts, OPA decision &amp; review logs.</div>
+            </div>
+          </div>
+
+          <div class="surface" style="padding:9px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px">
+            <div class="chip chip-blue">1. DETECT</div>
+            <span style="color:var(--ink-muted)">→</span>
+            <div class="chip chip-yellow">2. ISOLATE ID / PORT</div>
+            <span style="color:var(--ink-muted)">→</span>
+            <div class="chip chip-red">3. REVOKE &amp; QUARANTINE</div>
+            <span style="color:var(--ink-muted)">→</span>
+            <div class="chip chip-green">4. RE-ATTEST</div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Audit integrity relies on append-only local storage, SHA-256 hash chaining, OS permissions, and off-box OpenSearch replication.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.8 min.</strong> Slide 11 maps eight concrete industrial threats—with explicit Severity and Likelihood tags—cleanly to our Zero-Trust controls, including Secure Boot and TPM 2.0-bound LUKS full-disk encryption on the gateway. Prometheus and Grafana watch system health and queue depth, while Wazuh FIM and OpenSearch collect hash-chained security and access review logs so incident response follows Detect → Isolate → Revoke → Re-Attest, with residual risks on legacy low-assurance adapters and offline CRL propagation explicitly tracked.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-12" aria-label="Slide 12: Open-Source Stack, Alternatives and License Compliance">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>12 / ACT IV · TECHNOLOGY SELECTION & LICENSING</span></div>
+          <h1 class="slide-title">Open-Source Stack, Alternatives & License Compliance</h1>
+          <p class="slide-subtitle">Verified upstream building blocks, evaluated alternatives, commercial-use governance & research methodology</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">12 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body grid-68-32 fill-h" style="gap:14px">
+        <div class="surface col-stack" style="padding:8px 11px; justify-content:center">
+          <table class="data-table" style="font-size:10px; line-height:1.28">
+            <thead>
+              <tr>
+                <th style="width:22%">Building Block (Rel.)</th>
+                <th style="width:13%">Purpose</th>
+                <th style="width:18%">License &amp; Duties</th>
+                <th style="width:17%">Alternative</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/keycloak.svg" alt="Keycloak" class="tech-logo-sm"> <strong>Keycloak</strong> <span class="mono-pill">26.x</span></div></td>
+                <td>Human IAM</td>
+                <td><span class="chip chip-green">Apache-2.0</span></td>
+                <td>Authentik (MIT/Ent.)</td>
+                <td>Full OSS OIDC/SAML/MFA without paid enterprise core.</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/spire.svg" alt="SPIRE" class="tech-logo-sm"> <strong>SPIRE</strong> <span class="mono-pill">1.16.x</span></div></td>
+                <td>Workload ID</td>
+                <td><span class="chip chip-green">Apache-2.0</span></td>
+                <td>Consul Connect (MPL-2)</td>
+                <td>CNCF graduated; zero-touch X.509-SVID attestation.</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/openbao.svg" alt="OpenBao" class="tech-logo-sm"> <strong>OpenBao</strong> <span class="mono-pill">2.7.x</span></div></td>
+                <td>Secrets / PKI</td>
+                <td><span class="chip chip-blue">MPL-2.0</span></td>
+                <td>Vault (BSL-1.1)</td>
+                <td>OpenSSF fork; avoids Vault v1.15+ BSL-1.1 lock.</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/smallstep.svg" alt="Step-CA" class="tech-logo-sm"> <strong>Step-CA</strong> <span class="mono-pill">0.30.x</span></div></td>
+                <td>Device PKI</td>
+                <td><span class="chip chip-green">Apache-2.0</span></td>
+                <td>cert-manager (Ap-2)</td>
+                <td>Lightweight ACME/JWK/RA (<span class="mono-pill">vaultcas</span>) for edge devices.</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/envoy.svg" alt="Envoy" class="tech-logo-sm"> <strong>Envoy</strong> <span class="mono-pill">1.40.x</span></div></td>
+                <td>PEP Proxy</td>
+                <td><span class="chip chip-green">Apache-2.0</span></td>
+                <td>NGINX (BSD-2)</td>
+                <td>Native gRPC <span class="mono-pill">ext_authz</span> &amp; SPIFFE SDS mTLS.</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/wireguard.svg" alt="WireGuard" class="tech-logo-sm"> <strong>WireGuard</strong> <span class="mono-pill">5.6+</span></div></td>
+                <td>Site Tunnel</td>
+                <td><span class="chip chip-yellow">GPL-2.0</span></td>
+                <td>strongSwan (GPL-2)</td>
+                <td>Minimal crypto surface; kernel-native speed (Go: MIT).</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/opa.svg" alt="OPA" class="tech-logo-sm"> <strong>OPA</strong> <span class="mono-pill">1.23.x</span></div></td>
+                <td>Policy Engine</td>
+                <td><span class="chip chip-green">Apache-2.0</span></td>
+                <td>Cedar (Apache-2.0)</td>
+                <td>CNCF graduated; Envoy plugin + signed offline bundles.</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/mosquitto.svg" alt="Mosquitto" class="tech-logo-sm"> <strong>Mosquitto</strong> <span class="mono-pill">2.1.x</span></div></td>
+                <td>Edge MQTT</td>
+                <td><span class="chip chip-blue">EPL-2 / BSD-3</span></td>
+                <td>EMQX (BSL-1.1 v5.9+)</td>
+                <td>C broker w/ <span class="mono-pill">dynsec</span>; avoids EMQX cluster commercial lock.</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/prometheus.svg" alt="Prometheus" class="tech-logo-sm"> <strong>Prometheus</strong> <span class="mono-pill">3.16.x</span></div></td>
+                <td>Metrics</td>
+                <td><span class="chip chip-green">Apache-2.0</span></td>
+                <td>Zabbix (AGPL-3.0)</td>
+                <td>Pull-based cloud/edge standard; permissive terms.</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/grafana.svg" alt="Grafana OSS" class="tech-logo-sm"> <strong>Grafana OSS</strong> <span class="mono-pill">13.3.x</span></div></td>
+                <td>Dashboards</td>
+                <td><span class="chip chip-red">AGPL-3.0</span></td>
+                <td>OpenSearch Dash. (Ap-2)</td>
+                <td>Rich industrial UI; kept unmodified (or Ap-2 fallback).</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><img src="assets/logos/wazuh.svg" alt="Wazuh + OpenSearch" class="tech-logo-sm"> <strong>Wazuh + OpenSearch</strong></div></td>
+                <td>SIEM / HIDS</td>
+                <td><span class="chip chip-yellow">GPL-2 / AGPL-3</span> <span style="font-size:9.5px">+ Ap-2</span></td>
+                <td>Falco / ELK (SSPL)</td>
+                <td>Core GPL-2, engine AGPL-3, Indexer Ap-2; avoids ELK SSPL.</td>
+              </tr>
+              <tr>
+                <td><div class="cell-tech"><strong>SQLite + SQLCipher</strong></div></td>
+                <td>Edge WAL/Reg.</td>
+                <td><span class="chip chip-green">BSD-3-Clause</span></td>
+                <td>bbolt / NATS JS (Ap-2)</td>
+                <td>Zero-daemon AES-256 single-file edge persistence.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="col-stack" style="justify-content:space-between; gap:10px">
+          <div class="surface-yellow col-stack" style="gap:6px; padding:10px 13px">
+            <div class="panel-heading" style="margin-bottom:0">
+              <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg> <span>Commercial Use &amp; Obligations</span></span>
+            </div>
+            <p class="lead-line" style="font-size:10.5px">Commercial internal &amp; service use is permitted across all selected projects (avoiding Vault &amp; EMQX v5.9+ <strong>BSL-1.1</strong> locks).</p>
+            <ul class="clean-list" style="gap:5.5px; font-size:10.5px">
+              <li><span class="dot"></span><span><strong>Apache-2.0 / BSD-3:</strong> Preserve notices &amp; LICENSE attributions.</span></li>
+              <li><span class="dot dot-yellow"></span><span><strong>MPL-2.0 (OpenBao):</strong> File-level copyleft on modified Go files.</span></li>
+              <li><span class="dot dot-yellow"></span><span><strong>GPL-2.0 / EPL-2.0:</strong> Binary redistribution duties; elect BSD-3 on Mosquitto.</span></li>
+              <li><span class="dot dot-red"></span><span><strong>AGPL-3.0 (Grafana/Wazuh eng.):</strong> Network-use disclosure if modified &amp; exposed.</span></li>
+              <li><span class="dot"></span><span><strong>OT Adapter SBOM Gate:</strong> CI CycloneDX/SPDX checks enforce <span class="mono-pill">libmodbus</span> (<strong>LGPL-2.1+</strong>) dynamic vs. static linking duties in Go/Rust/C builds.</span></li>
+            </ul>
+          </div>
+
+          <div class="surface-blue col-stack" style="gap:6px; padding:10px 13px; flex:1 1 auto">
+            <div class="panel-heading" style="margin-bottom:0">
+              <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg> <span>Research Approach &amp; Sources</span></span>
+            </div>
+            <ul class="clean-list" style="gap:6px; font-size:10.5px">
+              <li><span class="dot"></span><span><strong>Primary Verification (Dec 2026):</strong> Checked official project docs &amp; upstream <span class="mono-pill">LICENSE</span>/<span class="mono-pill">COPYING</span> files on GitHub &amp; <span class="mono-pill">git.zx2c4.com</span>.</span></li>
+              <li><span class="dot"></span><span><strong>Maturity &amp; Maintainability:</strong> Evaluated CNCF / LF / Eclipse stewardship, release cadence, CVE response &amp; zero-custom-fork upgradeability.</span></li>
+              <li><span class="dot"></span><span><strong>Operational Fit:</strong> Helm/Terraform for cloud; low-footprint C/Go/SQLCipher Compose + systemd for edge; custom glue limited to audit/OT adapters.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Sources (github.com/*): keycloak/keycloak, spiffe/spire, openbao/openbao, smallstep/certificates, envoyproxy/envoy, wireguard-linux (git.zx2c4.com), open-policy-agent/opa, eclipse-mosquitto/mosquitto, prometheus/prometheus, grafana/grafana, wazuh/wazuh, opensearch-project/OpenSearch, sqlcipher/sqlcipher.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~2.0 min.</strong> Slide 12 presents all twelve core open-source building blocks, evaluated alternatives, and exact upstream license terms verified directly in official repositories. Notice we avoided BSL-1.1 restrictions on Vault and EMQX (v5.9+ caps free use at one node and gates clustering), accurately noted Wazuh's GPL-2.0 core / AGPL-3.0 engine / Apache-2.0 indexer split, and added CI CycloneDX/SPDX SBOM gates for transitive OT library risks like libmodbus (LGPL-2.1+).</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-13" aria-label="Slide 13: Phased Rollout, PoC, Validation and Artifacts">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>13 / ACT V · DELIVERY ROADMAP, PoC & VALIDATION</span></div>
+          <h1 class="slide-title">Phased Rollout, PoC, Validation & Artifacts</h1>
+          <p class="slide-subtitle">12-week staged introduction, minimal proof-of-concept topology, concrete engineering deliverables & validation tests</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">13 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body grid-48-52 fill-h" style="gap:16px">
+        <div class="col-stack" style="justify-content:space-between; gap:10px">
+          <div class="illus-frame" style="height:226px; padding:8px 10px">
+            <svg viewBox="0 0 540 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimal Proof of Concept Scope: Netherlands Simulation to WireGuard to Gazipur, Bangladesh Edge">
+              <defs>
+  <marker id="s13poc-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s13poc-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s13poc-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s13poc-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s13poc-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s13poc-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+              <text x="8" y="15" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="9.5" font-weight="600" fill="#547A96">MINIMAL PROOF OF CONCEPT (END-TO-END VALIDATION TESTBED)</text>
+
+              <rect x="8" y="26" width="212" height="170" rx="2" fill="#F8F8F5" stroke="#547A96"/>
+              <text x="18" y="43" font-size="10.5" font-weight="600" fill="#547A96">Delft, Netherlands Sim</text>
+              <rect x="18" y="52" width="192" height="28" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+              <text x="26" y="70" font-size="10" fill="#20252B">1× Keycloak + 1× SPIRE Server</text>
+              <rect x="18" y="86" width="192" height="28" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+              <text x="26" y="104" font-size="10" fill="#20252B">1× OpenBao + 1× Step-CA</text>
+              <rect x="18" y="120" width="192" height="28" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+              <text x="26" y="138" font-size="10" fill="#20252B">1× Twin Core Sim + Central OPA</text>
+              <rect x="18" y="154" width="192" height="32" rx="2" fill="#DCE8EF" stroke="#547A96"/>
+              <text x="26" y="174" font-size="10" fill="#20252B">1× Prom + Grafana + Wazuh Sim</text>
+
+              <line x1="220" y1="112" x2="310" y2="112" stroke="#547A96" stroke-width="2.4" marker-start="url(#s13poc-blue)" marker-end="url(#s13poc-blue)"/>
+              <rect x="228" y="92" width="74" height="36" rx="2" fill="#FFFFFF" stroke="#547A96"/>
+              <text x="265" y="108" text-anchor="middle" font-size="9.5" font-weight="600" fill="#547A96">WireGuard</text>
+              <text x="265" y="121" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="8.5" fill="#20252B">+ mTLS</text>
+
+              <rect x="312" y="26" width="220" height="170" rx="2" fill="#F8F8F5" stroke="#B58119"/>
+              <text x="322" y="43" font-size="10.5" font-weight="600" fill="#8A6116">Gazipur, Bangladesh Edge</text>
+              <rect x="322" y="52" width="200" height="38" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+              <text x="330" y="69" font-size="10" font-weight="600" fill="#20252B">1× Linux Edge Gateway</text>
+              <text x="330" y="82" font-size="9" fill="#5A626B">Envoy + Local OPA + WAL Buffer</text>
+              <rect x="322" y="96" width="200" height="28" rx="2" fill="#FFFFFF" stroke="#C9CED3"/>
+              <text x="330" y="114" font-size="10" font-weight="600" fill="#20252B">1× Mosquitto MQTTS Broker</text>
+              <rect x="322" y="130" width="200" height="56" rx="2" fill="#FEF7E6" stroke="#F2D594"/>
+              <text x="330" y="147" font-size="10" font-weight="600" fill="#8A6116">2–3 IoT Devices / Simulators</text>
+              <text x="330" y="162" font-size="9" fill="#5A626B">• X.509 Sensor + Door/HVAC Sim</text>
+              <text x="330" y="176" font-size="9" fill="#5A626B">• Legacy Protocol Adapter Test</text>
+            </svg>
+          </div>
+
+          <div class="surface col-stack" style="gap:8px; padding:10px 12px; flex:1 1 auto">
+            <div style="display:flex; align-items:center; justify-content:space-between">
+              <span class="kicker" style="color:var(--accent-blue)">Main Implementation Artifacts</span>
+              <span class="chip">DELIVERABLES</span>
+            </div>
+            <div class="grid-2" style="gap:8px; flex:1 1 auto">
+              <div style="padding:8px 10px; background:var(--bg-canvas); border:1px solid var(--border); border-left:3px solid var(--accent-yellow)">
+                <div style="font-size:11px; font-weight:600; color:var(--ink-primary); margin-bottom:2px">1. Policy-as-Code</div>
+                <div style="font-size:10px; color:var(--ink-secondary)">OPA Rego modules (RBAC/ABAC + <span class="mono-pill">not_after</span>) &amp; bundle-signing CI pipeline.</div>
+              </div>
+              <div style="padding:8px 10px; background:var(--bg-canvas); border:1px solid var(--border); border-left:3px solid var(--accent-blue)">
+                <div style="font-size:11px; font-weight:600; color:var(--ink-primary); margin-bottom:2px">2. Service Configs</div>
+                <div style="font-size:10px; color:var(--ink-secondary)">Envoy <span class="mono-pill">ext_authz</span> YAML, Mosquitto mTLS/ACL &amp; WireGuard + <span class="mono-pill">nftables</span> rules.</div>
+              </div>
+              <div style="padding:8px 10px; background:var(--bg-canvas); border:1px solid var(--border); border-left:3px solid var(--semantic-green)">
+                <div style="font-size:11px; font-weight:600; color:var(--ink-primary); margin-bottom:2px">3. Deployment Code (IaC)</div>
+                <div style="font-size:10px; color:var(--ink-secondary)">Terraform / Helm charts for cloud &amp; Docker Compose / systemd for edge gateway.</div>
+              </div>
+              <div style="padding:8px 10px; background:var(--bg-canvas); border:1px solid var(--border); border-left:3px solid var(--ink-primary)">
+                <div style="font-size:11px; font-weight:600; color:var(--ink-primary); margin-bottom:2px">4. Test Plans &amp; Runbooks</div>
+                <div style="font-size:10px; color:var(--ink-secondary)">RBAC negative tests, 24h outage drill, key-rotation SOP &amp; IR playbooks.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface fill-h col-stack" style="padding:11px 14px; justify-content:space-between; gap:8px">
+          <div style="display:flex; align-items:center; justify-content:space-between">
+            <span class="kicker" style="color:var(--accent-blue)">Staged 12-Week Plan, Dependencies &amp; Risks</span>
+            <span class="chip chip-yellow">PROPOSED TIMELINE</span>
+          </div>
+
+          <div class="col-stack" style="gap:7px">
+            <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; background:var(--bg-canvas); border:1px solid var(--border); border-left:3px solid var(--accent-blue)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>
+              <span style="font-family:var(--font-mono); font-size:9.5px; font-weight:600; color:var(--accent-blue); min-width:68px">Wks 1–2</span>
+              <div><strong style="font-size:11px">Discovery &amp; Boundaries</strong><span style="font-size:10px; color:var(--ink-secondary)"> — Dep: Infra/OT inventory · Risk: Legacy protocol gaps</span></div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; background:var(--bg-canvas); border:1px solid var(--border); border-left:3px solid var(--accent-blue)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg>
+              <span style="font-family:var(--font-mono); font-size:9.5px; font-weight:600; color:var(--accent-blue); min-width:68px">Wks 3–4</span>
+              <div><strong style="font-size:11px">Identity &amp; PKI</strong><span style="font-size:10px; color:var(--ink-secondary)"> — Dep: Corporate IdP check · Deploy Keycloak, SPIRE, OpenBao, Step-CA</span></div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; background:var(--bg-canvas); border:1px solid var(--border); border-left:3px solid var(--accent-blue)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+              <span style="font-family:var(--font-mono); font-size:9.5px; font-weight:600; color:var(--accent-blue); min-width:68px">Wks 5–6</span>
+              <div><strong style="font-size:11px">Network, AuthZ &amp; RBAC</strong><span style="font-size:10px; color:var(--ink-secondary)"> — WireGuard + <span class="mono-pill">nftables</span>, Envoy PEP &amp; OPA RBAC/ABAC rules</span></div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; background:var(--bg-canvas); border:1px solid var(--border); border-left:3px solid var(--semantic-green)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" /></svg>
+              <span style="font-family:var(--font-mono); font-size:9.5px; font-weight:600; color:var(--semantic-green); min-width:68px">Wks 7–8</span>
+              <div><strong style="font-size:11px">IoT &amp; Twin Sync</strong><span style="font-size:10px; color:var(--ink-secondary)"> — Dep: PLC safety sign-off · Mosquitto mTLS, WAL &amp; interlock guard</span></div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; background:var(--bg-canvas); border:1px solid var(--border); border-left:3px solid var(--accent-yellow-ink)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01" />
+  <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+  <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+  <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+  <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+  <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+  <path d="m2 2 20 20" /></svg>
+              <span style="font-family:var(--font-mono); font-size:9.5px; font-weight:600; color:var(--accent-yellow-ink); min-width:68px">Wks 9–10</span>
+              <div><strong style="font-size:11px">Offline &amp; Observability</strong><span style="font-size:10px; color:var(--ink-secondary)"> — Signed bundles+TTL, Prometheus/Grafana/Wazuh &amp; IR drills</span></div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; background:var(--bg-canvas); border:1px solid var(--border); border-left:3px solid var(--ink-primary)">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></svg>
+              <span style="font-family:var(--font-mono); font-size:9.5px; font-weight:600; color:var(--ink-primary); min-width:68px">Wks 11–12</span>
+              <div><strong style="font-size:11px">Validation &amp; Rollout</strong><span style="font-size:10px; color:var(--ink-secondary)"> — PoC red-team/outage tests, SBOM sign-off &amp; staged cutover</span></div>
+            </div>
+          </div>
+
+          <div style="padding:9px 11px; background:var(--accent-yellow-soft); border:1px solid var(--accent-yellow-border); border-radius:2px">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px">
+              <strong style="font-size:10.5px; color:var(--accent-yellow-ink)">How Design Is Validated &amp; Proposed Criteria</strong>
+              <span class="chip chip-yellow">NOT MEASURED RESULTS</span>
+            </div>
+            <p class="lead-line" style="font-size:10px">Automated PoC suite tests RBAC cross-tenant block, replay rejection &amp; 24h WAN outage + stolen-cert containment: targets <strong>100%</strong> unauthorized deny, <strong>100%</strong> device mTLS, zero acknowledged telemetry loss, and full CRL/audit sync.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Staged delivery reduces cutover risk: each phase introduces verifiable security controls without disrupting existing systems.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.8 min.</strong> Slide 13 shows how we introduce this architecture in stages—starting with a minimal PoC linking a Netherlands simulation cluster and one Gazipur, Bangladesh gateway with two to three devices/simulators—alongside the exact deliverables we build (Rego RBAC/ABAC policies, Envoy/Mosquitto/WireGuard configs, Terraform/Helm/Compose IaC, test plans, and runbooks) and how we validate the PoC via automated security and outage tests.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-14" aria-label="Slide 14: Assumptions, Confirmations and AI Decision Log">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>14 / ACT V · ASSUMPTIONS & AI GOVERNANCE</span></div>
+          <h1 class="slide-title">Assumptions, Confirmations & AI Decision Log</h1>
+          <p class="slide-subtitle">Pre-implementation discovery checklist and independent verification of AI-assisted research</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">14 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body grid-40-60 fill-h" style="gap:16px">
+        <div class="surface-yellow col-stack" style="padding:12px 14px; justify-content:space-between; gap:8px">
+          <div>
+            <div class="panel-heading" style="margin-bottom:6px">
+              <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg> <span>Assumptions to Confirm (Phase 1)</span></span>
+              <span class="chip chip-yellow">PRE-IMPLEMENTATION</span>
+            </div>
+            <p class="lead-line" style="font-size:10.5px; margin-bottom:8px">Because current SmartAvatar environment details are not assumed, the following items must be confirmed before Phase 2 builds:</p>
+            <ul class="clean-list" style="gap:9px; font-size:10.8px">
+              <li><span class="dot dot-yellow"></span><span><strong>Cloud &amp; Network Topology:</strong> Hosting provider (cloud/on-prem), NAT traversal &amp; firewall rules between Delft, Netherlands &amp; Gazipur, Bangladesh.</span></li>
+              <li><span class="dot dot-yellow"></span><span><strong>Existing IAM &amp; Federation:</strong> Current corporate IdP (Entra ID, Google, LDAP) &amp; partner authentication flows.</span></li>
+              <li><span class="dot dot-yellow"></span><span><strong>Existing PKI &amp; Integration:</strong> Internal CAs/tooling in use; verify Step-CA <span class="mono-pill">vaultcas</span> API compatibility with OpenBao v2.7.x in Week 3 PoC.</span></li>
+              <li><span class="dot dot-yellow"></span><span><strong>Device Protocols &amp; Hardware:</strong> Exact OT mix (MQTT, OPC-UA, Modbus, BACnet) and TPM/Secure Element availability.</span></li>
+              <li><span class="dot dot-yellow"></span><span><strong>PLC &amp; Physical Safety Specs:</strong> Hardwired interlocks, E-stops &amp; safe fallback states verified with equipment owners.</span></li>
+              <li><span class="dot dot-yellow"></span><span><strong>GDPR / NIS2 &amp; Ownership:</strong> Data residency, retention policies &amp; day-2 IT/OT operational ownership boundaries.</span></li>
+            </ul>
+          </div>
+          <div class="chip" style="align-self:flex-start">Pilot Assumption: Delft, Netherlands × Gazipur, Bangladesh</div>
+        </div>
+
+        <div class="surface col-stack" style="padding:12px 14px; justify-content:space-between; gap:8px">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+            <div class="panel-heading" style="margin-bottom:0">
+              <span class="panel-heading-left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19h8" />
+  <path d="m4 17 6-6-6-6" /></svg> <span>AI-Assisted Decision Log</span></span>
+            </div>
+            <span class="chip chip-blue">VERIFIED AGAINST OFFICIAL DOCS</span>
+          </div>
+          <p class="lead-line" style="font-size:10.5px">AI accelerated comparative research; every capability, license, and limitation was verified directly against upstream documentation and repositories:</p>
+
+          <table class="data-table" style="font-size:9.8px; flex:1 1 auto">
+            <thead>
+              <tr>
+                <th style="width:21%">Prompt or Research Question</th>
+                <th style="width:36%">AI Output &amp; Source Checked</th>
+                <th style="width:43%">Decision and Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Human &amp; partner IAM federation?</strong></td>
+                <td>Suggested Keycloak or Authentik; checked <span class="mono-pill">keycloak.org/docs</span> &amp; <span class="mono-pill">LICENSE.txt</span> (Apache-2.0).</td>
+                <td><strong>Accepted Keycloak:</strong> Full OSS OIDC/SAML/MFA &amp; RBAC without Authentik's enterprise-tier split.</td>
+              </tr>
+              <tr>
+                <td><strong>Workload identity across cloud &amp; edge?</strong></td>
+                <td>Suggested SPIRE; verified <span class="mono-pill">spiffe.io/docs</span> &amp; Vault <span class="mono-pill">UpstreamAuthority</span> plugin doc.</td>
+                <td><strong>Accepted w/ constraint:</strong> Vault plugin lacks <span class="mono-pill">PublishJWTKey</span>, so standardized on X.509-SVIDs only.</td>
+              </tr>
+              <tr>
+                <td><strong>Secrets &amp; PKI without commercial lock-in?</strong></td>
+                <td>Suggested HashiCorp Vault or OpenBao + Step-CA; checked <span class="mono-pill">openbao/openbao/LICENSE</span> &amp; Step-CA <span class="mono-pill">vaultcas</span>.</td>
+                <td><strong>Changed / Rejected Vault:</strong> Vault uses <span class="mono-pill">BSL-1.1</span> (v1.15+); selected OpenBao (<span class="mono-pill">MPL-2.0</span>) + Step-CA (<span class="mono-pill">Apache-2.0</span>).</td>
+              </tr>
+              <tr>
+                <td><strong>Offline policy bundle verification &amp; TTL?</strong></td>
+                <td>Suggested OPA signed bundles; checked <span class="mono-pill">openpolicyagent.org</span> bundle signing docs.</td>
+                <td><strong>Modified:</strong> Caught that <span class="mono-pill">.signatures.json</span> verifies integrity only (no native TTL); added Rego <span class="mono-pill">not_after</span> gate.</td>
+              </tr>
+              <tr>
+                <td><strong>Lightweight edge MQTT broker w/ mTLS?</strong></td>
+                <td>Compared EMQX vs. Mosquitto; checked <span class="mono-pill">emqx/LICENSE</span> &amp; <span class="mono-pill">mosquitto.org</span> <span class="mono-pill">use_identity_as_username</span>.</td>
+                <td><strong>Rejected EMQX / Accepted Mosquitto:</strong> EMQX v5.9+ <span class="mono-pill">BSL-1.1</span> caps free use at 1 node (clustering commercial); Mosquitto offers <span class="mono-pill">EPL-2.0 OR BSD-3</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="padding:7px 10px; background:var(--bg-panel); border:1px solid var(--border); font-size:10px; color:var(--ink-secondary)">
+            <strong>Engineering Discipline:</strong> AI outputs were treated as structured hypotheses—never accepted blindly without upstream license and technical edge-case validation.
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Transparent AI governance: every architectural trade-off above is traceable to official upstream documentation and license files.</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.8 min.</strong> Slide 14 addresses two core evaluation areas directly: explicit pre-implementation assumptions to confirm in Discovery Weeks 1–2, and our AI Decision Log. Rather than trusting AI suggestions blindly, we verified primary docs and caught critical limits on Vault and EMQX licenses, SPIRE's Vault JWT limitation, and OPA's lack of built-in bundle TTL expiry.</p>
+      </aside>
+    </section>
+
+    <section class="slide" id="slide-15" aria-label="Slide 15: One Trust Model. Every Industrial Environment.">
+      <header class="slide-header">
+        <div class="slide-header-left">
+          <div class="eyebrow"><span>15 / ACT V · SCALABLE INDUSTRIAL VISION</span></div>
+          <h1 class="slide-title">One Trust Model. Every Industrial Environment.</h1>
+          <p class="slide-subtitle">Extending the Netherlands Control Plane seamlessly across sites, client factories, and partner platforms</p>
+        </div>
+        <div class="slide-brand-lockup">
+          <div class="brand-mark">
+            <img src="logo.jpeg" alt="SmartAvatar B.V." class="brand-logo">
+            <span class="brand-name">SmartAvatar B.V.</span>
+          </div>
+          <div class="slide-num-pill">15 / 15</div>
+        </div>
+      </header>
+      <div class="slide-body" style="gap:8px">
+        <div class="illus-seamless fill-h" style="flex:1 1 auto; display:flex; align-items:center; justify-content:center">
+          <div style="position:relative; height:100%; max-height:432px; aspect-ratio:1376/768">
+            <img src="assets/illustrations/illus-11-future-hub.jpg" alt="Central Netherlands Control Plane hub connected to Gazipur, Bangladesh, Client Factories, Partner Platforms and Future Edge Locations" class="illus-img" style="width:100%; height:100%">
+            <svg class="svg-overlay" viewBox="0 0 1376 768" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+  <marker id="s15-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#547A96"/>
+  </marker>
+  <marker id="s15-charcoal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#20252B"/>
+  </marker>
+  <marker id="s15-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B58119"/>
+  </marker>
+  <marker id="s15-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2C7A5B"/>
+  </marker>
+  <marker id="s15-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B54747"/>
+  </marker>
+  <marker id="s15-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#737B84"/>
+  </marker>
+</defs>
+
+              <path d="M 405 292 L 330 218 L 288 218" fill="none" stroke="#547A96" stroke-width="2.8" marker-start="url(#s15-blue)" marker-end="url(#s15-blue)"/>
+              <path d="M 405 478 L 330 554 L 288 554" fill="none" stroke="#547A96" stroke-width="2.8" marker-start="url(#s15-blue)" marker-end="url(#s15-blue)"/>
+              <path d="M 971 292 L 1046 218 L 1088 218" fill="none" stroke="#B58119" stroke-width="2.8" stroke-dasharray="8,5" marker-start="url(#s15-yellow)" marker-end="url(#s15-yellow)"/>
+              <path d="M 971 478 L 1046 554 L 1088 554" fill="none" stroke="#547A96" stroke-width="2.8" stroke-dasharray="6,4" marker-start="url(#s15-blue)" marker-end="url(#s15-blue)"/>
+
+              <rect x="528" y="646" width="320" height="44" rx="2" fill="#20252B"/>
+              <text x="688" y="666" text-anchor="middle" font-size="14" font-weight="600" fill="#F8F8F5">Delft, Netherlands Control Plane</text>
+              <text x="688" y="682" text-anchor="middle" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10.5" fill="#FDCB6E">IAM · SPIRE · PKI · OPA · TWIN CORE</text>
+
+              <rect x="16" y="136" width="268" height="122" rx="2" fill="#FFFFFF" stroke="#547A96" stroke-width="1.6"/>
+              <rect x="16" y="136" width="268" height="4" fill="#547A96"/>
+              <g transform="translate(32,154) scale(0.8333)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+  <line x1="6" x2="6.01" y1="6" y2="6" />
+  <line x1="6" x2="6.01" y1="18" y2="18" /></g>
+              <text x="62" y="170" font-size="15" font-weight="600" fill="#20252B">Gazipur, Bangladesh Edge</text>
+              <text x="32" y="196" font-size="12" fill="#5A626B">Pilot hardware lab &amp; gateway</text>
+              <text x="32" y="216" font-size="12" fill="#737B84">24h offline autonomous operation</text>
+              <text x="32" y="240" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10.5" font-weight="600" fill="#547A96">PHASE 1 PILOT SITE</text>
+
+              <rect x="16" y="492" width="268" height="122" rx="2" fill="#FFFFFF" stroke="#C9CED3" stroke-width="1.4"/>
+              <rect x="16" y="492" width="268" height="4" fill="#20252B"/>
+              <g transform="translate(32,510) scale(0.8333)" fill="none" stroke="#20252B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16h.01" />
+  <path d="M16 16h.01" />
+  <path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" />
+  <path d="M8 16h.01" /></g>
+              <text x="62" y="526" font-size="15" font-weight="600" fill="#20252B">Client Factories</text>
+              <text x="32" y="552" font-size="12" fill="#5A626B">Repeatable edge gateway blueprint</text>
+              <text x="32" y="572" font-size="12" fill="#737B84">Isolated SPIFFE trust domains</text>
+              <text x="32" y="596" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10.5" font-weight="600" fill="#20252B">TENANT-ISOLATED SCALE</text>
+
+              <rect x="1092" y="136" width="268" height="122" rx="2" fill="#FFFFFF" stroke="#F2D594" stroke-width="1.6"/>
+              <rect x="1092" y="136" width="268" height="4" fill="#FDCB6E"/>
+              <g transform="translate(1108,154) scale(0.8333)" fill="none" stroke="#8A6116" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></g>
+              <text x="1138" y="170" font-size="13.5" font-weight="600" fill="#20252B">Partners &amp; Federated Testbeds</text>
+              <text x="1108" y="196" font-size="11.5" fill="#5A626B">Keycloak OIDC/SAML + SPIFFE Federation</text>
+              <text x="1108" y="216" font-size="11.5" fill="#737B84">Scoped Envoy RBAC API &amp; trust bundles</text>
+              <text x="1108" y="240" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10.5" font-weight="600" fill="#8A6116">FEDERATED LEAST PRIVILEGE</text>
+
+              <rect x="1092" y="492" width="268" height="122" rx="2" fill="#FFFFFF" stroke="#C9CED3" stroke-width="1.4"/>
+              <rect x="1092" y="492" width="268" height="4" fill="#547A96"/>
+              <g transform="translate(1108,510) scale(0.8333)" fill="none" stroke="#547A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1" />
+  <rect x="2" y="16" width="6" height="6" rx="1" />
+  <rect x="9" y="2" width="6" height="6" rx="1" />
+  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+  <path d="M12 12V8" /></g>
+              <text x="1138" y="526" font-size="15" font-weight="600" fill="#20252B">Future Edge Locations</text>
+              <text x="1108" y="552" font-size="12" fill="#5A626B">Distributed labs &amp; field sites</text>
+              <text x="1108" y="572" font-size="12" fill="#737B84">Unified observability &amp; policy</text>
+              <text x="1108" y="596" font-family="IBM Plex Mono, Fira Mono, monospace" font-size="10.5" font-weight="600" fill="#547A96">GLOBAL EXPANSION</text>
+            </svg>
+          </div>
+        </div>
+
+        <div style="background:#20252B; color:#F8F8F5; border-left:4px solid #FDCB6E; border-radius:2px; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:18px; flex-shrink:0">
+          <div style="font-size:15.5px; font-weight:600; letter-spacing:-0.015em">“One consistent trust model across people, partners, workloads, devices, and industrial environments.”</div>
+          <div style="font-family:var(--font-mono); font-size:9.5px; color:#FDCB6E; white-space:nowrap">SMARTAVATAR B.V. · ARCHITECTURE BRIEFING</div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <div>Ready for Q&amp;A &amp; Panel Constraint Walkthrough (~15 min). · Icons: Lucide (ISC) · Logos: Upstream marks (ID only) · Illustrations: Custom/AI-generated 2.5D technical art</div>
+        <div class="footer-mono">SmartAvatar B.V. · Delft, Netherlands × Gazipur, Bangladesh</div>
+      </footer>
+      <aside class="speaker-notes">
+        <p><strong>Time target: ~1.2 min (Total ~25 min).</strong> Slide 15 concludes the architecture vision: one repeatable, identity-driven Zero-Trust model scaling seamlessly from the Delft, Netherlands–Gazipur, Bangladesh pilot to external partner platforms, federated testbeds (via Keycloak OIDC/SAML and SPIFFE trust-domain federation), future client factories, and new edge sites. Thank you—I welcome your questions and panel operational scenarios.</p>
+      </aside>
+    </section>
+      </div>
+    </main>
+
+    <!-- Minimal Bottom Presentation Controls -->
+    <nav class="deck-controls" aria-label="Presentation Navigation">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="controls-row">
+        <div class="controls-group">
+          <button type="button" class="ctrl-btn" id="btnRestart" title="Restart from Slide 1 (Home / R)">
+            <svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" /></svg> <span class="ctrl-btn-label">Restart</span>
+          </button>
+          <button type="button" class="ctrl-btn" id="btnPrev" title="Previous Slide (Left Arrow / PageUp)">
+            ← <span class="ctrl-btn-label">Prev</span>
+          </button>
+          <span class="slide-counter" id="slideCounter" aria-live="polite">01 / 15</span>
+          <button type="button" class="ctrl-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">
+            <span class="ctrl-btn-label">Next</span> →
+          </button>
+        </div>
+
+        <div class="shortcut-hints" aria-hidden="true">
+          <span><span class="kbd">←</span> <span class="kbd">→</span> / <span class="kbd">Space</span> Navigate</span>
+          <span><span class="kbd">O</span> Overview</span>
+          <span><span class="kbd">N</span> Notes</span>
+          <span><span class="kbd">F</span> Fullscreen</span>
+          <span><span class="kbd">1–0</span> Jump</span>
+        </div>
+
+        <div class="controls-group">
+          <button type="button" class="ctrl-btn" id="btnOverview" title="Slide Overview Grid (O)">
+            <svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg> <span class="ctrl-btn-label">Overview</span>
+          </button>
+          <button type="button" class="ctrl-btn" id="btnNotes" title="Presenter Speaker Notes (N)">
+            <svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 19h8" />
+  <path d="m4 17 6-6-6-6" /></svg> <span class="ctrl-btn-label">Notes</span>
+          </button>
+          <button type="button" class="ctrl-btn" id="btnFullscreen" title="Toggle Fullscreen (F)">
+            <svg class="ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" /></svg> <span class="ctrl-btn-label">Fullscreen</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Overview Mode Modal (15-Slide Thumbnail Navigator) -->
+    <div class="overview-overlay" id="overviewOverlay" role="dialog" aria-modal="true" aria-label="Slide Overview Navigator" aria-hidden="true">
+      <div class="overview-header">
+        <div>
+          <h2 class="overview-title">Presentation Overview — SmartAvatar B.V. Zero-Trust Architecture (15 Slides)</h2>
+          <div class="overview-sub">Click any slide thumbnail to jump directly · Press Esc or O to close</div>
+        </div>
+        <button type="button" class="ctrl-btn" id="btnCloseOverview">Close (Esc)</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <!-- Presenter Mode Notes Drawer -->
+    <aside class="notes-drawer" id="notesDrawer" aria-label="Presenter Speaker Notes" aria-hidden="true">
+      <div class="notes-header">
+        <span class="notes-title" id="notesTitle">Slide 01 / 15 — Presenter Notes</span>
+        <button type="button" class="ctrl-btn" id="btnCloseNotes" style="padding:2px 8px; font-size:10px">Close (N)</button>
+      </div>
+      <div class="notes-body" id="notesBody"></div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

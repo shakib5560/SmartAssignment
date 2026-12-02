@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SmartAvatar B.V. — Engineering Briefing Guide (25-Min A-to-Z)</title>
+  <style>
+    :root {
+      --bg-page: #f5f7fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card-inner: #f9fafb;
+
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --ink-pron: #475569;
+
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --blue-100: #dbeafe;
+      --blue-border: #bfdbfe;
+
+      --indigo-600: #4f46e5;
+      --indigo-50: #eef2ff;
+      --indigo-border: #c7d2fe;
+
+      --green-600: #059669;
+      --green-50: #ecfdf5;
+      --green-border: #a7f3d0;
+
+      --amber-700: #b45309;
+      --amber-50: #fffbeb;
+      --amber-border: #fde68a;
+
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --font-sans: 'Inter', 'Noto Sans Bengali', 'Hind Siliguri', 'Kalpurush', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --script-size: 17px;
+      --topbar-h: 60px;
+    }
+
+    body.is-dark {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-card-inner: #172033;
+
+      --ink-primary: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --ink-pron: #9fb0c7;
+
+      --blue-50: rgba(37, 99, 235, 0.16);
+      --blue-100: rgba(37, 99, 235, 0.25);
+      --blue-border: rgba(96, 165, 250, 0.35);
+
+      --indigo-50: rgba(79, 70, 229, 0.18);
+      --indigo-border: rgba(129, 140, 248, 0.35);
+
+      --green-50: rgba(5, 150, 105, 0.16);
+      --green-border: rgba(52, 211, 153, 0.3);
+
+      --amber-50: rgba(217, 119, 6, 0.16);
+      --amber-border: rgba(251, 191, 36, 0.35);
+
+      --border: #1f2937;
+      --border-strong: #334155;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==============================================================
+       TOP HEADER BAR
+       ============================================================== */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      appearance: none;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-700);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    body.is-dark .mobile-menu-btn {
+      color: #93c5fd;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #ffffff;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .brand-title span {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .role-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-50);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-600);
+      white-space: nowrap;
+    }
+
+    .timer-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-50);
+      border: 1px solid var(--green-border);
+      color: var(--green-600);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .timer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-600);
+      flex-shrink: 0;
+    }
+
+    .timer-pill.is-running .timer-dot {
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      appearance: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 140ms ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--blue-600);
+      color: var(--ink-primary);
+      background: var(--bg-subtle);
+    }
+
+    .tool-btn.is-active {
+      background: var(--blue-50);
+      border-color: var(--blue-600);
+      color: var(--blue-700);
+    }
+
+    body.is-dark .tool-btn.is-active {
+      color: #93c5fd;
+    }
+
+    .tool-btn-dark {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .tool-btn-dark:hover {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+
+    body.is-dark .tool-btn-dark {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+    }
+
+    .search-box-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 178px;
+      padding: 5px 10px 5px 27px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue-600);
+      background: var(--bg-surface);
+    }
+
+    .search-ico {
+      position: absolute;
+      left: 9px;
+      color: var(--ink-muted);
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    .search-results-pop {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: min(340px, 92vw);
+      max-height: 360px;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      padding: 6px;
+      display: none;
+      z-index: 70;
+    }
+
+    .search-results-pop.is-open {
+      display: block;
+    }
+
+    .search-hit {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: var(--ink-primary);
+    }
+
+    .search-hit:hover {
+      background: var(--blue-50);
+    }
+
+    /* ==============================================================
+       MAIN WORKSPACE (SIDEBAR + CLEAN READING CARD)
+       ============================================================== */
+    .workspace {
+      flex: 1 1 auto;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: calc(var(--topbar-h) + 20px) 20px 56px 20px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    body.focus-mode .workspace {
+      grid-template-columns: 1fr;
+      max-width: 900px;
+    }
+
+    body.focus-mode .sidebar-slot,
+    body.focus-mode .sidebar {
+      display: none;
+    }
+
+    .sidebar-slot {
+      width: 270px;
+      min-height: 1px;
+    }
+
+    /* Left Sidebar (Desktop Fixed / Mobile Slide-Out Drawer) */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 80;
+    }
+
+    .drawer-backdrop.is-open {
+      display: block;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: calc(var(--topbar-h) + 20px);
+      width: 270px;
+      max-height: calc(100vh - var(--topbar-h) - 36px);
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      z-index: 20;
+    }
+
+    .sidebar-head {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 0 6px 10px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-close-btn {
+      display: none;
+      appearance: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slide-nav-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--ink-secondary);
+      transition: all 130ms ease;
+    }
+
+    .slide-nav-item:hover {
+      background: var(--bg-surface);
+      border-color: var(--border);
+      color: var(--ink-primary);
+    }
+
+    .slide-nav-item.is-active {
+      background: var(--blue-50);
+      border-color: var(--blue-border);
+      color: var(--blue-700);
+    }
+
+    body.is-dark .slide-nav-item.is-active {
+      color: #93c5fd;
+    }
+
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 24px;
+      height: 22px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .slide-nav-item.is-active .nav-num {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #ffffff;
+    }
+
+    .nav-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Main Content Card */
+    .main-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 30px 28px 30px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: nowrap;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .slide-badge-dark {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    body.is-dark .slide-badge-dark {
+      background: var(--blue-600);
+    }
+
+    .act-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 5px;
+      background: var(--indigo-50);
+      border: 1px solid var(--indigo-border);
+      color: var(--indigo-600);
+    }
+
+    body.is-dark .act-badge {
+      color: #a5b4fc;
+    }
+
+    .timing-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .slide-heading {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      line-height: 1.22;
+    }
+
+    .bn-subtitle {
+      margin: 6px 0 0 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-view-slide {
+      background: var(--blue-50);
+      border-color: var(--blue-border);
+      color: var(--blue-700);
+    }
+
+    body.is-dark .btn-view-slide {
+      color: #93c5fd;
+    }
+
+    /* Objective Callout Box */
+    .objective-box {
+      background: var(--blue-50);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--blue-600);
+      border-radius: 10px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .objective-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue-700);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.is-dark .objective-title {
+      color: #93c5fd;
+    }
+
+    .objective-body {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+    }
+
+    .req-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .req-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-700);
+    }
+
+    body.is-dark .req-pill {
+      color: #93c5fd;
+    }
+
+    /* Spoken Script Section */
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .spoken-intro {
+      margin: 0 0 16px 0;
+      font-size: var(--script-size);
+      line-height: 1.82;
+      color: var(--ink-primary);
+      max-width: 68ch;
+    }
+
+    .tech-term {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .pron {
+      color: var(--ink-pron);
+      font-size: 0.89em;
+      font-weight: 500;
+    }
+
+    body.hide-pron .pron {
+      display: none;
+    }
+
+    .speech-subcard {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .subcard-head {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--blue-700);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.is-dark .subcard-head {
+      color: #93c5fd;
+    }
+
+    .subcard-text {
+      margin: 0 0 11px 0;
+      font-size: var(--script-size);
+      line-height: 1.82;
+      color: var(--ink-primary);
+      max-width: 68ch;
+    }
+
+    .subcard-text:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .bn-meaning {
+      margin: 12px 0 0 0;
+      padding: 9px 12px;
+      border-radius: 7px;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-border);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      display: none;
+    }
+
+    body.show-bn .bn-meaning {
+      display: block;
+    }
+
+    .transition-card {
+      background: var(--blue-50);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 4px;
+    }
+
+    .transition-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--blue-700);
+      margin-bottom: 4px;
+    }
+
+    body.is-dark .transition-kicker {
+      color: #93c5fd;
+    }
+
+    .transition-line {
+      margin: 0;
+      font-size: var(--script-size);
+      font-weight: 600;
+      line-height: 1.72;
+      color: var(--ink-primary);
+    }
+
+    /* Panel Q&A Section */
+    .qa-wrap {
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qa-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber-700);
+      border-radius: 10px;
+      padding: 15px 17px;
+    }
+
+    .qa-question {
+      margin: 0 0 9px 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.5;
+    }
+
+    .qa-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-700);
+      margin-right: 7px;
+      vertical-align: 1px;
+    }
+
+    body.is-dark .qa-tag {
+      color: #fcd34d;
+    }
+
+    .qa-answer {
+      margin: 0;
+      font-size: calc(var(--script-size) - 0.5px);
+      line-height: 1.78;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+    }
+
+    /* Bottom Slide Footer Navigation (Desktop) */
+    .card-footer-nav {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn-primary {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #ffffff;
+    }
+
+    .nav-btn-primary:hover:not(:disabled) {
+      background: var(--blue-700);
+      border-color: var(--blue-700);
+      color: #ffffff;
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Mobile Thumb Dock (Hidden on Desktop) */
+    .mobile-bottom-dock {
+      display: none;
+    }
+
+    .mobile-now-bar {
+      display: none;
+    }
+
+    .nav-reading-tag {
+      display: none;
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--blue-600);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .slide-nav-item.is-active .nav-reading-tag {
+      display: inline-block;
+    }
+
+    /* ==============================================================
+       MOBILE SUPER-OPTIMIZATION (<= 860px)
+       ============================================================== */
+    @media (max-width: 860px) {
+      .topbar {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .brand-mark,
+      .brand-title span,
+      .role-pill,
+      #btnFocus {
+        display: none;
+      }
+
+      .brand-title {
+        font-size: 14px;
+      }
+
+      .brand-group {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .top-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 5px;
+      }
+
+      .tool-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+        flex-shrink: 0;
+      }
+
+      #btnSlidesDeck {
+        display: none;
+      }
+
+      .mobile-search-toggle {
+        display: inline-flex !important;
+      }
+
+      .search-box-wrap {
+        display: none;
+        width: 100%;
+        order: 10;
+        padding-top: 4px;
+      }
+
+      .search-box-wrap.is-mobile-open {
+        display: flex;
+      }
+
+      .search-input {
+        width: 100%;
+        font-size: 14px;
+        padding: 8px 12px 8px 30px;
+      }
+
+      .search-ico {
+        top: 13px;
+      }
+
+      .search-results-pop {
+        position: fixed;
+        top: calc(var(--topbar-h) + 6px);
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-height: 55vh;
+      }
+
+      .mobile-now-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        appearance: none;
+        background: var(--blue-50);
+        border: 1px solid var(--blue-border);
+        border-radius: 8px;
+        padding: 6px 10px;
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .mobile-now-left {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+
+      .mobile-now-pill {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 5px;
+        background: var(--blue-600);
+        color: #ffffff;
+        flex-shrink: 0;
+      }
+
+      .mobile-now-title {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ink-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mobile-now-meta {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        color: var(--blue-700);
+        flex-shrink: 0;
+      }
+
+      body.is-dark .mobile-now-meta {
+        color: #93c5fd;
+      }
+
+      /* Slide-out Drawer for Slides 01-15 */
+      .sidebar-slot {
+        width: 0;
+        height: 0;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0;
+        width: min(310px, 85vw);
+        max-height: 100vh;
+        background: var(--bg-surface);
+        border-right: 1px solid var(--border-strong);
+        z-index: 90;
+        padding: 16px 12px 24px 12px;
+        transform: translateX(-105%);
+        transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 12px 0 32px rgba(15, 23, 42, 0.18);
+      }
+
+      .sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .drawer-close-btn {
+        display: inline-flex;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: calc(var(--topbar-h) + 10px) 10px 92px 10px;
+        gap: 0;
+      }
+
+      .main-card {
+        border-radius: 12px;
+        padding: 15px 14px 20px 14px;
+        gap: 13px;
+      }
+
+      .card-top {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .slide-heading {
+        font-size: 18.5px;
+      }
+
+      .bn-subtitle {
+        font-size: 13px;
+      }
+
+      .card-actions {
+        width: 100%;
+      }
+
+      .card-actions .tool-btn {
+        flex: 1 1 0;
+      }
+
+      .objective-box {
+        padding: 11px 13px;
+        gap: 7px;
+      }
+
+      .objective-body {
+        font-size: 13.5px;
+        line-height: 1.6;
+      }
+
+      .req-pill {
+        font-size: 10.5px;
+        padding: 2px 8px;
+      }
+
+      .speech-subcard {
+        padding: 13px 13px;
+        margin-bottom: 12px;
+      }
+
+      .spoken-intro,
+      .subcard-text,
+      .transition-line,
+      .qa-answer {
+        line-height: 1.82;
+      }
+
+      .tech-term {
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      .card-footer-nav {
+        display: none;
+      }
+
+      /* Fixed Thumb-Friendly Mobile Bottom Dock */
+      .mobile-bottom-dock {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        background: var(--bg-surface);
+        border-top: 1px solid var(--border-strong);
+        padding: 9px 12px calc(9px + env(safe-area-inset-bottom)) 12px;
+        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+      }
+
+      .dock-btn {
+        appearance: none;
+        border: 1px solid var(--border-strong);
+        background: var(--bg-subtle);
+        color: var(--ink-primary);
+        font-family: var(--font-sans);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 10px 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .dock-btn:disabled {
+        opacity: 0.35;
+      }
+
+      .dock-btn-primary {
+        background: var(--blue-600);
+        border-color: var(--blue-600);
+        color: #ffffff;
+        flex: 1 1 auto;
+      }
+
+      .dock-center {
+        appearance: none;
+        border: 1px solid var(--blue-border);
+        background: var(--blue-50);
+        color: var(--blue-700);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 10px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      body.is-dark .dock-center {
+        color: #93c5fd;
+      }
+    }
+
+    @media print {
+      .topbar, .sidebar, .card-actions, .card-footer-nav, .mobile-bottom-dock, .drawer-backdrop { display: none !important; }
+      .workspace { grid-template-columns: 1fr; padding: 0; }
+      .main-card { border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="topbarEl">
+      <div class="brand-group">
+        <button type="button" class="mobile-menu-btn" id="btnMobileMenu" aria-label="Open slides menu">☰ Slides</button>
+        <div class="brand-mark">
+          <img src="logo.jpeg" alt="SmartAvatar B.V.">
+        </div>
+        <div class="brand-title">SmartAvatar B.V. <span>· Architecture Guide</span></div>
+        <span class="role-pill">ZERO-TRUST ARCHITECT</span>
+        <button type="button" class="timer-pill" id="btnTimer" title="Tap to Start/Pause 25-Min Timer (T); Double-tap to Reset">
+          <span class="timer-dot"></span>
+          <span id="timerLabel">00:00 / 25:00</span>
+        </button>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="tool-btn" id="btnFocus" title="Hide sidebar for clean reading (F)">🎯 Focus</button>
+        <button type="button" class="tool-btn is-active" id="btnPron" title="Show/Hide Bangla pronunciation in brackets (P)">উচ্চারণ</button>
+        <button type="button" class="tool-btn" id="btnBangla" title="Show/Hide Bangla meaning under each section (B)">🇧🇩 বাংলা</button>
+        <button type="button" class="tool-btn" id="btnFontDown" title="Decrease font size">A-</button>
+        <button type="button" class="tool-btn" id="btnFontUp" title="Increase font size">A+</button>
+        <button type="button" class="tool-btn" id="btnTheme" title="Toggle Dark/Light mode">🌙</button>
+        <button type="button" class="tool-btn mobile-search-toggle" id="btnMobileSearch" style="display:none" title="Search slides">🔍</button>
+        <a class="tool-btn tool-btn-dark" id="btnSlidesDeck" href="index.html#slide-01" target="_blank" rel="noopener">Slides Deck</a>
+
+        <div class="search-box-wrap" id="searchBoxWrap">
+          <span class="search-ico">🔍</span>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search slides, OPA, mTLS..." autocomplete="off">
+          <div class="search-results-pop" id="searchPop" role="listbox" aria-label="Search results"></div>
+        </div>
+      </div>
+
+      <button type="button" class="mobile-now-bar" id="mobileNowBar" aria-label="Current slide indicator — tap to switch slides">
+        <span class="mobile-now-left">
+          <span class="mobile-now-pill" id="mobileNowPill">SLIDE 01/15</span>
+          <span class="mobile-now-title" id="mobileNowTitle">Zero-Trust Industrial Architecture</span>
+        </span>
+        <span class="mobile-now-meta" id="mobileNowMeta">01:25 ▾</span>
+      </button>
+    </header>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <div class="workspace">
+      <div class="sidebar-slot" id="sidebarSlot">
+        <aside class="sidebar" id="sidebarDrawer" aria-label="Slide Navigator">
+          <div class="sidebar-head">
+            <span>SLIDES (01 – 15) · 25:00</span>
+            <button type="button" class="drawer-close-btn" id="btnCloseDrawer">✕ Close</button>
+          </div>
+          <div class="slide-nav-list" id="sidebarList"></div>
+        </aside>
+      </div>
+
+      <main class="main-card" id="mainCard">
+        <div class="card-top">
+          <div>
+            <div class="badge-row">
+              <span class="slide-badge-dark" id="badgeSlide">SLIDE 01</span>
+              <span class="act-badge" id="badgeAct">THE VISION</span>
+              <span class="timing-chip" id="badgeTime">01:25 · 195w · 01:25 / 25:00</span>
+            </div>
+            <h1 class="slide-heading" id="slideHeading">ZERO-TRUST INDUSTRIAL ARCHITECTURE</h1>
+            <p class="bn-subtitle" id="slideBnSub"></p>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="tool-btn" id="btnCopySpeech">📋 Copy Speech</button>
+            <a class="tool-btn btn-view-slide" id="btnViewSlide" href="index.html#slide-01" target="_blank" rel="noopener">View Slide ↗</a>
+          </div>
+        </div>
+
+        <section class="objective-box" aria-label="Slide Objective">
+          <div class="objective-title">ⓘ স্লাইডের মূল লক্ষ্য (SLIDE OBJECTIVE)</div>
+          <p class="objective-body" id="objectiveBody"></p>
+          <div class="req-row" id="reqRow"></div>
+        </section>
+
+        <section aria-label="English Spoken Script">
+          <div class="section-kicker">🎙️ ENGLISH SPOKEN SCRIPT (WITH BANGLA PRONUNCIATION)</div>
+          <div id="scriptContainer"></div>
+        </section>
+
+        <section class="qa-wrap" aria-label="Panel Q&A Conversations">
+          <div class="section-kicker">💬 PANEL Q&amp;A CONVERSATION (ANSWERING REQUIREMENT QUESTIONS · ~15 MIN DISCUSSION)</div>
+          <div id="qaContainer" style="display:flex; flex-direction:column; gap:12px"></div>
+        </section>
+
+        <footer class="card-footer-nav">
+          <button type="button" class="tool-btn" id="btnPrev">← Previous Slide</button>
+          <span style="font-family:var(--font-mono); font-size:12px; color:var(--ink-muted)" id="footerPos">Slide 01 / 15</span>
+          <button type="button" class="tool-btn nav-btn-primary" id="btnNext">Next Slide →</button>
+        </footer>
+        <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); text-align:center">
+          Attributions: UI icons by Lucide (ISC License) · Project logos are official upstream marks used strictly for architectural identification · Illustrations (assets/illustrations/) are custom / AI-generated 2.5D technical illustrations created for this presentation.
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Sticky Bottom Thumb Bar -->
+    <nav class="mobile-bottom-dock" aria-label="Mobile Slide Controls">
+      <button type="button" class="dock-btn" id="dockPrev">← Prev</button>
+      <button type="button" class="dock-center" id="dockIndexBtn">01 / 15 ▾</button>
+      <button type="button" class="dock-btn dock-btn-primary" id="dockNext">Next Slide →</button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SLIDES = [{"num": "01", "act": "THE VISION", "title": "Zero-Trust Industrial Architecture", "bn_subtitle": "পুরো প্ল্যান্ট ও ক্লাউডের জন্য ধারাবাহিক জিরো-ট্রাস্ট নিরাপত্তা পরিচিতি", "target_sec": 85, "start_sec": 0, "end_sec": 85, "words": 233, "is_closing": false, "bn_objective": "ইন্টারভিউয়ের শুরুতেই আন্তরিক ও স্বাভাবিক ভঙ্গিতে আপনার মূল অনুপ্রেরণা বলা — শুধু অ্যাসাইনমেন্ট শেষ করার জন্য নয়, বরং SmartAvatar-এর ইকোসিস্টেমে দীর্ঘমেয়াদে বাস্তব মূল্য যোগ করার লক্ষ্য নিয়ে এই জিরো-ট্রাস্ট আর্কিটেকচার তৈরি করা হয়েছে, এবং ডেলফট (নেদারল্যান্ডস) ও গাজীপুর (বাংলাদেশ) অনুমান নিয়ে সৎ থাকা।", "requirements": ["Genuine value & architecture vision", "4 actor groups + no rip-and-replace", "Pilot scope honesty (Delft, Netherlands & Gazipur, Bangladesh)"], "intro_html": "Hello everyone, and thank you so much for having me today. You know, after reading through the assignment<span class=\"pron\"> (অ্যাসাইনমেন্ট)</span> requirements<span class=\"pron\"> (রিকোয়ারমেন্টস)</span>, the first thing I felt was that I didn&#x27;t want to just finish a task for the sake of it. To be honest, that&#x27;s been my main motivation<span class=\"pron\"> (মোটিভেশন)</span> through this whole interview<span class=\"pron\"> (ইন্টারভিউ)</span> process<span class=\"pron\"> (প্রসেস)</span> too — I wanted to design something genuinely<span class=\"pron\"> (জেনুইনলি)</span> meaningful<span class=\"pron\"> (মিনিংফুল)</span> and practical<span class=\"pron\"> (প্র্যাকটিক্যাল)</span> that could actually<span class=\"pron\"> (অ্যাকচুয়ালি)</span> add real value to SmartAvatar&#x27;s ecosystem<span class=\"pron\"> (ইকোসিস্টেম)</span> in the long run.", "intro_plain": "Hello everyone, and thank you so much for having me today. You know, after reading through the assignment requirements, the first thing I felt was that I didn't want to just finish a task for the sake of it. To be honest, that's been my main motivation through this whole interview process too — I wanted to design something genuinely meaningful and practical that could actually add real value to SmartAvatar's ecosystem in the long run.", "sections": [{"heading": "The Real Goal — Security Without Breaking Working Gear:", "paras_html": ["So over the next twenty-five minutes, I&#x27;m going to walk you through an open-source <code class=\"tech-term\">Zero-Trust</code><span class=\"pron\"> (জিরো-ট্রাস্ট)</span> architecture<span class=\"pron\"> (আর্কিটেকচার)</span> built specifically<span class=\"pron\"> (স্পেসিফিক্যালি)</span> for your <code class=\"tech-term\">Digital Twin</code><span class=\"pron\"> (ডিজিটাল টুইন)</span> and industrial<span class=\"pron\"> (ইন্ডাস্ট্রিয়াল)</span> <code class=\"tech-term\">IoT</code><span class=\"pron\"> (আই-ও-টি)</span> platform<span class=\"pron\"> (প্ল্যাটফর্ম)</span>.", "You know, when people hear <code class=\"tech-term\">Zero-Trust</code><span class=\"pron\"> (জিরো-ট্রাস্ট)</span> for factories, they often worry it means removing<span class=\"pron\"> (রিমুভিং)</span> working machines or slowing everyone down. Honestly, that&#x27;s not practical<span class=\"pron\"> (প্র্যাকটিক্যাল)</span>. The goal for SmartAvatar is simple: connect four different parts — your people, your cloud services<span class=\"pron\"> (সার্ভিসেস)</span>, your external<span class=\"pron\"> (এক্সটার্নাল)</span> partners, and your physical<span class=\"pron\"> (ফিজিক্যাল)</span> factory systems — under one steady model of continuous<span class=\"pron\"> (কন্টিনিউয়াস)</span> trust, without breaking what already works today."], "plain": "So over the next twenty-five minutes, I'm going to walk you through an open-source Zero-Trust architecture built specifically for your Digital Twin and industrial IoT platform.\n\nYou know, when people hear Zero-Trust for factories, they often worry it means removing working machines or slowing everyone down. Honestly, that's not practical. The goal for SmartAvatar is simple: connect four different parts — your people, your cloud services, your external partners, and your physical factory systems — under one steady model of continuous trust, without breaking what already works today.", "bn": "সহজ কথায়: জিরো-ট্রাস্ট মানে চালু ফ্যাক্টরি মেশিন ফেলে দেওয়া নয়; বরং SmartAvatar-এর মানুষ, ক্লাউড সার্ভিস, পার্টনার ও ফ্যাক্টরি ডিভাইসকে ধাপে ধাপে নিরাপদ করা।"}, {"heading": "Honest Pilot Scope (No Guesswork):", "paras_html": ["And just to be completely<span class=\"pron\"> (কমপ্লিটলি)</span> clear before we go<span class=\"pron\"> (গো)</span> into the layers: we&#x27;ve modeled<span class=\"pron\"> (মডেলড)</span> Delft<span class=\"pron\"> (ডেলফট)</span>, the Netherlands as SmartAvatar&#x27;s central<span class=\"pron\"> (সেন্ট্রাল)</span> cloud control plane and Gazipur, Bangladesh as SmartAvatar&#x27;s physical<span class=\"pron\"> (ফিজিক্যাল)</span> edge testbed<span class=\"pron\"> (টেস্টবেড)</span>.", "Those are proposed<span class=\"pron\"> (প্রপোজড)</span> pilot assumptions<span class=\"pron\"> (অ্যাসাম্পশনস)</span> — we&#x27;ll confirm<span class=\"pron\"> (কনফার্ম)</span> your exact servers, device protocols<span class=\"pron\"> (প্রোটোকলস)</span>, and compliance<span class=\"pron\"> (কমপ্লায়েন্স)</span> rules together in the first two weeks of discovery<span class=\"pron\"> (ডিসকভারি)</span>."], "plain": "And just to be completely clear before we go into the layers: we've modeled Delft, the Netherlands as SmartAvatar's central cloud control plane and Gazipur, Bangladesh as SmartAvatar's physical edge testbed.\n\nThose are proposed pilot assumptions — we'll confirm your exact servers, device protocols, and compliance rules together in the first two weeks of discovery.", "bn": "সততার জায়গা: ডেলফট (নেদারল্যান্ডস) ক্লাউড ও গাজীপুর (বাংলাদেশ) ল্যাব এখানে SmartAvatar-এর জন্য প্রস্তাবিত পাইলট মডেল; আসল সার্ভার ও প্রোটোকল প্রথম দুই সপ্তাহে যাচাই করা হবে।"}], "transition_html": "So let&#x27;s look at how those two locations<span class=\"pron\"> (লোকেশনস)</span> actually<span class=\"pron\"> (অ্যাকচুয়ালি)</span> work together on Slide 2.", "transition_plain": "So let's look at how those two locations actually work together on Slide 2.", "qa": [{"q": "Why do we need Zero-Trust if we already plan to use firewalls and a VPN between Delft, Netherlands and Gazipur, Bangladesh?", "a_html": "To be honest, firewalls<span class=\"pron\"> (ফায়ারওয়ালস)</span> and <code class=\"tech-term\">VPN</code><span class=\"pron\"> (ভি-পি-এন)</span> tunnels are good for keeping outside internet traffic out, and we still use an encrypted<span class=\"pron\"> (এনক্রিপ্টেড)</span> tunnel here. The problem is that once a device or laptop enters a traditional<span class=\"pron\"> (ট্র্যাডিশনাল)</span> VPN, everything inside starts trusting it automatically<span class=\"pron\"> (অটোম্যাটিক্যালি)</span>. If one sensor or partner account gets hacked<span class=\"pron\"> (হ্যাকড)</span>, an attacker can easily move from one machine to another across the factory. <code class=\"tech-term\">Zero-Trust</code><span class=\"pron\"> (জিরো-ট্রাস্ট)</span> stops that by checking identity<span class=\"pron\"> (আইডেন্টিটি)</span> and permission<span class=\"pron\"> (পারমিশন)</span> on every single request, even inside the tunnel.", "bn": "পুরোনো VPN-এ একবার ঢুকলে সবকিছু বিশ্বাস করে নেয়; কিন্তু জিরো-ট্রাস্টে টানেলের ভেতরেও প্রতিটি রিকোয়েস্ট আলাদাভাবে যাচাই হয়।"}, {"q": "Why do you keep calling Delft, Netherlands and Gazipur, Bangladesh 'proposed pilot environments'?", "a_html": "You know, in an architecture<span class=\"pron\"> (আর্কিটেকচার)</span> proposal<span class=\"pron\"> (প্রপোজাল)</span> like this, I&#x27;d rather be honest about what we actually<span class=\"pron\"> (অ্যাকচুয়ালি)</span> know versus<span class=\"pron\"> (ভার্সাস)</span> what we are assuming<span class=\"pron\"> (অ্যাজিউমিং)</span>. Since we haven&#x27;t audited<span class=\"pron\"> (অডিটেড)</span> SmartAvatar&#x27;s live cloud accounts or walked the Gazipur, Bangladesh floor yet, I treat them as clean candidate<span class=\"pron\"> (ক্যান্ডিডেট)</span> locations and list the exact discovery<span class=\"pron\"> (ডিসকভারি)</span> checks on Slide 14.", "bn": "লাইভ সিস্টেম অডিট করার আগে আন্দাজে কিছু ধরে না নিয়ে আমরা সৎভাবে এগুলোকে পাইলট অনুমান হিসেবে রেখেছি এবং স্লাইড ১৪-তে চেকলিস্ট দিয়েছি।"}]}, {"num": "02", "act": "ACT I · ARCHITECTURE TOPOLOGY", "title": "One Architecture. Two Environments.", "bn_subtitle": "ডেলফট, নেদারল্যান্ডসের কেন্দ্রীয় নিয়ন্ত্রণ এবং গাজীপুর, বাংলাদেশের লোকাল এজ ল্যাবের সংযোগ কাঠামো", "target_sec": 85, "start_sec": 85, "end_sec": 170, "words": 203, "is_closing": false, "bn_objective": "দুই জায়গার দায়িত্বের সীমা পরিষ্কার করা — ডেলফট, নেদারল্যান্ডসে থাকবে কেন্দ্রীয় IAM, PKI ও পলিসি, আর গাজীপুর, বাংলাদেশে থাকবে লোকাল এজ গেটওয়ে। WireGuard এবং mTLS কীভাবে একসাথে কাজ করে তা বোঝানো।", "requirements": ["Delft, Netherlands Control Plane vs. Gazipur, Bangladesh Edge", "WireGuard + mTLS separation", "Scalable blueprint across future sites"], "intro_html": "You know, the easiest way to picture this whole setup is by splitting it cleanly into two environments<span class=\"pron\"> (এনভায়রনমেন্টস)</span>.", "intro_plain": "You know, the easiest way to picture this whole setup is by splitting it cleanly into two environments.", "sections": [{"heading": "Delft, Netherlands Control Plane vs. Gazipur, Bangladesh Edge:", "paras_html": ["On the left, in Delft<span class=\"pron\"> (ডেলফট)</span>, the Netherlands, we run the <code class=\"tech-term\">Central Control Plane</code><span class=\"pron\"> (সেন্ট্রাল কন্ট্রোল প্লেন)</span>. Think of this as the main brain of the security setup. It holds user and partner logins, certificate<span class=\"pron\"> (সার্টিফিকেট)</span> authorities<span class=\"pron\"> (অথরিটিজ)</span>, global access policies<span class=\"pron\"> (পলিসিজ)</span>, partner <code class=\"tech-term\">APIs</code><span class=\"pron\"> (এ-পি-আইজ)</span>, and the main <code class=\"tech-term\">Digital Twin Core</code><span class=\"pron\"> (ডিজিটাল টুইন কোর)</span>.", "On the right, in Gazipur, Bangladesh, we have the physical<span class=\"pron\"> (ফিজিক্যাল)</span> Edge Testbed<span class=\"pron\"> (টেস্টবেড)</span>. That&#x27;s where the real industrial<span class=\"pron\"> (ইন্ডাস্ট্রিয়াল)</span> machines run — sensors, <code class=\"tech-term\">HVAC</code><span class=\"pron\"> (এইচ-ভি-এ-সি)</span> units, smart door locks, and <code class=\"tech-term\">PLCs</code><span class=\"pron\"> (পি-এল-সি-স)</span>. To be honest, factory devices should never connect directly to the public internet. Instead, everything in Gazipur, Bangladesh stays behind a local <code class=\"tech-term\">Edge Gateway</code><span class=\"pron\"> (এজ গেটওয়ে)</span>, so the lab keeps working safely even if the internet goes down."], "plain": "On the left, in Delft, the Netherlands, we run the Central Control Plane. Think of this as the main brain of the security setup. It holds user and partner logins, certificate authorities, global access policies, partner APIs, and the main Digital Twin Core.\n\nOn the right, in Gazipur, Bangladesh, we have the physical Edge Testbed. That's where the real industrial machines run — sensors, HVAC units, smart door locks, and PLCs. To be honest, factory devices should never connect directly to the public internet. Instead, everything in Gazipur, Bangladesh stays behind a local Edge Gateway, so the lab keeps working safely even if the internet goes down.", "bn": "ডেলফট (নেদারল্যান্ডস) হলো কেন্দ্রীয় ব্রেইন (লগইন, পলিসি ও টুইন কোর), আর গাজীপুর (বাংলাদেশ) হলো আসল ফ্যাক্টরি ফ্লোর যেখানে সব ডিভাইস এজ গেটওয়ের পেছনে নিরাপদ থাকে।"}, {"heading": "Secure Site Link (WireGuard + mTLS):", "paras_html": ["In the middle, we connect the two sites using two layers together. <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> creates a fast, encrypted<span class=\"pron\"> (এনক্রিপ্টেড)</span> tunnel between Delft, Netherlands and Gazipur, Bangladesh. Inside that tunnel, <code class=\"tech-term\">mutual TLS</code><span class=\"pron\"> (মিউচুয়াল টি-এল-এস)</span> — or <code class=\"tech-term\">mTLS</code><span class=\"pron\"> (এম-টি-এল-এস)</span> — makes sure both sides verify each other before policies<span class=\"pron\"> (পলিসিজ)</span> sync down or telemetry<span class=\"pron\"> (টেলিমেট্রি)</span> goes up. And the best part is, this same setup repeats<span class=\"pron\"> (রিপিটস)</span> easily for future client<span class=\"pron\"> (ক্লায়েন্ট)</span> factories."], "plain": "In the middle, we connect the two sites using two layers together. WireGuard creates a fast, encrypted tunnel between Delft, Netherlands and Gazipur, Bangladesh. Inside that tunnel, mutual TLS — or mTLS — makes sure both sides verify each other before policies sync down or telemetry goes up. And the best part is, this same setup repeats easily for future client factories.", "bn": "মাঝখানে WireGuard তৈরি করে নিরাপদ এনক্রিপ্টেড রাস্তা, আর mTLS নিশ্চিত করে দুই প্রান্তের আসল সার্ভিস ছাড়া কেউ কথা বলতে পারবে না।"}], "transition_html": "Now let&#x27;s look inside the Delft Control Plane on Slide 3 to see the exact parts.", "transition_plain": "Now let's look inside the Delft Control Plane on Slide 3 to see the exact parts.", "qa": [{"q": "Why not put the MQTT broker and policy checks only in the Delft, Netherlands cloud to keep Gazipur, Bangladesh simpler?", "a_html": "To be honest, putting everything in the cloud breaks down the moment the <code class=\"tech-term\">WAN</code><span class=\"pron\"> (ওয়্যান)</span> connection drops or lags. If a door lock, <code class=\"tech-term\">HVAC</code><span class=\"pron\"> (এইচ-ভি-এ-সি)</span> unit, or local sensor had to ask Delft over the internet before doing anything, a twenty-four-hour outage<span class=\"pron\"> (আউটেজ)</span> would stop the lab completely<span class=\"pron\"> (কমপ্লিটলি)</span>. Keeping a lightweight gateway in Gazipur, Bangladesh lets the site stay fast and autonomous<span class=\"pron\"> (অটোনোমাস)</span> while still following central<span class=\"pron\"> (সেন্ট্রাল)</span> rules.", "bn": "সবকিছু শুধু ক্লাউডে রাখলে ইন্টারনেট গেলেই ফ্যাক্টরি বন্ধ হয়ে যাবে; লোকাল গেটওয়ে থাকায় গাজীপুর ২৪ ঘণ্টা অফলাইনেও চলতে পারে।"}, {"q": "Why use both WireGuard and mTLS? Isn't that double encryption?", "a_html": "You know, they solve two different problems. <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> protects the network connection between the two sites so nobody on the internet can read or inject<span class=\"pron\"> (ইনজেক্ট)</span> data packets. <code class=\"tech-term\">mTLS</code><span class=\"pron\"> (এম-টি-এল-এস)</span> works at the application<span class=\"pron\"> (অ্যাপ্লিকেশন)</span> layer — it checks which exact service or gateway is talking, and connects to SmartAvatar&#x27;s policy<span class=\"pron\"> (পলিসি)</span> engine. Even if someone enters the WireGuard network, mTLS stops them from acting<span class=\"pron\"> (অ্যাক্টিং)</span> like another service.", "bn": "WireGuard নেটওয়ার্কের রাস্তা রক্ষা করে, আর mTLS প্রতিটি সার্ভিসের পরিচয় যাচাই করে—একটার ভেতর আরেকটা থাকায় নিরাপত্তা দ্বিগুণ শক্তিশালী হয়।"}]}, {"num": "03", "act": "ACT I · DELFT, NETHERLANDS CONTROL PLANE", "title": "Establishing a Central Trust Layer", "bn_subtitle": "ডেলফট, নেদারল্যান্ডস ক্লাউডের তিনটি স্তর — আইডেন্টিটি, পলিসি ও মনিটরিং", "target_sec": 95, "start_sec": 170, "end_sec": 265, "words": 218, "is_closing": false, "bn_objective": "ক্লাউডের প্রতিটি ওপেন-সোর্স টুলের আলাদা দায়িত্ব বোঝানো — মানুষ (Keycloak), সার্ভিস (SPIRE), ডিভাইস পিকেআই (Step-CA + OpenBao), পলিসি (OPA + Envoy), এবং মনিটরিং (Prometheus, Grafana, Wazuh, OpenSearch)।", "requirements": ["Clear separation of cloud components across 3 layers", "Human/Partner IAM vs. Workload ID vs. Device PKI & Secrets", "Policy hub, ingress & central observability"], "intro_html": "Now if we look inside the Delft<span class=\"pron\"> (ডেলফট)</span>, Netherlands Control Plane, everything is organized<span class=\"pron\"> (অর্গানাইজড)</span> into three clear layers. To be honest, a big mistake teams make is forcing one single tool to manage humans, servers, and factory sensors all at once.", "intro_plain": "Now if we look inside the Delft, Netherlands Control Plane, everything is organized into three clear layers. To be honest, a big mistake teams make is forcing one single tool to manage humans, servers, and factory sensors all at once.", "sections": [{"heading": "Layer 01 — Identity, PKI & Secrets Foundation:", "paras_html": ["So in Layer One, each type of identity<span class=\"pron\"> (আইডেন্টিটি)</span> gets the right open-source tool for the job. <code class=\"tech-term\">Keycloak</code><span class=\"pron\"> (কিক্লোক)</span> handles human staff and external<span class=\"pron\"> (এক্সটার্নাল)</span> partners — doing single sign-on<span class=\"pron\"> (সিঙ্গেল সাইন-অন)</span>, <code class=\"tech-term\">MFA</code><span class=\"pron\"> (এম-এফ-এ)</span>, and login federation<span class=\"pron\"> (ফেডারেশন)</span>. <code class=\"tech-term\">SPIRE</code><span class=\"pron\"> (স্পায়ার)</span> handles workload<span class=\"pron\"> (ওয়ার্কলোড)</span> identity, giving microservices<span class=\"pron\"> (মাইক্রোসার্ভিসেস)</span> and edge gateways short-lived certificates<span class=\"pron\"> (সার্টিফিকেটস)</span> that rotate<span class=\"pron\"> (রোটেট)</span> automatically<span class=\"pron\"> (অটোম্যাটিক্যালি)</span>.", "Right beside them, <code class=\"tech-term\">Smallstep Step-CA</code><span class=\"pron\"> (স্মলস্টেপ স্টেপ-সিএ)</span> issues <code class=\"tech-term\">X.509</code><span class=\"pron\"> (এক্স-৫০৯)</span> certificates<span class=\"pron\"> (সার্টিফিকেটস)</span> for physical devices and manages revocation<span class=\"pron\"> (রিভোকেশন)</span> lists. And <code class=\"tech-term\">OpenBao</code><span class=\"pron\"> (ওপেনবাও)</span> acts as SmartAvatar&#x27;s auto-unsealed secrets vault, sealing Root and Intermediate <code class=\"tech-term\">CA</code><span class=\"pron\"> (সিএ)</span> keys plus <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপিএ)</span> bundle signing keys."], "plain": "So in Layer One, each type of identity gets the right open-source tool for the job. Keycloak handles human staff and external partners — doing single sign-on, MFA, and login federation. SPIRE handles workload identity, giving microservices and edge gateways short-lived certificates that rotate automatically.\n\nRight beside them, Smallstep Step-CA issues X.509 certificates for physical devices and manages revocation lists. And OpenBao acts as SmartAvatar's auto-unsealed secrets vault, sealing Root and Intermediate CA keys plus OPA bundle signing keys.", "bn": "লেয়ার ১-এ কাজের সুন্দর ভাগ: মানুষের লগইন Keycloak, সফটওয়্যার সার্ভিসের জন্য SPIRE, ডিভাইস সার্টিফিকেট Step-CA, আর মূল চাবি সুরক্ষিত রাখে OpenBao।"}, {"heading": "Layer 02 & 03 — Policy Governance, Twin Core & Telemetry:", "paras_html": ["In Layer Two, <code class=\"tech-term\">Open Policy Agent</code><span class=\"pron\"> (ওপেন পলিসি এজেন্ট)</span> — or <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span> — serves as SmartAvatar&#x27;s central hub for authorization<span class=\"pron\"> (অথরাইজেশন)</span>. It compiles<span class=\"pron\"> (কম্পাইলস)</span> <code class=\"tech-term\">Rego</code><span class=\"pron\"> (রেগো)</span> rules into signed policy bundles<span class=\"pron\"> (বান্ডলস)</span> and pushes them to <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> and the edge gateways, checking roles, tenants<span class=\"pron\"> (টেন্যান্টস)</span>, sites, and expiry<span class=\"pron\"> (এক্সপায়ারি)</span> timers. Envoy handles <code class=\"tech-term\">mTLS</code><span class=\"pron\"> (এম-টি-এল-এস)</span> ingress<span class=\"pron\"> (ইনগ্রেস)</span> right next to the <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> peer hub.", "Finally, Layer Three runs the <code class=\"tech-term\">Digital Twin Core</code><span class=\"pron\"> (ডিজিটাল টুইন কোর)</span> alongside <code class=\"tech-term\">Prometheus</code><span class=\"pron\"> (প্রমিথিউস)</span> and <code class=\"tech-term\">Grafana</code><span class=\"pron\"> (গ্রাফানা)</span> for health metrics<span class=\"pron\"> (মেট্রিকস)</span>, plus <code class=\"tech-term\">Wazuh</code><span class=\"pron\"> (ওয়াজুহ)</span> and <code class=\"tech-term\">OpenSearch</code><span class=\"pron\"> (ওপেনসার্চ)</span> for security alerts and audit<span class=\"pron\"> (অডিট)</span> correlation<span class=\"pron\"> (কোরিলেশন)</span>."], "plain": "In Layer Two, Open Policy Agent — or OPA — serves as SmartAvatar's central hub for authorization. It compiles Rego rules into signed policy bundles and pushes them to Envoy and the edge gateways, checking roles, tenants, sites, and expiry timers. Envoy handles mTLS ingress right next to the WireGuard peer hub.\n\nFinally, Layer Three runs the Digital Twin Core alongside Prometheus and Grafana for health metrics, plus Wazuh and OpenSearch for security alerts and audit correlation.", "bn": "লেয়ার ২-এ OPA পলিসি বান্ডল বানিয়ে Envoy দিয়ে কন্ট্রোল করে; আর লেয়ার ৩-এ ডিজিটাল টুইনের সাথে হেলথ ও সিকিউরিটি মনিটরিং চলে।"}], "transition_html": "That covers the cloud side — now let&#x27;s cross the tunnel and look at the Gazipur, Bangladesh Edge Gateway on Slide 4.", "transition_plain": "That covers the cloud side — now let's cross the tunnel and look at the Gazipur, Bangladesh Edge Gateway on Slide 4.", "qa": [{"q": "Why use both Step-CA and OpenBao? Couldn't OpenBao issue device certificates on its own?", "a_html": "It can, actually<span class=\"pron\"> (অ্যাকচুয়ালি)</span>, and <code class=\"tech-term\">OpenBao</code><span class=\"pron\"> (ওপেনবাও)</span> does hold SmartAvatar&#x27;s upstream<span class=\"pron\"> (আপস্ট্রিম)</span> <code class=\"tech-term\">PKI</code><span class=\"pron\"> (পি-কে-আই)</span> engine and root keys safely sealed. We pair it with <code class=\"tech-term\">Step-CA</code><span class=\"pron\"> (স্টেপ-সিএ)</span> because Step-CA is lightweight and built specifically<span class=\"pron\"> (স্পেসিফিক্যালি)</span> for automated<span class=\"pron\"> (অটোমেটেড)</span> device onboarding<span class=\"pron\"> (অনবোর্ডিং)</span> protocols like <code class=\"tech-term\">ACME</code><span class=\"pron\"> (অ্যাকমি)</span> and registration<span class=\"pron\"> (রেজিস্ট্রেশন)</span> authorities<span class=\"pron\"> (অথরিটিজ)</span> at the edge. So OpenBao stays the secure vault for keys, and Step-CA acts as the fast, simple issuer in front of it.", "bn": "OpenBao মূল চাবি সিল করে রাখে, আর Step-CA এজ ডিভাইসগুলোর জন্য দ্রুত ACME/RA অনবোর্ডিং সহজ করে দেয়।"}, {"q": "Isn't running four identity/PKI tools in the cloud too complex for a small team?", "a_html": "You know, on paper four names look like a lot, but in real work each tool saves us from writing extra custom code ourselves — <code class=\"tech-term\">Keycloak</code><span class=\"pron\"> (কিক্লোক)</span> handles users, <code class=\"tech-term\">SPIRE</code><span class=\"pron\"> (স্পায়ার)</span> handles service certs, <code class=\"tech-term\">Step-CA</code><span class=\"pron\"> (স্টেপ-সিএ)</span> handles IoT certs, and <code class=\"tech-term\">OpenBao</code><span class=\"pron\"> (ওপেনবাও)</span> keeps secrets safe. In Phase 1, each runs as a clean standard container<span class=\"pron\"> (কনটেইনার)</span> managed by <code class=\"tech-term\">Terraform</code><span class=\"pron\"> (টেরাফর্ম)</span> and <code class=\"tech-term\">Helm</code><span class=\"pron\"> (হেল্ম)</span>, so operations stay predictable<span class=\"pron\"> (প্রেডিক্টেবল)</span>.", "bn": "কাগজে ৪টি টুল মনে হলেও এগুলো কাস্টম কোড লেখার ঝামেলা কমায় এবং Terraform ও Helm দিয়ে সহজেই চালানো যায়।"}, {"q": "How do Prometheus/Grafana and Wazuh/OpenSearch divide the work?", "a_html": "In simple terms, <code class=\"tech-term\">Prometheus</code><span class=\"pron\"> (প্রমিথিউস)</span> and <code class=\"tech-term\">Grafana</code><span class=\"pron\"> (গ্রাফানা)</span> watch system health — things like CPU, certificate expiry timers, and how full the offline message buffer<span class=\"pron\"> (বাফার)</span> is getting. <code class=\"tech-term\">Wazuh</code><span class=\"pron\"> (ওয়াজুহ)</span> and <code class=\"tech-term\">OpenSearch</code><span class=\"pron\"> (ওপেনসার্চ)</span> watch security — file tampering<span class=\"pron\"> (ট্যাম্পারিং)</span>, failed logins, policy denials, and who accessed<span class=\"pron\"> (অ্যাক্সেসড)</span> what for quarterly<span class=\"pron\"> (কোয়ার্টারলি)</span> audits.", "bn": "Prometheus ও Grafana সিস্টেমের স্বাস্থ্য দেখে, আর Wazuh ও OpenSearch দেখে সিকিউরিটি লগ ও ফাইল পরিবর্তনের সতর্কতা।"}]}, {"num": "04", "act": "ACT I · GAZIPUR, BANGLADESH EDGE TESTBED", "title": "Bringing Trust to the Industrial Edge", "bn_subtitle": "গাজীপুর, বাংলাদেশ এজ গেটওয়ে — লোকাল এনফোর্সমেন্ট ও পুরোনো মেশিন নিরাপদে যুক্ত করা", "target_sec": 105, "start_sec": 265, "end_sec": 370, "words": 288, "is_closing": false, "bn_objective": "কেন গাজীপুরের কোনো সেন্সর বা PLC সরাসরি ইন্টারনেটে যাবে না, এজ গেটওয়ের ৬টি কাজ কী, এবং পুরোনো নন-TLS মেশিন কীভাবে না পাল্টেই নিরাপদে যুক্ত হবে তা বোঝানো।", "requirements": ["Edge Gateway as local enforcement boundary", "6 core local gateway components", "Legacy non-TLS OT integration (no rip-and-replace)"], "intro_html": "Now let&#x27;s look at the factory floor in Gazipur, Bangladesh. You know, industrial<span class=\"pron\"> (ইন্ডাস্ট্রিয়াল)</span> sensors, <code class=\"tech-term\">HVAC</code><span class=\"pron\"> (এইচ-ভি-এ-সি)</span> controllers<span class=\"pron\"> (কন্ট্রোলারস)</span>, smart door locks, and <code class=\"tech-term\">PLCs</code><span class=\"pron\"> (পি-এল-সি-স)</span> are built to run reliably<span class=\"pron\"> (রিলায়েবলি)</span> for years, not to protect themselves from the open internet. That&#x27;s why none of them connect directly<span class=\"pron\"> (ডিরেক্টলি)</span> online — every device connects locally through this Linux <code class=\"tech-term\">Edge Gateway</code><span class=\"pron\"> (এজ গেটওয়ে)</span>.", "intro_plain": "Now let's look at the factory floor in Gazipur, Bangladesh. You know, industrial sensors, HVAC controllers, smart door locks, and PLCs are built to run reliably for years, not to protect themselves from the open internet. That's why none of them connect directly online — every device connects locally through this Linux Edge Gateway.", "sections": [{"heading": "Six Core Jobs Inside the Gateway:", "paras_html": ["Inside the gateway, <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> serves as the local <code class=\"tech-term\">mTLS</code><span class=\"pron\"> (এমটিএলএস)</span> policy enforcement point, while <code class=\"tech-term\">Local OPA</code><span class=\"pron\"> (লোকাল ওপিএ)</span> evaluates signed <code class=\"tech-term\">Rego</code><span class=\"pron\"> (রেগো)</span> policy bundles both online and offline. Alongside them, <code class=\"tech-term\">Mosquitto</code><span class=\"pron\"> (মসকিউটো)</span> handles <code class=\"tech-term\">MQTTS</code><span class=\"pron\"> (এমকিউটিটিএস)</span> traffic with per-device topic <code class=\"tech-term\">ACLs</code><span class=\"pron\"> (এসিএল)</span>, <code class=\"tech-term\">dynsec disableClient</code><span class=\"pron\"> (ডাইনসেক ডিসঅ্যাবল-ক্লায়েন্ট)</span> session kill, and <code class=\"tech-term\">SIGHUP</code><span class=\"pron\"> (সিগহাপ)</span> <code class=\"tech-term\">CRL</code><span class=\"pron\"> (সিআরএল)</span> reloads.", "On the right, you can see the six jobs the gateway handles locally. <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> acts as the gatekeeper<span class=\"pron\"> (গেটকিপার)</span> for API traffic. Local <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span> evaluates<span class=\"pron\"> (ইভ্যালুয়েটস)</span> signed policy bundles<span class=\"pron\"> (বান্ডলস)</span> right on the box, whether the internet is up or down. <code class=\"tech-term\">Mosquitto</code><span class=\"pron\"> (মস্কিটো)</span> runs local <code class=\"tech-term\">MQTT</code><span class=\"pron\"> (এম-কিউ-টি-টি)</span> over <code class=\"tech-term\">mTLS</code><span class=\"pron\"> (এম-টি-এল-এস)</span> on port 8883, locking each device to its own topics.", "Next, SmartAvatar&#x27;s <code class=\"tech-term\">Device Registry</code><span class=\"pron\"> (ডিভাইস রেজিস্ট্রি)</span> tracks enrolled<span class=\"pron\"> (এনরোল্ড)</span> hardware<span class=\"pron\"> (হার্ডওয়্যার)</span>, <code class=\"tech-term\">CRLs</code><span class=\"pron\"> (সি-আর-এল-স)</span>, and adapter<span class=\"pron\"> (অ্যাডাপ্টার)</span> tags. An encrypted<span class=\"pron\"> (এনক্রিপ্টেড)</span> <code class=\"tech-term\">WAL</code><span class=\"pron\"> (ওয়াল)</span> buffer<span class=\"pron\"> (বাফার)</span> holds over twenty-four hours of data if the WAN drops, and local audit logs use hash-chaining<span class=\"pron\"> (হ্যাশ-চেইনিং)</span>. On the box itself, <code class=\"tech-term\">Secure Boot</code><span class=\"pron\"> (সিকিউর বুট)</span> and <code class=\"tech-term\">TPM 2.0</code><span class=\"pron\"> (টি-পি-এম ২.০)</span>-bound <code class=\"tech-term\">LUKS</code><span class=\"pron\"> (লাকস)</span> full-disk encryption<span class=\"pron\"> (এনক্রিপশন)</span> protect the WAL buffer, <code class=\"tech-term\">SQLCipher</code> keys, and cached <code class=\"tech-term\">OPA</code> bundles at rest."], "plain": "Inside the gateway, Envoy serves as the local mTLS policy enforcement point, while Local OPA evaluates signed Rego policy bundles both online and offline. Alongside them, Mosquitto handles MQTTS traffic with per-device topic ACLs, dynsec disableClient session kill, and SIGHUP CRL reloads.\n\nOn the right, you can see the six jobs the gateway handles locally. Envoy acts as the gatekeeper for API traffic. Local OPA evaluates signed policy bundles right on the box, whether the internet is up or down. Mosquitto runs local MQTT over mTLS on port 8883, locking each device to its own topics.\n\nNext, SmartAvatar's Device Registry tracks enrolled hardware, CRLs, and adapter tags. An encrypted WAL buffer holds over twenty-four hours of data if the WAN drops, and local audit logs use hash-chaining. On the box itself, Secure Boot and TPM 2.0-bound LUKS full-disk encryption protect the WAL buffer, SQLCipher keys, and cached OPA bundles at rest.", "bn": "গেটওয়ের ৬টি কাজ: Envoy ট্র্যাফিক ধরে, Local OPA অফলাইনেও রুল যাচাই করে, Mosquitto টপিক লক করে, Registry ডিভাইস রাখে, WAL ২৪ ঘণ্টার ডেটা জমা রাখে ও Audit লগ অপরিবর্তনীয় থাকে।"}, {"heading": "No Rip-and-Replace for Legacy OT Gear:", "paras_html": ["And to be honest, this yellow box at the bottom is huge for real factories. Older <code class=\"tech-term\">OT</code><span class=\"pron\"> (ও-টি)</span> hardware often doesn&#x27;t support <code class=\"tech-term\">TLS</code><span class=\"pron\"> (টি-এল-এস)</span> or certificates<span class=\"pron\"> (সার্টিফিকেটস)</span> at all. Rather than forcing you to buy brand-new <code class=\"tech-term\">PLCs</code><span class=\"pron\"> (পি-এল-সি-স)</span>, those legacy<span class=\"pron\"> (লেগ্যাসি)</span> machines connect through isolated<span class=\"pron\"> (আইসোলেটেড)</span> protocol<span class=\"pron\"> (প্রোটোকল)</span> adapters on the gateway, and SmartAvatar&#x27;s policy automatically<span class=\"pron\"> (অটোম্যাটিক্যালি)</span> tags them with lower identity assurance<span class=\"pron\"> (অ্যাশিওরেন্স)</span> so their privileges<span class=\"pron\"> (প্রিভিলেজেস)</span> stay tightly locked down."], "plain": "And to be honest, this yellow box at the bottom is huge for real factories. Older OT hardware often doesn't support TLS or certificates at all. Rather than forcing you to buy brand-new PLCs, those legacy machines connect through isolated protocol adapters on the gateway, and SmartAvatar's policy automatically tags them with lower identity assurance so their privileges stay tightly locked down.", "bn": "পুরোনো মেশিন ফেলে দেওয়ার দরকার নেই; গেটওয়ের আলাদা অ্যাডাপ্টর দিয়ে যুক্ত করে পলিসিতে লো-অ্যাশিওরেন্স ট্যাগ দিয়ে সীমিত রাখা হয়।"}], "transition_html": "So with both environments<span class=\"pron\"> (এনভায়রনমেন্টস)</span> mapped out, let&#x27;s see how every user, service, and device actually gets its identity on Slide 5.", "transition_plain": "So with both environments mapped out, let's see how every user, service, and device actually gets its identity on Slide 5.", "qa": [{"q": "If a legacy Modbus or BACnet PLC has no TLS and shares an adapter on the gateway, isn't that a weak spot?", "a_html": "To be honest, yes — any device that can&#x27;t hold its own security certificate is naturally<span class=\"pron\"> (ন্যাচারালি)</span> weaker than one with a <code class=\"tech-term\">TPM</code><span class=\"pron\"> (টি-পি-এম)</span> chip. That&#x27;s why we don&#x27;t act like it&#x27;s trusted! We lock that legacy PLC onto a separate<span class=\"pron\"> (সেপারেট)</span> <code class=\"tech-term\">VLAN</code><span class=\"pron\"> (ভি-ল্যান)</span> behind a dedicated<span class=\"pron\"> (ডেডিকেটেড)</span> adapter, tag all data from it as <code class=\"tech-term\">assurance=low</code> in <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span>, and block it from reaching other tenants<span class=\"pron\"> (টেন্যান্টস)</span> or sending sensitive commands without extra checks.", "bn": "সত্যি বলতে হ্যাঁ, তাই আমরা ওকে আলাদা VLAN ও অ্যাডাপ্টরে বন্দী রাখি এবং OPA-তে assurance=low দিয়ে কোনো বড় কমান্ড দিতে দিই না।"}, {"q": "What happens if the 24-hour WAL buffer fills up during a multi-day outage?", "a_html": "Good question. Twenty-four hours is the proposed<span class=\"pron\"> (প্রপোজড)</span> baseline<span class=\"pron\"> (বেসলাইন)</span> storage<span class=\"pron\"> (স্টোরেজ)</span> target for SmartAvatar&#x27;s pilot, sized on local disk. In production<span class=\"pron\"> (প্রোডাকশন)</span>, we size the site&#x27;s expected offline time, send local alerts at seventy and eighty-five percent capacity<span class=\"pron\"> (ক্যাপাসিটি)</span>, and set a clear priority-drop<span class=\"pron\"> (প্রায়োরিটি-ড্রপ)</span> rule so important safety events and audit records are never overwritten<span class=\"pron\"> (ওভাররিটেন)</span> by normal sensor data.", "bn": "২৪ ঘণ্টা পাইলটের বেসলাইন; প্রোডাকশনে ডিস্ক বড় রাখা হয়, ৭০-৮৫% পূর্ণ হলে অ্যালার্ট বাজে এবং জরুরি সেফটি লগ কখনো মুছে যায় না।"}, {"q": "What stops someone on the Gazipur, Bangladesh shop-floor LAN from bypassing the Edge Gateway straight to the router?", "a_html": "Network segmentation<span class=\"pron\"> (সেগমেন্টেশন)</span>! The OT devices sit on an isolated<span class=\"pron\"> (আইসোলেটেড)</span> <code class=\"tech-term\">OT VLAN</code><span class=\"pron\"> (ও-টি ভি-ল্যান)</span> where the Linux Edge Gateway is their only default route and firewall gate — outbound<span class=\"pron\"> (আউটবাউন্ড)</span> internet access from the OT VLAN is completely blocked at the switch and <code class=\"tech-term\">nftables</code><span class=\"pron\"> (এন-এফ-টেবলস)</span> level.", "bn": "সুইচ ও nftables দিয়ে OT VLAN-কে সম্পূর্ণ আলাদা রাখা হয়, ফলে গেটওয়ে ছাড়া বাইরে যাওয়ার কোনো রাস্তা থাকে না।"}]}, {"num": "05", "act": "ACT II · IDENTITY & ONBOARDING LIFECYCLE", "title": "Five Identities, Full Lifecycle", "bn_subtitle": "৫ ধরনের ব্যবহারকারী ও ডিভাইসের পরিচয় যাচাই, চাবি সংরক্ষণ ও স্বয়ংক্রিয় রোটেশন", "target_sec": 105, "start_sec": 370, "end_sec": 475, "words": 234, "is_closing": false, "bn_objective": "মানুষ, পার্টনার, সফটওয়্যার সার্ভিস, এজ গেটওয়ে এবং OT ডিভাইস — এই ৫টি পক্ষ কীভাবে নিরাপদে অনবোর্ড হয়, কীভাবে TPM বা OpenBao-তে চাবি থাকে এবং ৫ ধাপের লাইফসাইকেলে অটো-রোটেট ও বাতিল হয় তা দেখানো।", "requirements": ["All 5 entity types covered (people, partners, workloads, gateways, devices)", "Key custody, federation & onboarding", "Continuous 5-step lifecycle (Onboard → Revoke)"], "intro_html": "You know, before you can write any access rule, you have to answer one basic question: how do you know who or what is actually trying to connect? In SmartAvatar&#x27;s setup, there are five types of users and devices, and Slide 5 groups them into three simple identity<span class=\"pron\"> (আইডেন্টিটি)</span> tracks.", "intro_plain": "You know, before you can write any access rule, you have to answer one basic question: how do you know who or what is actually trying to connect? In SmartAvatar's setup, there are five types of users and devices, and Slide 5 groups them into three simple identity tracks.", "sections": [{"heading": "Track 1 & 2 — People, Partners & Software Workloads:", "paras_html": ["First, people and external<span class=\"pron\"> (এক্সটার্নাল)</span> partners log in through <code class=\"tech-term\">Keycloak</code><span class=\"pron\"> (কিক্লোক)</span>. Instead of creating separate<span class=\"pron\"> (সেপারেট)</span> passwords everywhere, Keycloak federates<span class=\"pron\"> (ফেডারেটস)</span> with corporate<span class=\"pron\"> (কর্পোরেট)</span> providers<span class=\"pron\"> (প্রোভাইডারস)</span> like <code class=\"tech-term\">Entra ID</code><span class=\"pron\"> (এন্ট্রা আই-ডি)</span>, Google, or <code class=\"tech-term\">LDAP</code><span class=\"pron\"> (এল-ড্যাপ)</span>, enforces <code class=\"tech-term\">MFA</code><span class=\"pron\"> (এম-এফ-এ)</span>, and hands out short-lived signed <code class=\"tech-term\">JWT</code><span class=\"pron\"> (জে-ডব্লিউ-টি)</span> tokens.", "Second, software workloads<span class=\"pron\"> (ওয়ার্কলোডস)</span> and the Gazipur, Bangladesh Edge Gateway use <code class=\"tech-term\">SPIRE</code><span class=\"pron\"> (স্পায়ার)</span>. SPIRE verifies<span class=\"pron\"> (ভেরিফাইজ)</span> the machine and container<span class=\"pron\"> (কনটেইনার)</span> before issuing short-lived <code class=\"tech-term\">X.509-SVID</code><span class=\"pron\"> (এক্স-৫০৯-এস-ভি-আই-ডি)</span> certificates — completely replacing risky static<span class=\"pron\"> (স্ট্যাটিক)</span> API keys. And each factory gets its own isolated<span class=\"pron\"> (আইসোলেটেড)</span> <code class=\"tech-term\">SPIFFE</code><span class=\"pron\"> (স্পিফি)</span> trust domain<span class=\"pron\"> (ডোমেইন)</span>."], "plain": "First, people and external partners log in through Keycloak. Instead of creating separate passwords everywhere, Keycloak federates with corporate providers like Entra ID, Google, or LDAP, enforces MFA, and hands out short-lived signed JWT tokens (15m TTL).\n\nSecond, software workloads and the Gazipur, Bangladesh Edge Gateway use SPIRE. SPIRE verifies the machine and container before issuing X.509-SVID certificates (1h cloud / 48h edge offline grace) — completely replacing risky static API keys. And each factory gets its own isolated SPIFFE trust domain.", "bn": "মানুষ ও পার্টনার লগইন করে Keycloak ও MFA দিয়ে (করপোরেট আইডি ফেডারেশনসহ), আর সার্ভিস ও গেটওয়ের জন্য SPIRE স্বয়ংক্রিয়ভাবে শর্ট-লিভড SVID দেয়।"}, {"heading": "Track 3 & Full 5-Step Lifecycle Loop:", "paras_html": ["Third, physical<span class=\"pron\"> (ফিজিক্যাল)</span> sensors, door locks, and controllers<span class=\"pron\"> (কন্ট্রোলারস)</span> enroll through <code class=\"tech-term\">Step-CA</code><span class=\"pron\"> (স্টেপ-সিএ)</span> backed by <code class=\"tech-term\">OpenBao</code><span class=\"pron\"> (ওপেনবাও)</span>, storing private keys in hardware <code class=\"tech-term\">TPM 2.0</code><span class=\"pron\"> (টি-পি-এম ২.০)</span> chips wherever the device has one — or using isolated<span class=\"pron\"> (আইসোলেটেড)</span> adapters for legacy<span class=\"pron\"> (লেগ্যাসি)</span> gear.", "At the bottom, you can see the full lifecycle<span class=\"pron\"> (লাইফসাইকেল)</span> in motion: we onboard<span class=\"pron\"> (অনবোর্ড)</span> and attest<span class=\"pron\"> (অ্যাটেস্ট)</span>, issue and seal keys, verify<span class=\"pron\"> (ভেরিফাই)</span> on every request, automatically<span class=\"pron\"> (অটোম্যাটিক্যালি)</span> rotate certificates before they expire with zero downtime<span class=\"pron\"> (ডাউনটাইম)</span>, and run quarterly<span class=\"pron\"> (কোয়ার্টারলি)</span> reviews with instant revocation<span class=\"pron\"> (রিভোকেশন)</span> when someone leaves or hardware goes bad."], "plain": "Third, physical sensors, door locks, and controllers enroll for 7-day X.509 certs through Step-CA backed by OpenBao, storing private keys in hardware TPM 2.0 chips wherever the device has one — or using isolated adapters for legacy gear.\n\nAt the bottom, you can see the full lifecycle in motion: we onboard and attest, issue and seal keys, verify on every request, automatically rotate certificates before they expire with zero downtime, and run quarterly reviews with instant revocation when someone leaves or hardware goes bad.", "bn": "ডিভাইসের চাবি TPM ২.০ বা OpenBao-তে সুরক্ষিত থাকে, এবং নিচের ৫ ধাপের চক্রে কোনো ডাউনটাইম ছাড়াই অটো-রোটেট ও বাতিল করা যায়।"}], "transition_html": "Now once an identity<span class=\"pron\"> (আইডেন্টিটি)</span> is verified<span class=\"pron\"> (ভেরিফায়েড)</span>, how do we keep identity separate from permissions<span class=\"pron\"> (পারমিশনস)</span>? Let&#x27;s look at Slide 6.", "transition_plain": "Now once an identity is verified, how do we keep identity separate from permissions? Let's look at Slide 6.", "qa": [{"q": "What if most of SmartAvatar's low-cost sensors don't have a TPM 2.0 chip?", "a_html": "To be honest, many field sensors don&#x27;t have <code class=\"tech-term\">TPM 2.0</code><span class=\"pron\"> (টি-পি-এম ২.০)</span> or <code class=\"tech-term\">IDevID</code>, and we designed<span class=\"pron\"> (ডিজাইন্ড)</span> for that reality<span class=\"pron\"> (রিয়্যালিটি)</span>. Where TPM exists, the private key never leaves hardware. Where it doesn&#x27;t, <code class=\"tech-term\">site-op</code><span class=\"pron\"> (সাইট-অপ)</span> physically stages the device on an isolated<span class=\"pron\"> (আইসোলেটেড)</span> onboarding<span class=\"pron\"> (অনবোর্ডিং)</span> <code class=\"tech-term\">VLAN</code> using a short-lived, single-use <code class=\"tech-term\">Step-CA</code> <code class=\"tech-term\">JWK</code><span class=\"pron\"> (জে-ডব্লিউ-কে)</span> provisioner token bound to the device&#x27;s serial or <code class=\"tech-term\">MAC</code> address before issuing its 7-day <code class=\"tech-term\">X.509</code> cert. And older legacy<span class=\"pron\"> (লেগ্যাসি)</span> machines stay on the adapter VLAN tagged <code class=\"tech-term\">assurance=low</code>.", "bn": "যেসব সেন্সরে TPM নেই, সেগুলোকে site-op একটি আলাদা অনবোর্ডিং VLAN-এ সিরিয়াল/MAC-বাউন্ড সিঙ্গেল-ইউজ Step-CA JWK টোকেন দিয়ে স্টেজ করে ৭ দিনের সার্টিফিকেট দেয়।"}, {"q": "How do external partners onboard without giving them SmartAvatar corporate accounts?", "a_html": "They don&#x27;t get corporate accounts at all. Through <code class=\"tech-term\">OIDC</code><span class=\"pron\"> (ও-আই-ডি-সি)</span> or <code class=\"tech-term\">SAML</code><span class=\"pron\"> (স্যামল)</span> federation<span class=\"pron\"> (ফেডারেশন)</span> in <code class=\"tech-term\">Keycloak</code><span class=\"pron\"> (কিক্লোক)</span>, a partner logs in using their own company identity provider with <code class=\"tech-term\">MFA</code><span class=\"pron\"> (এম-এফ-এ)</span> enforced. Keycloak maps their organization<span class=\"pron\"> (অর্গানাইজেশন)</span> claim and assigns<span class=\"pron\"> (অ্যাসাইনস)</span> them a strict <code class=\"tech-term\">partner-ro</code> role with an explicit<span class=\"pron\"> (এক্সপ্লিসিট)</span> expiry date, so when a contract ends, access stops automatically<span class=\"pron\"> (অটোম্যাটিক্যালি)</span>.", "bn": "পার্টনাররা তাদের নিজস্ব কোম্পানির আইডি দিয়েই ফেডারেশনের মাধ্যমে লগইন করে এবং চুক্তির মেয়াদ শেষ হলেই অ্যাক্সেস আপনাআপনি বন্ধ হয়।"}, {"q": "How do you prevent certificate expiration from breaking the factory if rotation fails?", "a_html": "Certificates auto-renew well before expiry<span class=\"pron\"> (এক্সপায়ারি)</span> — for example, at one-third or half of their lifetime — so there is always a healthy overlap<span class=\"pron\"> (ওভারল্যাপ)</span> window. And <code class=\"tech-term\">Prometheus</code><span class=\"pron\"> (প্রমিথিউস)</span> watches certificate <code class=\"tech-term\">TTLs</code><span class=\"pron\"> (টি-টি-এল-স)</span> continuously<span class=\"pron\"> (কন্টিনিউয়াসলি)</span> and alerts engineers days before anything could get close to expiring.", "bn": "মেয়াদ শেষ হওয়ার অনেক আগেই (১/৩ বা ১/২ সময়ে) অটো-রিনিউ হয় এবং Prometheus আগেই অ্যালার্ট দেয়।"}, {"q": "How are WireGuard static Curve25519 peer keys stored, rotated, and revoked if an edge gateway is compromised?", "a_html": "Good question. Each gateway&#x27;s static <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> <code class=\"tech-term\">Curve25519</code><span class=\"pron\"> (কার্ভ২৫৫১৯)</span> private key is sealed in <code class=\"tech-term\">OpenBao</code><span class=\"pron\"> (ওপেনবাও)</span> on the control plane and <code class=\"tech-term\">TPM</code>-backed on the gateway disk, with scheduled<span class=\"pron\"> (শিডিউলড)</span> key rotation. If a Gazipur, Bangladesh gateway is suspected compromised<span class=\"pron\"> (কম্প্রোমাইজড)</span>, we immediately<span class=\"pron\"> (ইমিডিয়েটলি)</span> revoke its peer entry from the Netherlands WireGuard hub using <code class=\"tech-term\">wg set &lt;iface&gt; peer &lt;pubkey&gt; remove</code>, cutting the tunnel instantly alongside <code class=\"tech-term\">SPIRE</code> <code class=\"tech-term\">SVID</code> revocation.", "bn": "WireGuard Curve25519 চাবি OpenBao ও গেটওয়ের TPM-এ সুরক্ষিত থাকে, নিয়মিত রোটেট হয়, এবং গেটওয়ে হ্যাক হলে ডেলফট, নেদারল্যান্ডস হাব থেকে wg set ... remove দিয়ে তাৎক্ষণিক বাতিল করা হয়।"}, {"q": "How do you handle Root/Intermediate CA rotation, OpenBao auto-unseal, and OPA or SQLCipher key rotation?", "a_html": "<code class=\"tech-term\">OpenBao</code><span class=\"pron\"> (ওপেনবাও)</span> uses <code class=\"tech-term\">KMS</code><span class=\"pron\"> (কেএমএস)</span> or <code class=\"tech-term\">TPM</code><span class=\"pron\"> (টিপিএম)</span> auto-unseal so restarts don&#x27;t block on manual Shamir keys. Root <code class=\"tech-term\">CA</code><span class=\"pron\"> (সিএ)</span> stays offline/sealed while Intermediate CAs and <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপিএ)</span> bundle signing keys rotate on a scheduled overlap window, and <code class=\"tech-term\">SQLCipher</code><span class=\"pron\"> (এসকিউএল-সাইফার)</span> edge keys are sealed by <code class=\"tech-term\">TPM 2.0</code><span class=\"pron\"> (টিপিএম ২.০)</span> <code class=\"tech-term\">LUKS</code><span class=\"pron\"> (লাক্স)</span>.", "bn": "OpenBao অটো-আনসিল (KMS/TPM) ব্যবহার করে; রুট CA সিলড থাকে এবং ইন্টারমিডিয়েট CA ও OPA সাইনিং কী ওভারল্যাপ উইন্ডোতে রোটেট হয়।"}]}, {"num": "06", "act": "ACT II · AUTHENTICATION & AUTHORIZATION", "title": "Authentication vs. Authorization", "bn_subtitle": "ট্রান্সপোর্ট, অথেনটিকেশন (কে?), অথরাইজেশন (কী পারবে?) ও এনফোর্সমেন্টের পরিষ্কার পার্থক্য", "target_sec": 105, "start_sec": 475, "end_sec": 580, "words": 220, "is_closing": false, "bn_objective": "টানেল বা কানেক্টিভিটি মানেই যে অ্যাক্সেসের অধিকার নয় তা প্রমাণ করা, এবং 'Who?' (AuthN) বনাম 'What?' (AuthZ) ও ফেল-ক্লোজড PEP কীভাবে আলাদা থাকে তা ব্যাখ্যা করা।", "requirements": ["Transport connectivity vs. AuthN vs. AuthZ vs. Enforcement", "Why WireGuard tunnel grants zero app rights", "Fail-closed Policy Enforcement Points (PEPs)"], "intro_html": "To be honest, this is one of the most important slides in the whole deck, because people mix up these four layers all the time. Look at how we separate<span class=\"pron\"> (সেপারেট)</span> them cleanly from left to right.", "intro_plain": "To be honest, this is one of the most important slides in the whole deck, because people mix up these four layers all the time. Look at how we separate them cleanly from left to right.", "sections": [{"heading": "Transport Pipe vs. Gate 1 Authentication ('Who?'):", "paras_html": ["First, on the far left is the <code class=\"tech-term\">Transport Layer</code><span class=\"pron\"> (ট্রান্সপোর্ট লেয়ার)</span> — <code class=\"tech-term\">TLS 1.3</code><span class=\"pron\"> (টি-এল-এস ১.৩)</span> on the web, SmartAvatar&#x27;s <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> tunnel between sites, and the separate<span class=\"pron\"> (সেপারেট)</span> <code class=\"tech-term\">OT VLAN</code><span class=\"pron\"> (ও-টি ভি-ল্যান)</span>. Think of WireGuard like a locked truck: it stops outsiders<span class=\"pron\"> (আউটসাইডারস)</span> from seeing what&#x27;s inside the network, but just being inside the truck gives you zero application<span class=\"pron\"> (অ্যাপ্লিকেশন)</span> rights.", "Next is Gate One, Authentication<span class=\"pron\"> (অথেনটিকেশন)</span> — answering &#x27;Who are you?&#x27; That&#x27;s proved cryptographically<span class=\"pron\"> (ক্রিপ্টোগ্রাফিক্যালি)</span> using a <code class=\"tech-term\">Keycloak JWT</code><span class=\"pron\"> (কিক্লোক জে-ডব্লিউ-টি)</span>, a <code class=\"tech-term\">SPIRE SVID</code><span class=\"pron\"> (স্পায়ার এস-ভি-আই-ডি)</span> certificate, or a <code class=\"tech-term\">Step-CA</code><span class=\"pron\"> (স্টেপ-সিএ)</span> device certificate."], "plain": "First, on the far left is the Transport Layer — TLS 1.3 on the web, SmartAvatar's WireGuard tunnel between sites, and the separate OT VLAN. Think of WireGuard like a locked truck: it stops outsiders from seeing what's inside the network, but just being inside the truck gives you zero application rights.\n\nNext is Gate One, Authentication — answering 'Who are you?' That's proved cryptographically using a Keycloak JWT, a SPIRE SVID certificate, or a Step-CA device certificate.", "bn": "ট্রান্সপোর্ট মানে শুধু নিরাপদ রাস্তা (কোনো অ্যাপ অধিকার নয়); আর Gate 1 (Authentication) প্রমাণ করে 'তুমি কে?'।"}, {"heading": "Gate 2 Authorization ('What?') & Gate 3 Fail-Closed PEP:", "paras_html": ["Once we know who you are, Gate Two answers &#x27;What are you allowed to do?&#x27; That happens inside <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span>, SmartAvatar&#x27;s <code class=\"tech-term\">Policy Decision Point</code><span class=\"pron\"> (পলিসি ডিসিশন পয়েন্ট)</span>. OPA checks four things together: your role, your site or tenant<span class=\"pron\"> (টেন্যান্ট)</span> scope, real-time context<span class=\"pron\"> (কনটেক্সট)</span> like <code class=\"tech-term\">MFA</code><span class=\"pron\"> (এম-এফ-এ)</span> and <code class=\"tech-term\">WAN</code><span class=\"pron\"> (ওয়্যান)</span> status, and whether the policy bundle<span class=\"pron\"> (বান্ডল)</span> or cert is still valid.", "Finally, Gate Three is Enforcement<span class=\"pron\"> (এনফোর্সমেন্ট)</span> at <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> and <code class=\"tech-term\">Mosquitto</code><span class=\"pron\"> (মস্কিটো)</span>. Both sit directly<span class=\"pron\"> (ডিরেক্টলি)</span> in the traffic path and <code class=\"tech-term\">fail closed</code><span class=\"pron\"> (ফেল ক্লোজড)</span> — meaning if anything is missing, expired, or unreachable<span class=\"pron\"> (আনরিচেবল)</span>, access is denied<span class=\"pron\"> (ডিনাইড)</span> with a <code class=\"tech-term\">403</code><span class=\"pron\"> (৪০৩)</span> and logged immediately<span class=\"pron\"> (ইমিডিয়েটলি)</span>."], "plain": "Once we know who you are, Gate Two answers 'What are you allowed to do?' That happens inside OPA, SmartAvatar's Policy Decision Point. OPA checks four things together: your role, your site or tenant scope, real-time context like MFA and WAN status, and whether the policy bundle or cert is still valid.\n\nFinally, Gate Three is Enforcement at Envoy and Mosquitto. Both sit directly in the traffic path and fail closed — meaning if anything is missing, expired, or unreachable, access is denied with a 403 and logged immediately.", "bn": "Gate 2-তে OPA রোল ও কনটেক্সট যাচাই করে অনুমতি ঠিক করে, আর Gate 3-তে Envoy ও Mosquitto কোনো সমস্যা দেখলেই বাইডিফল্ট ব্লক করে দেয়।"}], "transition_html": "Let&#x27;s make that Gate Two policy logic<span class=\"pron\"> (লজিক)</span> completely<span class=\"pron\"> (কমপ্লিটলি)</span> concrete<span class=\"pron\"> (কনক্রিট)</span> on Slide 7 with SmartAvatar&#x27;s five actual roles.", "transition_plain": "Let's make that Gate Two policy logic completely concrete on Slide 7 with SmartAvatar's five actual roles.", "qa": [{"q": "Why not let Keycloak itself handle all authorization permissions instead of adding OPA?", "a_html": "You know, <code class=\"tech-term\">Keycloak</code><span class=\"pron\"> (কিক্লোক)</span> is great at issuing identity<span class=\"pron\"> (আইডেন্টিটি)</span> tokens and basic roles, but it doesn&#x27;t know whether Gazipur, Bangladesh&#x27;s <code class=\"tech-term\">WAN</code><span class=\"pron\"> (ওয়্যান)</span> link is down, whether a policy bundle<span class=\"pron\"> (বান্ডল)</span> is past its 48-hour <code class=\"tech-term\">not_after</code> expiry, or whether a specific sensor ID belongs to Tenant A or Tenant B. Also, <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> and the edge gateway need to make fast local decisions<span class=\"pron\"> (ডিসিশনস)</span> without calling back to Keycloak over the internet on every API call. <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span> handles that locally with signed bundles.", "bn": "Keycloak শুধু রোল জানে, কিন্তু ফ্যাক্টরির ইন্টারনেট অবস্থা, বান্ডল মেয়াদ বা টেন্যান্ট সীমানা জানে না; তাই লোকাল সিদ্ধান্তের জন্য OPA দরকার।"}, {"q": "Does checking OPA on every request slow down high-frequency sensor data?", "a_html": "Not at all, because we enforce<span class=\"pron\"> (এনফোর্স)</span> smartly by layer. High-frequency<span class=\"pron\"> (ফ্রিকোয়েন্সি)</span> <code class=\"tech-term\">MQTT</code><span class=\"pron\"> (এম-কিউ-টি-টি)</span> sensor messages verify the device&#x27;s <code class=\"tech-term\">mTLS</code><span class=\"pron\"> (এম-টি-এল-এস)</span> certificate at connection time and enforce fast topic <code class=\"tech-term\">ACLs</code><span class=\"pron\"> (এ-সি-এল-স)</span> right inside <code class=\"tech-term\">Mosquitto</code><span class=\"pron\"> (মস্কিটো)</span> in C. <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span> runs in-memory in microseconds<span class=\"pron\"> (মাইক্রোসেকেন্ডস)</span> at <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> for API requests and command flows, so there&#x27;s no central database lookup per packet.", "bn": "না, সেন্সরের ঘন ঘন মেসেজ Mosquitto-তে কানেকশন টাইমেই যাচাই হয়, আর API কলের জন্য OPA মেমোরি থেকেই মাইক্রোসেকেন্ডে উত্তর দেয়।"}]}, {"num": "07", "act": "ACT II · ROLE-BASED AUTHORIZATION (RBAC + ABAC)", "title": "Role-Based & Context-Aware Authorization", "bn_subtitle": "৫টি নির্দিষ্ট রোল, Rego পলিসি কোড এবং নিয়মিত অ্যাক্সেস রিভিউ ও বাতিল প্রক্রিয়া", "target_sec": 110, "start_sec": 580, "end_sec": 690, "words": 273, "is_closing": false, "bn_objective": "ইন্টারভিউ প্যানেলকে ৫টি রোল (sec-admin, twin-eng, site-op, partner-ro, edge-svc/ot-dev) পরিষ্কারভাবে দেখানো, ৪ লাইনের Rego উদাহরণ দিয়ে কেন শুধু RBAC যথেষ্ট নয় তা বোঝানো, এবং সময়ের সাথে অ্যাক্সেস পরিষ্কার রাখার উপায় বলা।", "requirements": ["5 least-privilege RBAC roles & ABAC guards", "Why RBAC alone is insufficient (Rego example)", "Time-bound grants, quarterly reviews & rapid revocation"], "intro_html": "Slide 7 makes role-based access control super easy to inspect<span class=\"pron\"> (ইন্সপেক্ট)</span>. At the top is SmartAvatar&#x27;s simple formula: Verified<span class=\"pron\"> (ভেরিফায়েড)</span> Identity plus Role plus Context<span class=\"pron\"> (কনটেক্সট)</span> equals an Allow or Deny decision<span class=\"pron\"> (ডিসিশন)</span>.", "intro_plain": "Slide 7 makes role-based access control super easy to inspect. At the top is SmartAvatar's simple formula: Verified Identity plus Role plus Context equals an Allow or Deny decision.", "sections": [{"heading": "Walking Through the Five Least-Privilege Roles:", "paras_html": ["We define five clear roles. First, <code class=\"tech-term\">sec-admin</code><span class=\"pron\"> (সেক-অ্যাডমিন)</span> in Delft<span class=\"pron\"> (ডেলফট)</span>, the Netherlands manages realms<span class=\"pron\"> (রেল্মস)</span>, <code class=\"tech-term\">PKI</code><span class=\"pron\"> (পি-কে-আই)</span>, and policy signing using hardware<span class=\"pron\"> (হার্ডওয়্যার)</span> <code class=\"tech-term\">MFA</code><span class=\"pron\"> (এম-এফ-এ)</span> — but even an admin cannot bypass<span class=\"pron\"> (বাইপাস)</span> physical<span class=\"pron\"> (ফিজিক্যাল)</span> <code class=\"tech-term\">PLC</code><span class=\"pron\"> (পি-এল-সি)</span> safety stops or edit append-only<span class=\"pron\"> (অ্যাপেন্ড-অনলি)</span> audit<span class=\"pron\"> (অডিট)</span> logs. Second, <code class=\"tech-term\">twin-eng</code><span class=\"pron\"> (টুইন-ইঞ্জ)</span> can read telemetry<span class=\"pron\"> (টেলিমেট্রি)</span> and send approved<span class=\"pron\"> (অ্যাপ্রুভড)</span> commands, but write actions are blocked unless <code class=\"tech-term\">MFA</code> is active and the <code class=\"tech-term\">WAN</code> is online.", "Third, <code class=\"tech-term\">site-op</code><span class=\"pron\"> (সাইট-অপ)</span> in Gazipur, Bangladesh uses <code class=\"tech-term\">Keycloak OIDC</code> online and a hardware <code class=\"tech-term\">FIDO2 Ed25519-SK</code> local <code class=\"tech-term\">SSH</code>/CLI offline for local diagnostics, onboarding, and emergency <code class=\"tech-term\">dynsec</code> denylisting — logged to the hash-chained audit log and locked strictly to Gazipur, Bangladesh. Fourth, <code class=\"tech-term\">partner-ro</code><span class=\"pron\"> (পার্টনার-আর-ও)</span> gets read-only API access locked to their own tenant<span class=\"pron\"> (টেন্যান্ট)</span> organization<span class=\"pron\"> (অর্গানাইজেশন)</span>, with zero OT network access. Fifth, gateways and devices use certificates<span class=\"pron\"> (সার্টিফিকেটস)</span> pinned to their exact <code class=\"tech-term\">MQTT</code> topics."], "plain": "We define five clear roles. First, sec-admin in Delft, Netherlands manages realms, PKI, and policy signing using hardware MFA — but even an admin cannot bypass physical PLC safety stops or edit append-only audit logs. Second, twin-eng can read telemetry and send approved commands, but write actions are blocked unless MFA is active and the WAN is online.\n\nThird, site-op in Gazipur, Bangladesh uses Keycloak OIDC online and a hardware FIDO2 Ed25519-SK local SSH/CLI offline for local diagnostics, onboarding, and emergency dynsec denylisting — logged to the hash-chained audit log and locked strictly to Gazipur, Bangladesh. Fourth, partner-ro gets read-only API access locked to their own tenant organization, with zero OT network access. Fifth, gateways and devices use certificates pinned to their exact MQTT topics.", "bn": "৫টি রোল নিজ নিজ সীমানায় বন্দী: যেমন sec-admin লগ বা PLC সেফটি ভাঙতে পারে না, site-op শুধু গাজীপুরে সীমাবদ্ধ, আর পার্টনার শুধু নিজের ডেটা পড়তে পারে।"}, {"heading": "Why RBAC Alone Isn't Enough (5-Line Rego) & Reviews:", "paras_html": ["Now look at the five lines of <code class=\"tech-term\">Rego</code><span class=\"pron\"> (রেগো)</span> on the bottom left — to be honest, this proves why plain <code class=\"tech-term\">RBAC</code><span class=\"pron\"> (আর-ব্যাক)</span> alone isn&#x27;t enough. Saying someone is a <code class=\"tech-term\">twin-eng</code> is just line one. Line two checks <code class=\"tech-term\">MFA</code><span class=\"pron\"> (এম-এফ-এ)</span>, line three enforces <code class=\"tech-term\">input.context.wan == &quot;online&quot;</code>, line four checks the site boundary, and line five verifies<span class=\"pron\"> (ভেরিফাইজ)</span> the hourly-synced <code class=\"tech-term\">48h</code> <code class=\"tech-term\">not_after</code> bundle (leaving ≥44h offline runway) — plus a <code class=\"tech-term\">deny</code> guard blocking <code class=\"tech-term\">assurance=low</code> legacy adapters from physical <code class=\"tech-term\">PLC</code> actuation.", "And on the bottom right, we keep access clean over time using expiry<span class=\"pron\"> (এক্সপায়ারি)</span> dates on partner accounts, quarterly<span class=\"pron\"> (কোয়ার্টারলি)</span> reviews against <code class=\"tech-term\">Wazuh</code><span class=\"pron\"> (ওয়াজুহ)</span> logs, and instant multi-layer revocation<span class=\"pron\"> (রিভোকেশন)</span>."], "plain": "Now look at the five lines of Rego on the bottom left — to be honest, this proves why plain RBAC alone isn't enough. Saying someone is a twin-eng is just line one. Line two checks MFA, line three enforces input.context.wan == \"online\", line four checks the site boundary, and line five verifies the hourly-synced 48h not_after bundle (leaving >=44h offline runway) — plus a deny guard blocking assurance=low legacy adapters from physical PLC actuation.\n\nAnd on the bottom right, we keep access clean over time using expiry dates on partner accounts, quarterly reviews against Wazuh logs, and instant multi-layer revocation.", "bn": "শুধু রোল যথেষ্ট নয়; Rego-র ৪ লাইন একসাথে রোল, MFA, সাইট সীমানা ও বান্ডলের মেয়াদ যাচাই করে এবং প্রতি ৩ মাসে অ্যাক্সেস রিভিউ হয়।"}], "transition_html": "Now let&#x27;s watch all of these pieces run together in two live end-to-end<span class=\"pron\"> (এন্ড-টু-এন্ড)</span> flows, starting with Slide 8.", "transition_plain": "Now let's watch all of these pieces run together in two live end-to-end flows, starting with Slide 8.", "qa": [{"q": "What happens if a Security Admin goes rogue and tries to delete audit logs or override a factory machine?", "a_html": "We built clear separation<span class=\"pron\"> (সেপারেশন)</span> of duties right here. Even with hardware <code class=\"tech-term\">MFA</code><span class=\"pron\"> (এম-এফ-এ)</span>, the <code class=\"tech-term\">sec-admin</code> role has zero permission<span class=\"pron\"> (পারমিশন)</span> in <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span> to issue <code class=\"tech-term\">OT</code><span class=\"pron\"> (ও-টি)</span> actuation<span class=\"pron\"> (অ্যাকচুয়েশন)</span> commands, and physical<span class=\"pron\"> (ফিজিক্যাল)</span> <code class=\"tech-term\">PLC</code> safety interlocks<span class=\"pron\"> (ইন্টারলকস)</span> are hardwired<span class=\"pron\"> (হার্ডওয়্যার্ড)</span> outside software completely<span class=\"pron\"> (কমপ্লিটলি)</span>. On the audit side, local logs are append-only<span class=\"pron\"> (অ্যাপেন্ড-অনলি)</span>, hash-chained with <code class=\"tech-term\">SHA-256</code><span class=\"pron\"> (এস-এইচ-এ-২৫৬)</span>, and shipped continuously<span class=\"pron\"> (কন্টিনিউয়াসলি)</span> off-box to <code class=\"tech-term\">OpenSearch</code><span class=\"pron\"> (ওপেনসার্চ)</span> — so modifying<span class=\"pron\"> (মডিফাইং)</span> a local file breaks the hash chain and triggers an alert.", "bn": "sec-admin মেশিন কমান্ড দিতে পারে না, হার্ডওয়্যার সেফটি সফটওয়্যারের বাইরে থাকে এবং লগ অফ-বক্সে থাকায় বদলানো মাত্রই ধরা পড়ে।"}, {"q": "If you revoke a partner's access right now, how fast does it actually stop them?", "a_html": "It takes three quick steps: we kill their active session<span class=\"pron\"> (সেশন)</span> in <code class=\"tech-term\">Keycloak</code><span class=\"pron\"> (কিক্লোক)</span>, push an updated <code class=\"tech-term\">denylist</code><span class=\"pron\"> (ডিনাইলিস্ট)</span> in a signed <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span> bundle to <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span>, and revoke<span class=\"pron\"> (রিভোক)</span> any associated cert on <code class=\"tech-term\">Step-CA&#x27;s</code><span class=\"pron\"> (স্টেপ-সিএ-র)</span> <code class=\"tech-term\">CRL</code><span class=\"pron\"> (সি-আর-এল)</span>. Because human <code class=\"tech-term\">JWTs</code><span class=\"pron\"> (জে-ডব্লিউ-টি-স)</span> are short-lived and Envoy checks OPA on requests, active API access stops within seconds rather than waiting hours.", "bn": "Keycloak সেশন বন্ধ, OPA ডিনাইলিস্ট পুশ এবং CRL-এ বাতিল — এই তিন ধাপে কয়েক সেকেন্ডের মধ্যেই অ্যাক্সেস বন্ধ হয়ে যায়।"}, {"q": "How do you make sure old permissions don't pile up as people change teams?", "a_html": "Two habits built into the governance<span class=\"pron\"> (গভর্ন্যান্স)</span> box: first, external<span class=\"pron\"> (এক্সটার্নাল)</span> contractors and partners get an explicit<span class=\"pron\"> (এক্সপ্লিসিট)</span> expiry timestamp<span class=\"pron\"> (টাইমস্ট্যাম্প)</span> (<code class=\"tech-term\">exp</code>) in <code class=\"tech-term\">Keycloak</code><span class=\"pron\"> (কিক্লোক)</span> so access dies on its own. Second, every quarter we run a formal access review matching Keycloak group memberships<span class=\"pron\"> (মেম্বারশিপস)</span> against actual <code class=\"tech-term\">OpenSearch</code><span class=\"pron\"> (ওপেনসার্চ)</span> and <code class=\"tech-term\">Wazuh</code><span class=\"pron\"> (ওয়াজুহ)</span> usage logs and remove unused roles.", "bn": "পার্টনার অ্যাকাউন্টে মেয়াদ সেট থাকে এবং প্রতি ৩ মাসে অডিট লগ মিলিয়ে অপ্রয়োজনীয় রোল মুছে ফেলা হয়।"}]}, {"num": "08", "act": "ACT III · END-TO-END FLOW 01 · ACCESS & POLICY", "title": "Trust Every Request. Authorize Every Action.", "bn_subtitle": "ইউজার ও পার্টনার API রিকোয়েস্টের শুরু থেকে শেষ পর্যন্ত ৫ ধাপের জিরো-ট্রাস্ট ফ্লো", "target_sec": 100, "start_sec": 690, "end_sec": 790, "words": 211, "is_closing": false, "bn_objective": "একজন ইঞ্জিনিয়ার বা পার্টনার যখন API কল করে, তখন WireGuard, mTLS, OPA এবং Envoy একসাথে কীভাবে কাজ করে এবং সমস্যা হলে কেন বাইডিফল্ট ব্লক (403) হয় তা ধাপে ধাপে দেখানো।", "requirements": ["End-to-end human/partner/workload API flow", "Runtime cooperation of WireGuard, mTLS, OPA & Envoy", "Fail-closed behavior & audit logging"], "intro_html": "Okay, let&#x27;s trace what actually<span class=\"pron\"> (অ্যাকচুয়ালি)</span> happens when an engineer in Delft<span class=\"pron\"> (ডেলফট)</span>, Netherlands or an external<span class=\"pron\"> (এক্সটার্নাল)</span> partner makes a real request to view or manage <code class=\"tech-term\">Digital Twin</code><span class=\"pron\"> (ডিজিটাল টুইন)</span> data.", "intro_plain": "Okay, let's trace what actually happens when an engineer in Delft, Netherlands or an external partner makes a real request to view or manage Digital Twin data.", "sections": [{"heading": "Steps 1 to 3 — Request, Identity Proof & Policy Check:", "paras_html": ["In step one, the request travels over <code class=\"tech-term\">TLS 1.3</code><span class=\"pron\"> (টি-এল-এস ১.৩)</span> to the cloud API — and if it needs to reach Gazipur, Bangladesh, it crosses SmartAvatar&#x27;s encrypted<span class=\"pron\"> (এনক্রিপ্টেড)</span> <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> tunnel. In step two, before any application<span class=\"pron\"> (অ্যাপ্লিকেশন)</span> code sees the request, <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> checks authentication<span class=\"pron\"> (অথেনটিকেশন)</span>.", "For human engineers and external partners, <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> validates <code class=\"tech-term\">TLS 1.3</code><span class=\"pron\"> (টিএলএস ১.৩)</span> and the signed <code class=\"tech-term\">Keycloak JWT</code><span class=\"pron\"> (কিক্লক জেডব্লিউটি)</span>; for internal service and gateway hops, it verifies <code class=\"tech-term\">SPIRE X.509-SVID</code><span class=\"pron\"> (স্পায়ার এক্স-৫০৯-এসভিআইডি)</span> <code class=\"tech-term\">mTLS</code><span class=\"pron\"> (এমটিএলএস)</span>. In step three, <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> passes those verified claims over <code class=\"tech-term\">gRPC ext_authz</code><span class=\"pron\"> (জিআরপিসি এক্সট-অথজ)</span> to <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপিএ)</span>, checking role, tenant or site, <code class=\"tech-term\">MFA</code><span class=\"pron\"> (এমএফএ)</span>, and bundle freshness."], "plain": "In step one, the request travels over TLS 1.3 to the cloud API — and if it needs to reach Gazipur, Bangladesh, it crosses SmartAvatar's encrypted WireGuard tunnel. In step two, before any application code sees the request, Envoy checks authentication.\n\nFor human engineers and external partners, Envoy validates TLS 1.3 and the signed Keycloak JWT; for internal service and gateway hops, it verifies SPIRE X.509-SVID mTLS. In step three, Envoy passes those verified claims over gRPC ext_authz to OPA, checking role, tenant or site, MFA, and bundle freshness.", "bn": "ধাপ ১-৩: রিকোয়েস্ট টানেল দিয়ে আসে, Envoy সার্টিফিকেট ও JWT যাচাই করে, তারপর gRPC দিয়ে OPA-কে জিজ্ঞেস করে রোল, সাইট, MFA ও মেয়াদ ঠিক আছে কি না।"}, {"heading": "Steps 4 & 5 — Fail-Closed Enforcement & Audit:", "paras_html": ["In step four, <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> acts on <code class=\"tech-term\">OPA&#x27;s</code><span class=\"pron\"> (ওপা-র)</span> answer. If approved<span class=\"pron\"> (অ্যাপ্রুভড)</span>, traffic goes to the scoped<span class=\"pron\"> (স্কোপড)</span> resource<span class=\"pron\"> (রিসোর্স)</span>. If denied<span class=\"pron\"> (ডিনাইড)</span> — or to be honest, even if OPA crashes<span class=\"pron\"> (ক্র্যাশেস)</span> or times out — Envoy <code class=\"tech-term\">fails closed</code><span class=\"pron\"> (ফেলস ক্লোজড)</span> and blocks the call with <code class=\"tech-term\">HTTP 403</code><span class=\"pron\"> (এইচ-টি-টি-পি ৪০৩)</span>.", "Finally, step five records<span class=\"pron\"> (রেকর্ডস)</span> the user, role, decision ID, and attributes<span class=\"pron\"> (অ্যাট্রিবিউটস)</span> to local logs and SmartAvatar&#x27;s <code class=\"tech-term\">SIEM</code><span class=\"pron\"> (সিম)</span>. So <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> moves the bytes, <code class=\"tech-term\">mTLS</code><span class=\"pron\"> (এম-টি-এল-এস)</span> proves the peer, OPA makes the rule decision, and Envoy enforces<span class=\"pron\"> (এনফোর্সেস)</span> it."], "plain": "In step four, Envoy acts on OPA's answer. If approved, traffic goes to the scoped resource. If denied — or to be honest, even if OPA crashes or times out — Envoy fails closed and blocks the call with HTTP 403.\n\nFinally, step five records the user, role, decision ID, and attributes to local logs and SmartAvatar's SIEM. So WireGuard moves the bytes, mTLS proves the peer, OPA makes the rule decision, and Envoy enforces it.", "bn": "ধাপ ৪-৫: অনুমতি মিললে নির্দিষ্ট রিসোর্সে যায়, আর না মিললে বা OPA ডাউন থাকলেও Envoy ৪0৩ দিয়ে আটকে দেয় এবং SIEM-এ লগ রাখে।"}], "transition_html": "That&#x27;s the human and API flow — now let&#x27;s trace physical<span class=\"pron\"> (ফিজিক্যাল)</span> sensor telemetry<span class=\"pron\"> (টেলিমেট্রি)</span> and machine commands on Slide 9.", "transition_plain": "That's the human and API flow — now let's trace physical sensor telemetry and machine commands on Slide 9.", "qa": [{"q": "What if OPA fails closed during a network glitch — won't that lock operators out during an emergency?", "a_html": "Great question. In the cloud, <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span> runs right alongside <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> as a local sidecar<span class=\"pron\"> (সাইডকার)</span> or same-host process, so it doesn&#x27;t cross the <code class=\"tech-term\">WAN</code><span class=\"pron\"> (ওয়্যান)</span> to answer. And in Gazipur, Bangladesh, <code class=\"tech-term\">Local OPA</code><span class=\"pron\"> (লোকাল ওপা)</span> runs directly<span class=\"pron\"> (ডিরেক্টলি)</span> on the Edge Gateway with cached<span class=\"pron\"> (ক্যাশড)</span> signed bundles. So a WAN glitch never prevents Local OPA from answering local site checks — and meanwhile, physical<span class=\"pron\"> (ফিজিক্যাল)</span> <code class=\"tech-term\">E-stops</code><span class=\"pron\"> (ই-স্টপস)</span> on the PLC work completely without OPA anyway.", "bn": "OPA সার্ভার ও গেটওয়ের ভেতরেই লোকাল সাইডকার হিসেবে চলে বলে নেটওয়ার্ক সমস্যায় আটকায় না; আর ইমারজেন্সি E-stop পুরোপুরি হার্ডওয়্যারভিত্তিক।"}, {"q": "Can a client bypass Envoy and talk directly to the Digital Twin backend or Gazipur, Bangladesh gateway?", "a_html": "No — and that&#x27;s enforced<span class=\"pron\"> (এনফোর্সড)</span> at two levels. At the network level, <code class=\"tech-term\">nftables</code><span class=\"pron\"> (এন-এফ-টেবলস)</span> and firewall rules only allow inbound<span class=\"pron\"> (ইনবাউন্ড)</span> traffic into Envoy&#x27;s port or the <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> interface<span class=\"pron\"> (ইন্টারফেস)</span>. And at the service level, the <code class=\"tech-term\">Digital Twin Core</code><span class=\"pron\"> (ডিজিটাল টুইন কোর)</span> requires a valid mTLS <code class=\"tech-term\">SPIRE SVID</code><span class=\"pron\"> (স্পায়ার এস-ভি-আই-ডি)</span> that only Envoy or trusted internal peers possess.", "bn": "সম্ভব নয়; ফায়ারওয়াল দিয়ে শুধু Envoy ও WireGuard পোর্ট খোলা থাকে এবং টুইন কোর নিজেও SPIRE mTLS ছাড়া কথা বলে না।"}]}, {"num": "09", "act": "ACT III · END-TO-END FLOW 02 · TELEMETRY & CONTROL", "title": "From Physical Signals to Digital Intelligence", "bn_subtitle": "সেন্সর ডেটা ওপরে ওঠা (MQTT ACL) বনাম কমান্ড নিচে নামা (সেফটি ইন্টারলক)", "target_sec": 100, "start_sec": 790, "end_sec": 890, "words": 210, "is_closing": false, "bn_objective": "সেন্সরের ডেটা কীভাবে নিজ নিজ টপিক লকসহ ডিজিটাল টুইনে যায় তা দেখানো, এবং কমান্ড আসার সময় সফটওয়্যার অথরাইজেশন কখনোই হার্ডওয়্যার লাইফ-সেফটি ইন্টারলক ভাঙতে পারবে না তা পরিষ্কার করা।", "requirements": ["Upward device telemetry (mTLS + CN topic ACL + SVID sync)", "Downward command authorization & replay/bounds check", "Separation of software AuthZ from hardwired PLC life-safety"], "intro_html": "Now let&#x27;s look at the second flow, which moves in two directions<span class=\"pron\"> (ডিরেকশনস)</span>.", "intro_plain": "Now let's look at the second flow, which moves in two directions.", "sections": [{"heading": "Upward Flow — Physical Signals to Digital Twin Core:", "paras_html": ["Going upward across the top bar, sensors and equipment<span class=\"pron\"> (ইকুইপমেন্ট)</span> in Gazipur, Bangladesh connect to the Edge Gateway and publish<span class=\"pron\"> (পাবলিশ)</span> telemetry<span class=\"pron\"> (টেলিমেট্রি)</span> to SmartAvatar&#x27;s <code class=\"tech-term\">Mosquitto</code><span class=\"pron\"> (মস্কিটো)</span> broker over <code class=\"tech-term\">MQTTS</code><span class=\"pron\"> (এম-কিউ-টি-টি-এস)</span> on port 8883.", "Here&#x27;s a smart safety rule<span class=\"pron\"> (সেফটি রুল)</span>: Mosquitto reads the <code class=\"tech-term\">Common Name</code><span class=\"pron\"> (কমন নেম)</span> — the <code class=\"tech-term\">CN</code> — from each device&#x27;s <code class=\"tech-term\">Step-CA</code><span class=\"pron\"> (স্টেপ-সিএ)</span> certificate<span class=\"pron\"> (সার্টিফিকেট)</span> and locks its <code class=\"tech-term\">ACL</code><span class=\"pron\"> (এ-সি-এল)</span> so Sensor A can only publish to Sensor A&#x27;s topic. From there, the gateway syncs telemetry across <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> using its <code class=\"tech-term\">SPIRE</code><span class=\"pron\"> (স্পায়ার)</span> identity into the <code class=\"tech-term\">Digital Twin Core</code><span class=\"pron\"> (ডিজিটাল টুইন কোর)</span>."], "plain": "Going upward across the top bar, sensors and equipment in Gazipur, Bangladesh connect to the Edge Gateway and publish telemetry to SmartAvatar's Mosquitto broker over MQTTS on port 8883.\n\nHere's a smart safety rule: Mosquitto reads the Common Name — the CN — from each device's Step-CA certificate and locks its ACL so Sensor A can only publish to Sensor A's topic. From there, the gateway syncs telemetry across WireGuard using its SPIRE identity into the Digital Twin Core.", "bn": "ওপরের পথে সেন্সর নিজ সার্টিফিকেটের নাম (CN) অনুযায়ী শুধু নিজের MQTT টপিকে ডেটা পাঠায়, যা WireGuard হয়ে টুইন কোরে যায়।"}, {"heading": "Downward Flow — Software AuthZ vs. Hardware Life-Safety:", "paras_html": ["Now look at the bottom bar when a command goes the other way — from the Digital Twin down toward Gazipur, Bangladesh. To be honest, this is where industrial<span class=\"pron\"> (ইন্ডাস্ট্রিয়াল)</span> security needs extra discipline<span class=\"pron\"> (ডিসিপ্লিন)</span>. First, <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span> checks <code class=\"tech-term\">RBAC</code><span class=\"pron\"> (আর-ব্যাক)</span> and <code class=\"tech-term\">ABAC</code><span class=\"pron\"> (এ-ব্যাক)</span> to verify who is allowed to ask. Second, before touching any equipment, the Edge Gateway runs local safety validation<span class=\"pron\"> (ভ্যালিডেশন)</span> — checking a unique<span class=\"pron\"> (ইউনিক)</span> command <code class=\"tech-term\">UUID</code><span class=\"pron\"> (ইউ-ইউ-আই-ডি)</span>, a <code class=\"tech-term\">nonce</code><span class=\"pron\"> (নন্স)</span>, an expiry<span class=\"pron\"> (এক্সপায়ারি)</span> timestamp<span class=\"pron\"> (টাইমস্ট্যাম্প)</span> to block replay attacks<span class=\"pron\"> (রিপ্লে অ্যাটাকস)</span>, and basic value bounds<span class=\"pron\"> (বাউন্ডস)</span>.", "And third — this red box on the right is critical<span class=\"pron\"> (ক্রিটিক্যাল)</span> — hardwired<span class=\"pron\"> (হার্ডওয়্যার্ড)</span> <code class=\"tech-term\">PLC</code><span class=\"pron\"> (পি-এল-সি)</span> safety interlocks<span class=\"pron\"> (ইন্টারলকস)</span> and emergency<span class=\"pron\"> (ইমার্জেন্সি)</span> stops always act independently<span class=\"pron\"> (ইন্ডিপেন্ডেন্টলি)</span> of OPA and the cloud."], "plain": "Now look at the bottom bar when a command goes the other way — from the Digital Twin down toward Gazipur, Bangladesh. To be honest, this is where industrial security needs extra discipline. First, OPA checks RBAC and ABAC to verify who is allowed to ask. Second, before touching any equipment, the Edge Gateway runs local safety validation — checking a unique command UUID, a nonce, an expiry timestamp to block replay attacks, and basic value bounds.\n\nAnd third — this red box on the right is critical — hardwired PLC safety interlocks and emergency stops always act independently of OPA and the cloud.", "bn": "নিচের কমান্ডের ক্ষেত্রে OPA অনুমতি দেখে, গেটওয়ে রিপ্লে ও সীমা যাচাই করে, আর শেষ রক্ষা করে ক্লাউড-নিরপেক্ষ হার্ডওয়্যার PLC সেফটি।"}], "transition_html": "Now let&#x27;s put this whole edge design through its hardest stress test on Slide 10.", "transition_plain": "Now let's put this whole edge design through its hardest stress test on Slide 10.", "qa": [{"q": "How do you stop a compromised sensor from flooding or spoofing readings for a different machine?", "a_html": "Because <code class=\"tech-term\">Mosquitto</code><span class=\"pron\"> (মস্কিটো)</span> uses <code class=\"tech-term\">use_identity_as_username</code> tied directly<span class=\"pron\"> (ডিরেক্টলি)</span> to the device&#x27;s <code class=\"tech-term\">Step-CA</code> <code class=\"tech-term\">X.509</code> certificate Common Name, its <code class=\"tech-term\">ACL</code><span class=\"pron\"> (এ-সি-এল)</span> only lets it publish under its own exact topic path, like <code class=\"tech-term\">telemetry/gazipur/sensor-04</code>. If it tries publishing to <code class=\"tech-term\">sensor-05</code>&#x27;s topic, Mosquitto drops the message immediately<span class=\"pron\"> (ইমিডিয়েটলি)</span>.", "bn": "প্রতিটি ডিভাইস সার্টিফিকেটের CN অনুযায়ী শুধু নিজের টপিকেই লিখতে পারে; অন্য মেশিনের টপিকে মেসেজ দিলে Mosquitto তা সাথে সাথে ফেলে দেয়।"}, {"q": "Why check bounds on the Edge Gateway if the Digital Twin already checks values in the cloud?", "a_html": "You know, defense in depth! If the <code class=\"tech-term\">Digital Twin Core</code><span class=\"pron\"> (ডিজিটাল টুইন কোর)</span> in the cloud ever got compromised<span class=\"pron\"> (কম্প্রোমাইজড)</span> — or if someone captured<span class=\"pron\"> (ক্যাপচার্ড)</span> an authorized command packet and tried replaying it ten minutes later — the gateway&#x27;s local <code class=\"tech-term\">nonce</code><span class=\"pron\"> (নন্স)</span>, expiry check, and sanity bounds<span class=\"pron\"> (বাউন্ডস)</span> catch it right before it reaches the <code class=\"tech-term\">PLC</code>, and the PLC&#x27;s own hardwired interlocks act as the final physical<span class=\"pron\"> (ফিজিক্যাল)</span> wall.", "bn": "এটি দ্বিতীয় স্তরের সুরক্ষা; ক্লাউড হ্যাক হলেও বা পুরোনো কমান্ড রিপ্লে করলেও গেটওয়ের নন্স, মেয়াদ ও সীমা যাচাই তা আটকে দেয়।"}]}, {"num": "10", "act": "ACT III · 24-HOUR OFFLINE & STOLEN CREDENTIAL SCENARIO", "title": "The Edge Keeps Operating", "bn_subtitle": "২৪ ঘণ্টা ইন্টারনেট বিচ্ছিন্ন থাকলে এবং ডিভাইসের চাবি চুরি হলে করণীয় ও বাস্তব সীমা", "target_sec": 120, "start_sec": 890, "end_sec": 1010, "words": 257, "is_closing": false, "bn_objective": "প্যানেলের সবচেয়ে কঠিন প্রশ্নটির সরাসরি ও সৎ উত্তর দেওয়া: ২৪ ঘণ্টা ইন্টারনেট না থাকলেও কীভাবে কাজ চলে, চুরি হওয়া সার্টিফিকেট কীভাবে থামানো হয়, এবং অফলাইন CRL-এর বাস্তব সীমা কী।", "requirements": ["24-hour WAN disconnection resilience", "Suspected stolen device credential handling", "Honest Offline Revocation Boundary & reconnect sync"], "intro_html": "Slide 10 tackles one of the toughest real-world panel scenarios<span class=\"pron\"> (সিনারিওস)</span>: what happens if Gazipur, Bangladesh loses its internet connection to Delft<span class=\"pron\"> (ডেলফট)</span>, Netherlands for twenty-four hours, AND at the same time we suspect<span class=\"pron\"> (সাসপেক্ট)</span> a device credential<span class=\"pron\"> (ক্রিডেনশিয়াল)</span> has been stolen? Let&#x27;s walk through exactly<span class=\"pron\"> (এগজ্যাক্টলি)</span> what happens.", "intro_plain": "Slide 10 tackles one of the toughest real-world panel scenarios: what happens if Gazipur, Bangladesh loses its internet connection to Delft, Netherlands for twenty-four hours, AND at the same time we suspect a device credential has been stolen? Let's walk through exactly what happens.", "sections": [{"heading": "What Continues Locally vs. What Gets Blocked:", "paras_html": ["First, the site does not shut down. Healthy sensors with valid, non-denylisted certificates keep sending data into <code class=\"tech-term\">Mosquitto</code><span class=\"pron\"> (মস্কিটো)</span>. Local <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span> keeps approving safe local automation using hourly-synced signed bundles (<code class=\"tech-term\">48h</code> <code class=\"tech-term\">not_after</code>, giving ≥44h offline runway), and the encrypted <code class=\"tech-term\">WAL</code><span class=\"pron\"> (ওয়াল)</span> buffer holds over twenty-four hours of telemetry<span class=\"pron\"> (টেলিমেট্রি)</span>.", "Second, if a device credential<span class=\"pron\"> (ক্রেডেনশিয়াল)</span> is suspected stolen while <code class=\"tech-term\">Keycloak</code> in Delft, Netherlands is unreachable, the local <code class=\"tech-term\">site-op</code> authenticates via hardware <code class=\"tech-term\">FIDO2 Ed25519-SK</code> <code class=\"tech-term\">SSH</code>/CLI (logged to the hash-chained audit log), denylists it, runs <code class=\"tech-term\">Mosquitto dynsec disableClient</code> to kick active sessions immediately, and triggers <code class=\"tech-term\">SIGHUP</code> CRL reload to block new <code class=\"tech-term\">TLS</code> handshakes. Remote cloud actions fail closed."], "plain": "First, the site does not shut down. Healthy sensors with valid, non-denylisted certificates keep sending data into Mosquitto. Local OPA keeps approving safe local automation using hourly-synced signed bundles (48h not_after, giving >=44h offline runway), and the encrypted WAL buffer holds over twenty-four hours of telemetry.\n\nSecond, if a device credential is suspected stolen while Keycloak in Delft, Netherlands is unreachable, the local site-op authenticates via hardware FIDO2 Ed25519-SK SSH/CLI (logged to the hash-chained audit log), denylists it, runs Mosquitto dynsec disableClient to kick active sessions immediately, and triggers SIGHUP CRL reload to block new TLS handshakes. Remote cloud actions fail closed.", "bn": "ইন্টারনেট না থাকলেও বৈধ সেন্সর ও লোকাল অটোমেশন WAL কিউতে জমা রেখে চলতে থাকে; কিন্তু রিমোট কমান্ড ও চুরি হওয়া ডিভাইস লোকাল ডিনাইলিস্ট দিয়ে সাথে সাথে বন্ধ করা হয়।"}, {"heading": "Honest Offline Revocation Boundary & Reconnect Sync:", "paras_html": ["Now, let&#x27;s be completely<span class=\"pron\"> (কমপ্লিটলি)</span> honest about one boundary<span class=\"pron\"> (বাউন্ডারি)</span> here — this yellow box at the bottom. If the theft is only discovered<span class=\"pron\"> (ডিসকাভার্ড)</span> in Delft while the internet line to Gazipur, Bangladesh is already cut, a cloud revocation<span class=\"pron\"> (রিভোকেশন)</span> list simply cannot fly across a dead link. You can&#x27;t beat physics<span class=\"pron\"> (ফিজিক্স)</span>. So we tightly bound that risk using 48-hour edge SVIDs and OPA not_after windows (so valid local mTLS survives a 24h outage), 7-day device certs<span class=\"pron\"> (লাইফটাইমস)</span>, fail-closed remote actuation<span class=\"pron\"> (অ্যাকচুয়েশন)</span>, and immediate<span class=\"pron\"> (ইমিডিয়েট)</span> <code class=\"tech-term\">CRL</code><span class=\"pron\"> (সি-আর-এল)</span>, audit<span class=\"pron\"> (অডিট)</span>, and <code class=\"tech-term\">WAL</code><span class=\"pron\"> (ওয়াল)</span> buffer<span class=\"pron\"> (বাফার)</span> sync the second the connection comes back."], "plain": "Now, let's be completely honest about one boundary here — this yellow box at the bottom. If the theft is only discovered in Delft while the internet line to Gazipur, Bangladesh is already cut, a cloud revocation list simply cannot fly across a dead link. You can't beat physics. So we tightly bound that risk using 48-hour edge SVIDs and OPA not_after windows (so valid local mTLS survives a 24h outage), 7-day device certs, fail-closed remote actuation, and immediate CRL, audit, and WAL buffer sync the second the connection comes back.", "bn": "সৎ সীমাবদ্ধতা: ইন্টারনেট কাটা অবস্থায় শুধু ডেলফট (নেদারল্যান্ডস) থেকে বাতিল করলে তা সাথে সাথে গাজীপুরে পৌঁছাবে না; তাই শর্ট মেয়াদ ও রিকানেক্টে তাৎক্ষণিক সিঙ্ক রাখা হয়েছে।"}], "transition_html": "Speaking of stolen credentials<span class=\"pron\"> (ক্রিডেনশিয়ালস)</span>, let&#x27;s look at all eight major threats and how we detect and recover on Slide 11.", "transition_plain": "Speaking of stolen credentials, let's look at all eight major threats and how we detect and recover on Slide 11.", "qa": [{"q": "Wait — if a stolen cert isn't noticed locally during a 24h outage, could an attacker fake sensor data until the link returns?", "a_html": "To be honest, until the short <code class=\"tech-term\">TTL</code><span class=\"pron\"> (টি-টি-এল)</span> expires, the link returns, or a local <code class=\"tech-term\">site-op</code> authenticates with their hardware <code class=\"tech-term\">FIDO2 Ed25519-SK</code> key and runs <code class=\"tech-term\">dynsec disableClient</code> (matched via <code class=\"tech-term\">use_identity_as_username</code> CN) (kicking the active session) plus <code class=\"tech-term\">SIGHUP</code> CRL reload (blocking new handshakes), that device could only publish to its own single sensor topic — never move sideways or actuate <code class=\"tech-term\">PLCs</code>. Plus, <code class=\"tech-term\">Step-CA</code><span class=\"pron\"> (স্টেপ-সিএ)</span> <code class=\"tech-term\">CRLs</code><span class=\"pron\"> (সিআরএল)</span> are issued with <code class=\"tech-term\">nextUpdate &gt;= 72h</code> so offline TLS validation does not expire mid-outage.", "bn": "সত্যি বলতে, নেট না ফেরা পর্যন্ত বা মেয়াদ শেষ না হওয়া পর্যন্ত সে শুধু ওই একটি সেন্সরের টপিকেই লিখতে পারবে, কোনো কমান্ড বা অন্য ডিভাইসে ঢুকতে পারবে না।"}, {"q": "What if the outage lasts longer than the OPA bundle's `not_after` freshness window?", "a_html": "Because we sync signed <code class=\"tech-term\">OPA</code> bundles hourly while online, a <code class=\"tech-term\">48h</code> <code class=\"tech-term\">not_after</code> always leaves ≥44h of offline runway. During a 24h+ outage<span class=\"pron\"> (আউটেজ)</span>, the gateway relies on a monotonic<span class=\"pron\"> (মনোটনিক)</span> clock and industrial hardware <code class=\"tech-term\">RTC</code> with tight drift bounds (under ±5s per 24h), resyncs via authenticated <code class=\"tech-term\">NTP</code> on reconnect, and fails closed on clock tamper — while hardwired <code class=\"tech-term\">PLC</code> life-safety keeps equipment safe.", "bn": "অফলাইনে হার্ডওয়্যার RTC (±৫ সেকেন্ড/২৪ ঘণ্টা ড্রাফট সীমা) ও মনোটনিক ক্লক ব্যবহার হয়, রিকানেক্টে অথেনটিকেটেড NTP সিঙ্ক হয়, আর ঘড়ি টেম্পার করলে বা not_after পেরোলে OPA ফেইল-ক্লোজড হয়।"}, {"q": "When the WAN reconnects after 24 hours, in what order do things recover?", "a_html": "Very cleanly: first, <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> re-establishes<span class=\"pron\"> (রি-এস্টাব্লিশেস)</span> (unless a compromised gateway&#x27;s peer key was removed via <code class=\"tech-term\">wg set … remove</code>) and <code class=\"tech-term\">SPIRE</code><span class=\"pron\"> (স্পায়ার)</span> checks gateway attestation<span class=\"pron\"> (অ্যাটেস্টেশন)</span>. Second, authenticated <code class=\"tech-term\">NTP</code> syncs, and <code class=\"tech-term\">Step-CA</code> <code class=\"tech-term\">CRLs</code> plus fresh signed <code class=\"tech-term\">OPA</code> bundles pull down before remote commands open back up. Third, hash-chained audit logs sync to <code class=\"tech-term\">OpenSearch</code><span class=\"pron\"> (ওপেনসার্চ)</span>, and the encrypted <code class=\"tech-term\">WAL</code><span class=\"pron\"> (ওয়াল)</span> telemetry drains smoothly into the <code class=\"tech-term\">Digital Twin Core</code><span class=\"pron\"> (ডিজিটাল টুইন কোর)</span>.", "bn": "ধাপ: প্রথমে WireGuard ও SPIRE সংযোগ, এরপর নতুন CRL ও OPA বান্ডল ডাউনলোড, তারপর অডিট লগ ও WAL ডেটা সিঙ্ক হয়।"}]}, {"num": "11", "act": "ACT IV · THREAT MODEL, MONITORING & RESPONSE", "title": "Detect. Isolate. Recover.", "bn_subtitle": "৮টি ইন্ডাস্ট্রিয়াল হুমকি, মনিটরিং স্ট্যাক এবং ৪ ধাপের ইনসিডেন্ট রেসপন্স", "target_sec": 95, "start_sec": 1010, "end_sec": 1105, "words": 170, "is_closing": false, "bn_objective": "৮টি বাস্তব হুমকি (টোকেন চুরি, স্পুফিং, MitM, ল্যাটারাল মুভমেন্ট, রিপ্লে, পলিসি ট্যাম্পারিং, গেটওয়ে ও ইনসাইডার হামলা) কীভাবে ধরা হয় এবং লগ মুছে ফেলা কেন অসম্ভব তা দেখানো।", "requirements": ["8 industrial threats mapped to controls", "Observability stack & tamper-evident logs", "4-step Incident Response workflow"], "intro_html": "You know, security isn&#x27;t just about locking doors — it&#x27;s about knowing which threats you actually<span class=\"pron\"> (অ্যাকচুয়ালি)</span> face and catching trouble fast. Slide 11 maps eight concrete<span class=\"pron\"> (কনক্রিট)</span> industrial<span class=\"pron\"> (ইন্ডাস্ট্রিয়াল)</span> threats straight to SmartAvatar&#x27;s controls.", "intro_plain": "You know, security isn't just about locking doors — it's about knowing which threats you actually face and catching trouble fast. Slide 11 maps eight concrete industrial threats straight to SmartAvatar's controls.", "sections": [{"heading": "Threats 1–4 — Identity, Spoofing, MitM & Lateral Move:", "paras_html": ["Credential theft and token leaks are contained<span class=\"pron\"> (কনটেইন্ড)</span> by <code class=\"tech-term\">Keycloak MFA</code><span class=\"pron\"> (কিক্লোক এম-এফ-এ)</span>, short lifetimes<span class=\"pron\"> (লাইফটাইমস)</span>, and instant session<span class=\"pron\"> (সেশন)</span> kills. Device spoofing<span class=\"pron\"> (স্পুফিং)</span> and <code class=\"tech-term\">Man-in-the-Middle</code><span class=\"pron\"> (ম্যান-ইন-দ্য-মিডল)</span> attacks run into <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span>, <code class=\"tech-term\">mTLS</code><span class=\"pron\"> (এম-টি-এল-এস)</span>, and <code class=\"tech-term\">TPM</code><span class=\"pron\"> (টি-পি-এম)</span> hardware keys. Lateral<span class=\"pron\"> (ল্যাটারাল)</span> movement gets stopped by <code class=\"tech-term\">Envoy</code><span class=\"pron\"> (এনভয়)</span> policies<span class=\"pron\"> (পলিসিজ)</span> and <code class=\"tech-term\">Mosquitto</code><span class=\"pron\"> (মস্কিটো)</span> topic locks."], "plain": "Credential theft and token leaks are contained by Keycloak MFA, short lifetimes, and instant session kills. Device spoofing and Man-in-the-Middle attacks run into WireGuard, mTLS, and TPM hardware keys. Lateral movement gets stopped by Envoy policies and Mosquitto topic locks.", "bn": "টোকেন চুরি থামায় MFA ও শর্ট TTL; স্পুফিং ও MitM আটকায় WireGuard ও TPM; আর ল্যাটারাল মুভমেন্ট থামায় Envoy ও Mosquitto ACL।"}, {"heading": "Threats 5–8 & 4-Step Incident Response Loop:", "paras_html": ["For the bottom four threats: command replay<span class=\"pron\"> (রিপ্লে)</span> is blocked by unique command <code class=\"tech-term\">UUIDs</code>, nonces<span class=\"pron\"> (নন্সেস)</span>, and expiry timestamps. Policy tampering fails because <code class=\"tech-term\">OPA</code> only loads cryptographically<span class=\"pron\"> (ক্রিপ্টোগ্রাফিক্যালি)</span> signed bundles. Gateway and physical tampering are mitigated by <code class=\"tech-term\">Secure Boot</code>, <code class=\"tech-term\">TPM 2.0</code>-bound <code class=\"tech-term\">LUKS</code> full-disk encryption, <code class=\"tech-term\">Wazuh FIM</code><span class=\"pron\"> (ওয়াজুহ এফ-আই-এম)</span>, and hash-chained audit logs — with each of the eight threats tagged by Severity and Likelihood, plus an explicit Residual Risk note for <code class=\"tech-term\">assurance=low</code> legacy OT adapters and offline cloud-to-edge <code class=\"tech-term\">CRL</code> propagation delay.", "And for gateway or physical tampering, <code class=\"tech-term\">Wazuh</code><span class=\"pron\"> (ওয়াজুহ)</span> watches file integrity<span class=\"pron\"> (ইন্টেগ্রিটি)</span> continuously<span class=\"pron\"> (কন্টিনিউয়াসলি)</span>, while local audit logs are append-only<span class=\"pron\"> (অ্যাপেন্ড-অনলি)</span> and <code class=\"tech-term\">SHA-256</code> hash-chained — and copied off-box to <code class=\"tech-term\">OpenSearch</code><span class=\"pron\"> (ওপেনসার্চ)</span> so an attacker on the gateway can&#x27;t hide what they did. At the bottom, <code class=\"tech-term\">Prometheus</code><span class=\"pron\"> (প্রমিথিউস)</span> and <code class=\"tech-term\">Grafana</code><span class=\"pron\"> (গ্রাফানা)</span> track health metrics, while operations follow four clear steps: Detect, Isolate<span class=\"pron\"> (আইসোলেট)</span>, Revoke<span class=\"pron\"> (রিভোক)</span> and Quarantine<span class=\"pron\"> (কোয়ারেন্টাইন)</span>, and Re-Attest<span class=\"pron\"> (রি-অ্যাটেস্ট)</span>."], "plain": "For the bottom four threats: command replay is blocked by unique command UUIDs, nonces, and expiry timestamps. Policy tampering fails because OPA only loads cryptographically signed bundles. Gateway and physical tampering are mitigated by Secure Boot, TPM 2.0-bound LUKS full-disk encryption, Wazuh FIM, and hash-chained audit logs — with each of the eight threats tagged by Severity and Likelihood, plus an explicit Residual Risk note for assurance=low legacy OT adapters and offline cloud-to-edge CRL propagation delay.", "bn": "রিপ্লে থামায় নন্স ও মেয়াদ; পলিসি টেম্পারিং থামায় সিগনেচার; আর গেটওয়ে হ্যাক হলে Wazuh ও অফ-বক্স হ্যাশ-চেইন লগ ধরে ৪ ধাপে রিকভারি হয়।"}], "transition_html": "Now let&#x27;s review the exact open-source software behind all of this — and why we picked each tool — on Slide 12.", "transition_plain": "Now let's review the exact open-source software behind all of this — and why we picked each tool — on Slide 12.", "qa": [{"q": "If an attacker gains root access on the Linux Edge Gateway, can't they break your hash-chained local logs?", "a_html": "To be honest, if someone gets full root on a box, they can break local software going forward — which is why we don&#x27;t rely on local logs alone. First, every log line shipped before the compromise<span class=\"pron\"> (কম্প্রোমাইজ)</span> is already replicated<span class=\"pron\"> (রেপ্লিকেটেড)</span> off-box in <code class=\"tech-term\">OpenSearch</code><span class=\"pron\"> (ওপেনসার্চ)</span>. Second, breaking or truncating<span class=\"pron\"> (ট্রাঙ্কেটিং)</span> the local <code class=\"tech-term\">SHA-256</code> hash chain leaves an obvious mathematical<span class=\"pron\"> (ম্যাথমেটিক্যাল)</span> gap. And third, <code class=\"tech-term\">Wazuh FIM</code><span class=\"pron\"> (ওয়াজুহ এফ-আই-এম)</span> plus <code class=\"tech-term\">SPIRE</code><span class=\"pron\"> (স্পায়ার)</span> attestation detects modified binaries immediately<span class=\"pron\"> (ইমিডিয়েটলি)</span>.", "bn": "লোকাল লগ আগে থেকেই অফ-বক্সে কপি থাকে, হ্যাশ চেইন ভাঙলে ফাঁক ধরা পড়ে এবং Wazuh ও SPIRE পরিবর্তিত ফাইল ধরে ফেলে।"}, {"q": "How do you prevent command replay across a temporary network jitter?", "a_html": "Every control command is wrapped in an envelope<span class=\"pron\"> (এনভেলপ)</span> carrying a unique <code class=\"tech-term\">UUID</code>, a single-use <code class=\"tech-term\">nonce</code>, and a short expiry timestamp<span class=\"pron\"> (টাইমস্ট্যাম্প)</span>. The Edge Gateway caches recently seen UUIDs and nonces for the validity<span class=\"pron\"> (ভ্যালিডিটি)</span> window, so even if a packet is captured and re-sent seconds later, the gateway rejects it immediately<span class=\"pron\"> (ইমিডিয়েটলি)</span>.", "bn": "প্রতিটি কমান্ডে থাকা UUID, নন্স ও স্বল্প মেয়াদ গেটওয়ে মনে রাখে বলে একই প্যাকেট দ্বিতীয়বার পাঠালেই বাতিল হয়।"}]}, {"num": "12", "act": "ACT IV · TECHNOLOGY SELECTION & LICENSING", "title": "Open-Source Stack, Alternatives & License Compliance", "bn_subtitle": "সঠিক ওপেন-সোর্স টুল বাছাই, বিকল্প তুলনা এবং কমার্শিয়াল লাইসেন্স সতর্কতা", "target_sec": 120, "start_sec": 1105, "end_sec": 1225, "words": 264, "is_closing": false, "bn_objective": "প্রতিটি টুলের মূল সোর্স যাচাই, কেন Vault ও EMQX বাদ দেওয়া হলো (BSL-1.1 সীমা), এবং AGPL-3.0 ও CI SBOM চেকের মাধ্যমে কমার্শিয়াল ব্যবহারের আইনগত নিরাপত্তা কীভাবে নিশ্চিত করা হয়েছে তা বোঝানো।", "requirements": ["Selected OSS stack, versions & alternatives evaluated", "Commercial license compliance (avoiding BSL-1.1, managing AGPL/MPL/GPL)", "Primary verification methodology & SBOM gates"], "intro_html": "Slide 12 covers SmartAvatar&#x27;s complete<span class=\"pron\"> (কমপ্লিট)</span> open-source stack, the alternatives<span class=\"pron\"> (অল্টারনেটিভস)</span> evaluated, and — to be honest — something many presentations skip until the legal team gets surprised: commercial<span class=\"pron\"> (কমার্শিয়াল)</span> licensing<span class=\"pron\"> (লাইসেন্সিং)</span>. Every version and license here was checked directly<span class=\"pron\"> (ডিরেক্টলি)</span> in official GitHub <code class=\"tech-term\">LICENSE</code> files and <code class=\"tech-term\">CNCF</code><span class=\"pron\"> (সি-এন-সি-এফ)</span>, Linux Foundation, or Eclipse docs.", "intro_plain": "Slide 12 covers SmartAvatar's complete open-source stack, the alternatives evaluated, and — to be honest — something many presentations skip until the legal team gets surprised: commercial licensing. Every version and license here was checked directly in official GitHub LICENSE files and CNCF, Linux Foundation, or Eclipse docs.", "sections": [{"heading": "Smart Swaps — Avoiding BSL-1.1 Commercial Traps:", "paras_html": ["Look at why we made a few key swaps. We picked <code class=\"tech-term\">Keycloak</code><span class=\"pron\"> (কিক্লোক)</span> over <code class=\"tech-term\">Authentik</code><span class=\"pron\"> (অথেনটিক)</span> for full <code class=\"tech-term\">Apache-2.0</code><span class=\"pron\"> (অ্যাপাচি-২.০)</span> <code class=\"tech-term\">OIDC</code>, <code class=\"tech-term\">SAML</code>, and <code class=\"tech-term\">MFA</code> with no paid enterprise<span class=\"pron\"> (এন্টারপ্রাইজ)</span> limit. We picked <code class=\"tech-term\">OpenBao</code><span class=\"pron\"> (ওপেনবাও)</span> under <code class=\"tech-term\">MPL-2.0</code><span class=\"pron\"> (এম-পি-এল-২.০)</span> over <code class=\"tech-term\">HashiCorp Vault</code><span class=\"pron\"> (হ্যাশিকর্প ভল্ট)</span>, because Vault moved to <code class=\"tech-term\">BSL-1.1</code><span class=\"pron\"> (বি-এস-এল-১.১)</span> commercial<span class=\"pron\"> (কমার্শিয়াল)</span> limits.", "For the exact same reason, we picked lightweight<span class=\"pron\"> (লাইটওয়েট)</span> <code class=\"tech-term\">Mosquitto</code><span class=\"pron\"> (মস্কিটো)</span> over <code class=\"tech-term\">EMQX</code><span class=\"pron\"> (ই-এম-কিউ-এক্স)</span>, since EMQX v5.9+ moved to <code class=\"tech-term\">BSL-1.1</code> (free for 1 node; multi-node clustering requires a commercial license) — and on Mosquitto we elect<span class=\"pron\"> (ইলেক্ট)</span> <code class=\"tech-term\">BSD-3</code><span class=\"pron\"> (বি-এস-ডি-৩)</span> over <code class=\"tech-term\">EPL-2.0</code>. Meanwhile<span class=\"pron\"> (মিনহোয়াইল)</span> <code class=\"tech-term\">SPIRE</code> (over <code class=\"tech-term\">Consul Connect</code>), <code class=\"tech-term\">Step-CA</code> (over <code class=\"tech-term\">cert-manager</code>), <code class=\"tech-term\">Envoy</code>, <code class=\"tech-term\">OPA</code>, <code class=\"tech-term\">Prometheus</code>, and <code class=\"tech-term\">OpenSearch</code> (over <code class=\"tech-term\">Elastic ELK</code>) are all clean <code class=\"tech-term\">Apache-2.0</code>."], "plain": "Look at why we made a few key swaps. We picked Keycloak over Authentik for full Apache-2.0 OIDC, SAML, and MFA with no paid enterprise limit. We picked OpenBao under MPL-2.0 over HashiCorp Vault, because Vault moved to BSL-1.1 commercial limits.\n\nFor the exact same reason, we picked lightweight Mosquitto over EMQX, since EMQX v5.9+ moved to BSL-1.1 (free for 1 node; multi-node clustering requires a commercial license) — and on Mosquitto we elect BSD-3 over EPL-2.0. Meanwhile SPIRE (over Consul Connect), Step-CA (over cert-manager), Envoy, OPA, Prometheus, and OpenSearch (over Elastic ELK) are all clean Apache-2.0.", "bn": "বাণিজ্যিক ঝামেলা এড়াতে BSL-1.1 যুক্ত Vault ও EMQX বাদ দিয়ে OpenBao (MPL-2.0) ও Mosquitto (BSD-3) নেওয়া হয়েছে; বাকি মূল স্ট্যাক Apache-2.0।"}, {"heading": "Copyleft Awareness & CI SBOM Governance:", "paras_html": ["Let&#x27;s also be honest about the trickier licenses on the right. <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> in Linux is <code class=\"tech-term\">GPL-2.0</code>. <code class=\"tech-term\">Wazuh</code> core is <code class=\"tech-term\">GPL-2.0</code>, its <code class=\"tech-term\">src/engine</code> is <code class=\"tech-term\">AGPL-3.0</code>, and its Indexer/Dashboard are <code class=\"tech-term\">Apache-2.0</code> — alongside <code class=\"tech-term\">Grafana OSS</code> (<code class=\"tech-term\">AGPL-3.0</code>).", "So we flag <code class=\"tech-term\">AGPL-3.0</code> early for legal sign-off, keep upstream<span class=\"pron\"> (আপস্ট্রিম)</span> builds unmodified<span class=\"pron\"> (আনমডিফায়েড)</span> — or use <code class=\"tech-term\">Apache-2.0</code> <code class=\"tech-term\">OpenSearch Dashboards</code> — and run <code class=\"tech-term\">CycloneDX</code> and <code class=\"tech-term\">SPDX</code> <code class=\"tech-term\">SBOM</code> scans in CI to catch transitive<span class=\"pron\"> (ট্রানজিটিভ)</span> dependencies<span class=\"pron\"> (ডিপেনডেন্সিজ)</span> like <code class=\"tech-term\">libmodbus</code> (<code class=\"tech-term\">LGPL-2.1+</code> dynamic vs. static linking duties in Go/Rust/C OT adapters). And for edge glue: the <code class=\"tech-term\">WAL</code> buffer and <code class=\"tech-term\">Device Registry</code> use <code class=\"tech-term\">SQLite + SQLCipher</code> (<code class=\"tech-term\">BSD-3-Clause</code>) over <code class=\"tech-term\">bbolt</code> or <code class=\"tech-term\">NATS JetStream</code>."], "plain": "Let's also be honest about the trickier licenses on the right. WireGuard in Linux is GPL-2.0. Wazuh core is GPL-2.0, its src/engine is AGPL-3.0, and its Indexer/Dashboard are Apache-2.0 — alongside Grafana OSS (AGPL-3.0).\n\nSo we flag AGPL-3.0 early for legal sign-off, keep upstream builds unmodified — or use Apache-2.0 OpenSearch Dashboards — and run CycloneDX and SPDX SBOM scans in CI to catch transitive dependencies like libmodbus (LGPL-2.1+ dynamic vs. static linking duties in Go/Rust/C OT adapters). And for edge glue: the WAL buffer and Device Registry use SQLite + SQLCipher (BSD-3-Clause) over bbolt or NATS JetStream.", "bn": "Grafana ও Wazuh-এর AGPL-3.0 ঝুঁকি শুরুতেই লিগ্যাল টিমকে জানানো হয়েছে এবং CI পাইপলাইনে SBOM স্ক্যান রাখা হয়েছে।"}], "transition_html": "Once the stack and licenses are approved, how do we roll this out safely in practice? Let&#x27;s look at Slide 13.", "transition_plain": "Once the stack and licenses are approved, how do we roll this out safely in practice? Let's look at Slide 13.", "qa": [{"q": "If AGPL-3.0 on Grafana OSS worries legal when exposing dashboards to external partners, what's the easy fallback?", "a_html": "Two clean options: first, external<span class=\"pron\"> (এক্সটার্নাল)</span> partners normally view data through SmartAvatar&#x27;s own <code class=\"tech-term\">Digital Twin UI</code> or scoped<span class=\"pron\"> (স্কোপড)</span> <code class=\"tech-term\">APIs</code> rather than logging straight into <code class=\"tech-term\">Grafana</code><span class=\"pron\"> (গ্রাফানা)</span>. Second, as noted in the table&#x27;s alternative<span class=\"pron\"> (অল্টারনেটিভ)</span> column, <code class=\"tech-term\">OpenSearch Dashboards</code><span class=\"pron\"> (ওপেনসার্চ ড্যাশবোর্ডস)</span> is <code class=\"tech-term\">Apache-2.0</code> — so we can swap Grafana out for partner-facing views with zero <code class=\"tech-term\">AGPL</code> risk.", "bn": "পার্টনাররা SmartAvatar-এর নিজস্ব API বা ড্যাশবোর্ড দেখবে, অথবা Apache-2.0 লাইসেন্সের OpenSearch Dashboards দিয়ে সহজেই Grafana বদলানো যাবে।"}, {"q": "Why pick Step-CA over Kubernetes cert-manager, and OPA over AWS Cedar?", "a_html": "<code class=\"tech-term\">Step-CA</code><span class=\"pron\"> (স্টেপ-সিএ)</span> works cleanly on plain Linux servers and non-Kubernetes factory edges without needing a cluster<span class=\"pron\"> (ক্লাস্টার)</span>, while tying straight into <code class=\"tech-term\">OpenBao</code><span class=\"pron\"> (ওপেনবাও)</span>. And <code class=\"tech-term\">OPA</code><span class=\"pron\"> (ওপা)</span> is <code class=\"tech-term\">CNCF</code>-graduated with mature <code class=\"tech-term\">Envoy</code> <code class=\"tech-term\">ext_authz</code> integration and signed offline policy bundles, which makes Gazipur, Bangladesh&#x27;s disconnected<span class=\"pron\"> (ডিসকানেক্টেড)</span> mode straightforward<span class=\"pron\"> (স্ট্রেটফরওয়ার্ড)</span>.", "bn": "Kubernetes ছাড়া সাধারণ Linux এজ সার্ভারে Step-CA সহজ, আর অফলাইন সাইনড বান্ডল ও Envoy সাপোর্টের জন্য OPA সেরা।"}, {"q": "What does MPL-2.0 on OpenBao mean if we ever customize it?", "a_html": "<code class=\"tech-term\">MPL-2.0</code><span class=\"pron\"> (এম-পি-এল-২.০)</span> is file-level copyleft<span class=\"pron\"> (কপিলেফট)</span>. Using <code class=\"tech-term\">OpenBao</code> internally<span class=\"pron\"> (ইন্টারনালি)</span> or running it unmodified requires<span class=\"pron\"> (রিকোয়ারস)</span> zero source release of SmartAvatar&#x27;s own code. Only if we edit OpenBao&#x27;s own Go files would those modified files remain MPL-2.0.", "bn": "MPL-2.0 শুধু ওই পরিবর্তিত ফাইলগুলোর ওপর প্রযোজ্য; SmartAvatar-এর নিজস্ব কোনো কোড উন্মুক্ত করতে হয় না।"}, {"q": "How did you assess maintainability and operational fit for SmartAvatar&#x27;s engineering team?", "a_html": "Every core component is backed by CNCF, Linux Foundation, OpenSSF, or Eclipse stewardship with active CVE response and zero custom forks — so upgrades stay standard. In the cloud we run containers via <code class=\"tech-term\">Terraform</code><span class=\"pron\"> (টেরাফর্ম)</span> and <code class=\"tech-term\">Helm</code><span class=\"pron\"> (হেলম)</span>, while on the Gazipur edge we keep a tiny <code class=\"tech-term\">Docker Compose</code><span class=\"pron\"> (ডকার কম্পোজ)</span> and <code class=\"tech-term\">systemd</code><span class=\"pron\"> (সিস্টেমডি)</span> footprint (C/Go/<code class=\"tech-term\">SQLCipher</code>), limiting custom code to audit and <code class=\"tech-term\">OT</code><span class=\"pron\"> (ওটি)</span> adapters.", "bn": "সব কম্পোনেন্ট CNCF/LF/Eclipse সমর্থিত ও স্ট্যান্ডার্ড আপগ্রেডযোগ্য; ক্লাউডে Terraform/Helm এবং এজে হালকা Compose/systemd ব্যবহার করা হয়েছে।"}]}, {"num": "13", "act": "ACT V · DELIVERY ROADMAP, PoC & VALIDATION", "title": "Phased Rollout, PoC, Validation & Artifacts", "bn_subtitle": "১২ সপ্তাহের ধাপে ধাপে ডেলিভারি পরিকল্পনা, মিনিমাল PoC ও বাস্তবসম্মত টেস্ট মানদণ্ড", "target_sec": 105, "start_sec": 1225, "end_sec": 1330, "words": 239, "is_closing": false, "bn_objective": "একদিনে সবকিছু না বদলে কীভাবে ১২ সপ্তাহে ছোট PoC থেকে পুরো রোলআউট হবে, কী কী কোড ও রানবুক তৈরি হবে, এবং স্লাইডের ১০০% টার্গেটগুলো যে প্রস্তাবিত লক্ষ্য (পরীক্ষিত রেজাল্ট নয়) তা স্পষ্ট করা।", "requirements": ["Minimal PoC topology & 4 concrete artifacts", "12-week staged roadmap with dependencies & risks", "Honest separation of proposed criteria vs. measured results"], "intro_html": "Now, how do we actually<span class=\"pron\"> (অ্যাকচুয়ালি)</span> introduce<span class=\"pron\"> (ইন্ট্রোডিউস)</span> all of this without disrupting<span class=\"pron\"> (ডিসরাপ্টিং)</span> live operations? To be honest, you never flip a giant security switch overnight.", "intro_plain": "Now, how do we actually introduce all of this without disrupting live operations? To be honest, you never flip a giant security switch overnight.", "sections": [{"heading": "Minimal PoC & 12-Week Staged Rollout:", "paras_html": ["On the top left, we start with a minimal<span class=\"pron\"> (মিনিমাল)</span> <code class=\"tech-term\">Proof of Concept</code><span class=\"pron\"> (প্রুফ অব কনসেপ্ট)</span>: one simulated<span class=\"pron\"> (সিমুলেটেড)</span> control cluster<span class=\"pron\"> (ক্লাস্টার)</span> for Delft<span class=\"pron\"> (ডেলফট)</span>, Netherlands linked over <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> and <code class=\"tech-term\">mTLS</code> to one Gazipur, Bangladesh Edge Gateway, <code class=\"tech-term\">Mosquitto</code>, two or three device simulators<span class=\"pron\"> (সিমুলেটরস)</span>, and one legacy<span class=\"pron\"> (লেগ্যাসি)</span> adapter<span class=\"pron\"> (অ্যাডাপ্টার)</span> test.", "On the right is SmartAvatar&#x27;s twelve-week step-by-step plan. Weeks one and two are pure discovery<span class=\"pron\"> (ডিসকভারি)</span> — checking your infrastructure<span class=\"pron\"> (ইনফ্রাস্ট্রাকচার)</span> and legacy OT gaps before touching anything. Weeks three and four set up <code class=\"tech-term\">Keycloak</code>, <code class=\"tech-term\">SPIRE</code>, <code class=\"tech-term\">OpenBao</code>, and <code class=\"tech-term\">Step-CA</code>. Weeks five and six connect <code class=\"tech-term\">WireGuard</code>, <code class=\"tech-term\">nftables</code>, <code class=\"tech-term\">Envoy</code>, and <code class=\"tech-term\">OPA</code> roles. Weeks seven and eight connect IoT devices and PLC safety sign-offs. Weeks nine and ten prepare offline bundles and monitoring<span class=\"pron\"> (মনিটরিং)</span>. And weeks eleven and twelve run validation<span class=\"pron\"> (ভ্যালিডেশন)</span> tests and step-by-step go-live."], "plain": "On the top left, we start with a minimal Proof of Concept: one simulated control cluster for Delft, Netherlands linked over WireGuard and mTLS to one Gazipur, Bangladesh Edge Gateway, Mosquitto, two or three device simulators, and one legacy adapter test.\n\nOn the right is SmartAvatar's twelve-week step-by-step plan. Weeks one and two are pure discovery — checking your infrastructure and legacy OT gaps before touching anything. Weeks three and four set up Keycloak, SPIRE, OpenBao, and Step-CA. Weeks five and six connect WireGuard, nftables, Envoy, and OPA roles. Weeks seven and eight connect IoT devices and PLC safety sign-offs. Weeks nine and ten prepare offline bundles and monitoring. And weeks eleven and twelve run validation tests and step-by-step go-live.", "bn": "ছোট PoC দিয়ে শুরু করে ২ সপ্তাহের ডিসকভারি, আইডেন্টিটি, নেটওয়ার্ক, IoT ও অফলাইন ড্রিল শেষে ১২তম সপ্তাহে ধাপে ধাপে লাইভ করা হবে।"}, {"heading": "Deliverables & Honest Validation Criteria:", "paras_html": ["On the bottom left are the concrete<span class=\"pron\"> (কনক্রিট)</span> artifacts<span class=\"pron\"> (আর্টিফ্যাক্টস)</span> we deliver<span class=\"pron\"> (ডেলিভার)</span> — <code class=\"tech-term\">Rego</code> policy code, <code class=\"tech-term\">Envoy</code> and <code class=\"tech-term\">Mosquitto</code> configs, <code class=\"tech-term\">Terraform</code><span class=\"pron\"> (টেরাফর্ম)</span>, <code class=\"tech-term\">Helm</code><span class=\"pron\"> (হেল্ম)</span>, and <code class=\"tech-term\">Docker Compose</code><span class=\"pron\"> (ডকার কম্পোজ)</span> <code class=\"tech-term\">IaC</code><span class=\"pron\"> (আই-এ-সি)</span>, plus runbooks and outage test plans.", "And look at the yellow badge on the bottom right: I want to be crystal clear<span class=\"pron\"> (ক্রিস্টাল ক্লিয়ার)</span> that metrics<span class=\"pron\"> (মেট্রিকস)</span> like one hundred percent unauthorized<span class=\"pron\"> (আনঅথরাইজড)</span> deny and zero telemetry loss are the proposed<span class=\"pron\"> (প্রপোজড)</span> <code class=\"tech-term\">PoC</code> pass criteria<span class=\"pron\"> (ক্রাইটেরিয়া)</span> for SmartAvatar — not measured<span class=\"pron\"> (মেজার্ড)</span> lab results yet."], "plain": "On the bottom left are the concrete artifacts we deliver — Rego policy code, Envoy and Mosquitto configs, Terraform, Helm, and Docker Compose IaC, plus runbooks and outage test plans.\n\nAnd look at the yellow badge on the bottom right: I want to be crystal clear that metrics like one hundred percent unauthorized deny and zero telemetry loss are the proposed PoC pass criteria for SmartAvatar — not measured lab results yet.", "bn": "আমরা Rego কোড, সার্ভিস কনফিগ, IaC ও রানবুক দেব; আর ১০০% ব্লক বা ০% ডেটা লস হলো PoC পাসের টার্গেট — এখনো মাপা ফলাফল নয়।"}], "transition_html": "Before we wrap up, Slide 14 lays out the exact questions we need to confirm<span class=\"pron\"> (কনফার্ম)</span> with SmartAvatar&#x27;s team and the <code class=\"tech-term\">AI Decision Log</code>.", "transition_plain": "Before we wrap up, Slide 14 lays out the exact questions we need to confirm with SmartAvatar's team and the AI Decision Log.", "qa": [{"q": "What is the biggest schedule risk in that 12-week timeline?", "a_html": "To be honest, Weeks 1–2 Discovery and Weeks 7–8 OT integration carry the biggest schedule<span class=\"pron\"> (স্কেডিউল)</span> risk. Specifically<span class=\"pron\"> (স্পেসিফিক্যালি)</span>, finding undocumented<span class=\"pron\"> (আনডকুমেন্টেড)</span> legacy field protocols in Gazipur, Bangladesh, waiting on corporate IdP access from IT, or coordinating<span class=\"pron\"> (কোঅর্ডিনেটিং)</span> hardwired PLC safety sign-offs with equipment vendors. That&#x27;s why we put those dependencies<span class=\"pron\"> (ডিপেনডেন্সিজ)</span> explicitly<span class=\"pron\"> (এক্সপ্লিসিটলি)</span> on the roadmap so there are no surprises.", "bn": "সবচেয়ে বড় সময়-ঝুঁকি হলো ডিসকভারি এবং OT-র সাথে সংযোগ; তাই রোডম্যাপেই প্রতিটি নির্ভরতা আগে থেকে চিহ্নিত করা হয়েছে।"}, {"q": "Why include Docker Compose and systemd alongside Terraform and Helm?", "a_html": "Because cloud and factory edges are very different worlds! In the Delft, Netherlands cloud, <code class=\"tech-term\">Terraform</code><span class=\"pron\"> (টেরাফর্ম)</span> and <code class=\"tech-term\">Helm</code><span class=\"pron\"> (হেল্ম)</span> manage scalable<span class=\"pron\"> (স্কেলেবল)</span> clusters nicely. On a single Linux Edge Gateway in Gazipur, Bangladesh, running full <code class=\"tech-term\">Kubernetes</code><span class=\"pron\"> (কুবারনেটিস)</span> is often heavy and fragile<span class=\"pron\"> (ফ্র্যাজাইল)</span> — <code class=\"tech-term\">systemd</code> and <code class=\"tech-term\">Docker Compose</code><span class=\"pron\"> (ডকার কম্পোজ)</span> keep the edge simple, predictable<span class=\"pron\"> (প্রেডিক্টেবল)</span>, and easy to recover.", "bn": "ক্লাউডের জন্য Terraform/Helm ভালো, কিন্তু গাজীপুরের একটি এজ গেটওয়েতে ভারী Kubernetes-এর চেয়ে Docker Compose ও systemd অনেক বেশি নির্ভরযোগ্য।"}]}, {"num": "14", "act": "ACT V · ASSUMPTIONS & AI GOVERNANCE", "title": "Assumptions, Confirmations & AI Decision Log", "bn_subtitle": "ফেজ-১ এ যাচাই করার ৬টি বিষয় এবং প্রাইমারি ডকুমেন্ট দেখে AI সিদ্ধান্ত সংশোধনের রেকর্ড", "target_sec": 110, "start_sec": 1330, "end_sec": 1440, "words": 232, "is_closing": false, "bn_objective": "প্যানেলের আস্থা অর্জন করা: প্রজেক্ট শুরুর আগে কী কী অনুমান যাচাই করতে হবে তা বলা, এবং AI-এর সাজেশন অন্ধভাবে না মেনে অফিশিয়াল ডকুমেন্ট ও লাইসেন্স পড়ে কোন ৪টি বড় ভুল ধরা পড়েছে তা দেখানো।", "requirements": ["6 pre-implementation discovery items to confirm", "Transparent AI Decision Log", "Examples where primary docs overruled/modified AI output"], "intro_html": "Slide 14 focuses on engineering<span class=\"pron\"> (ইঞ্জিনিয়ারিং)</span> honesty. On the left are the six things we explicitly<span class=\"pron\"> (এক্সপ্লিসিটলি)</span> do not guess — we confirm<span class=\"pron\"> (কনফার্ম)</span> them with your team in Phase One before building Phase Two: your cloud hosting and <code class=\"tech-term\">NAT</code><span class=\"pron\"> (ন্যাট)</span> rules, your existing corporate<span class=\"pron\"> (কর্পোরেট)</span> identity provider<span class=\"pron\"> (প্রোভাইডার)</span>, any existing internal<span class=\"pron\"> (ইন্টারনাল)</span> <code class=\"tech-term\">PKI</code>, the exact OT protocols<span class=\"pron\"> (প্রোটোকলস)</span> and <code class=\"tech-term\">TPM</code> hardware on the floor, hardwired PLC safety specs, and your <code class=\"tech-term\">GDPR</code><span class=\"pron\"> (জি-ডি-পি-আর)</span>, <code class=\"tech-term\">NIS2</code><span class=\"pron\"> (নিস-২)</span>, and day-two ownership<span class=\"pron\"> (ওনারশিপ)</span> split.", "intro_plain": "Slide 14 focuses on engineering honesty. On the left are the six things we explicitly do not guess — we confirm them with your team in Phase One before building Phase Two: your cloud hosting and NAT rules, your existing corporate identity provider, any existing internal PKI (plus verifying Step-CA vaultcas compatibility with OpenBao v2.7.x in Week 3), the exact OT protocols and TPM hardware on the floor, hardwired PLC safety specs, and your GDPR, NIS2, and day-two ownership split.", "sections": [{"heading": "How We Verified AI Outputs Against Primary Docs:", "paras_html": ["On the right is the <code class=\"tech-term\">AI Decision Log</code><span class=\"pron\"> (এ-আই ডিসিশন লগ)</span>. You know, we used AI to compare options faster, but we treated every AI suggestion<span class=\"pron\"> (সাজেশন)</span> as a first guess — never as final truth — until we checked the official docs and license files ourselves. Look at what checking primary sources caught across all five rows."], "plain": "On the right is the AI Decision Log. You know, we used AI to compare options faster, but we treated every AI suggestion as a first guess — never as final truth — until we checked the official docs and license files ourselves. Look at what checking primary sources caught across all five rows.", "bn": "AI শুধু তুলনার কাজে ব্যবহার করা হয়েছে; কিন্তু প্রতিটি তথ্য অফিশিয়াল ডক ও লাইসেন্স ফাইল থেকে যাচাই করে তবেই সিদ্ধান্ত নেওয়া হয়েছে।"}, {"heading": "Concrete Catches Across All 5 Rows:", "paras_html": ["First, we verified<span class=\"pron\"> (ভেরিফায়েড)</span> <code class=\"tech-term\">Keycloak&#x27;s</code><span class=\"pron\"> (কিক্লোকের)</span> <code class=\"tech-term\">Apache-2.0</code> license to avoid <code class=\"tech-term\">Authentik&#x27;s</code><span class=\"pron\"> (অথেনটিকের)</span> enterprise<span class=\"pron\"> (এন্টারপ্রাইজ)</span> split. Second, checking <code class=\"tech-term\">SPIRE&#x27;s</code><span class=\"pron\"> (স্পায়ারের)</span> Vault plugin docs revealed<span class=\"pron\"> (রিভিলড)</span> it lacks <code class=\"tech-term\">PublishJWTKey</code> — so we standardized<span class=\"pron\"> (স্ট্যান্ডার্ডাইজড)</span> cleanly on <code class=\"tech-term\">X.509-SVIDs</code> only.", "Third and fifth, checking GitHub <code class=\"tech-term\">LICENSE</code> files caught <code class=\"tech-term\">BSL-1.1</code> restrictions<span class=\"pron\"> (রেস্ট্রিকশনস)</span> on <code class=\"tech-term\">Vault</code> and <code class=\"tech-term\">EMQX&#x27;s</code> one-node cap, pushing us to <code class=\"tech-term\">OpenBao</code> and <code class=\"tech-term\">Mosquitto</code>. And fourth, checking <code class=\"tech-term\">OPA&#x27;s</code> bundle docs caught that <code class=\"tech-term\">.signatures.json</code> checks integrity<span class=\"pron\"> (ইন্টেগ্রিটি)</span> only with no built-in expiry<span class=\"pron\"> (এক্সপায়ারি)</span> — so we added a custom <code class=\"tech-term\">Rego</code> <code class=\"tech-term\">not_after</code><span class=\"pron\"> (নট-আফটার)</span> check for SmartAvatar."], "plain": "First, we verified Keycloak's Apache-2.0 license to avoid Authentik's enterprise split. Second, checking SPIRE's Vault plugin docs revealed it lacks PublishJWTKey — so we standardized cleanly on X.509-SVIDs only.\n\nThird and fifth, checking GitHub LICENSE files caught BSL-1.1 restrictions on Vault and EMQX's one-node cap, pushing us to OpenBao and Mosquitto. And fourth, checking OPA's bundle docs caught that .signatures.json checks integrity only with no built-in expiry — so we added a custom Rego not_after check for SmartAvatar.", "bn": "মূল ডক দেখে ধরা পড়া ৪টি বড় সংশোধন: Vault ও EMQX-এর BSL-1.1 ফাঁদ, SPIRE প্লাগিনের PublishJWTKey সীমাবদ্ধতা এবং OPA বান্ডলের মেয়াদহীনতা (Rego not_after যোগ)।"}], "transition_html": "Let&#x27;s pull everything together on the final slide — Slide 15 — to see how this scales across SmartAvatar&#x27;s future.", "transition_plain": "Let's pull everything together on the final slide — Slide 15 — to see how this scales across SmartAvatar's future.", "qa": [{"q": "Wait — tell me more about that SPIRE Vault plugin catch. Why did `PublishJWTKey` matter?", "a_html": "Sure! When <code class=\"tech-term\">SPIRE</code><span class=\"pron\"> (স্পায়ার)</span> uses <code class=\"tech-term\">Vault</code> or <code class=\"tech-term\">OpenBao</code> as its upstream<span class=\"pron\"> (আপস্ট্রিম)</span> authority<span class=\"pron\"> (অথরিটি)</span>, the plugin docs clearly note it supports issuing <code class=\"tech-term\">X.509</code> certificate chains, not publishing <code class=\"tech-term\">JWT-SVID</code> signing keys (<code class=\"tech-term\">PublishJWTKey</code>). If you blindly assumed<span class=\"pron\"> (অ্যাজিউমড)</span> SPIRE could issue both X.509 and JWT workload tokens through that plugin, it would break during build. Catching it early kept SmartAvatar&#x27;s workload auth clean and one hundred percent <code class=\"tech-term\">X.509-SVID</code>.", "bn": "SPIRE-এর Vault প্লাগিন X.509 চেইন সাপোর্ট করলেও JWT কী পাবলিশ সাপোর্ট করে না; আগে ধরা পড়ায় আমরা পুরো সিস্টেম X.509-SVID-এ রেখেছি।"}, {"q": "How do you handle GDPR or NIS2 requirements across Bangladesh and the Netherlands?", "a_html": "Because Gazipur, Bangladesh is in Bangladesh and the Control Plane is in Delft<span class=\"pron\"> (ডেলফট)</span>, the Netherlands, cross-border telemetry<span class=\"pron\"> (টেলিমেট্রি)</span> and operator audit logs containing user IDs fall under <code class=\"tech-term\">GDPR</code><span class=\"pron\"> (জি-ডি-পি-আর)</span> and <code class=\"tech-term\">NIS2</code><span class=\"pron\"> (নিস-২)</span> governance<span class=\"pron\"> (গভর্ন্যান্স)</span>. During Weeks 1–2, we confirm<span class=\"pron\"> (কনফার্ম)</span> data residency<span class=\"pron\"> (রেসিডেন্সি)</span> rules — keeping raw personal or site identifiers<span class=\"pron\"> (আইডেন্টিফায়ারস)</span> minimized<span class=\"pron\"> (মিনিমাইজড)</span>, encrypting everything in transit and at rest, and keeping only necessary audit records for agreed retention windows.", "bn": "ডেলফট (নেদারল্যান্ডস) ও গাজীপুর (বাংলাদেশ)-এর মধ্যে ডেটা যাওয়ায় শুরুতেই GDPR/NIS2 নিয়ম, ডেটা মিনিমাইজেশন ও রিটেনশন সময় নিশ্চিত করা হবে।"}]}, {"num": "15", "act": "ACT V · SCALABLE INDUSTRIAL VISION", "title": "One Trust Model. Every Industrial Environment.", "bn_subtitle": "একই জিরো-ট্রাস্ট মডেলে ভবিষ্যৎ ক্লায়েন্ট ফ্যাক্টরি, পার্টনার ও নতুন সাইটের বিস্তার", "target_sec": 60, "start_sec": 1440, "end_sec": 1500, "words": 145, "is_closing": true, "bn_objective": "পুরো উপস্থাপনাটি আত্মবিশ্বাসের সাথে শেষ করা: কীভাবে এই একক আর্কিটেকচার ভবিষ্যতে নতুন ফ্যাক্টরি ও পার্টনারের জন্য সহজে বিস্তার করা যাবে তা বলা এবং ~১৫ মিনিটের Q&A-তে স্বাগত জানানো।", "requirements": ["Scaling from Delft, Netherlands × Gazipur, Bangladesh pilot to Client Factories & Partners", "Consistent trust model across all 5 entities", "Clean transition into ~15 min Q&A discussion"], "intro_html": "So, to bring everything together on Slide 15: the real value of this design isn&#x27;t just securing<span class=\"pron\"> (সিকিউরিং)</span> one pilot between Delft<span class=\"pron\"> (ডেলফট)</span>, Netherlands and Gazipur, Bangladesh. You know, once you build this central trust layer once, the exact same blueprint<span class=\"pron\"> (ব্লুপ্রিন্ট)</span> scales cleanly everywhere SmartAvatar grows.", "intro_plain": "So, to bring everything together on Slide 15: the real value of this design isn't just securing one pilot between Delft, Netherlands and Gazipur, Bangladesh. You know, once you build this central trust layer once, the exact same blueprint scales cleanly everywhere SmartAvatar grows.", "sections": [{"heading": "Seamless Growth Across Factories & Partners:", "paras_html": ["Each new client factory uses SmartAvatar&#x27;s repeatable Edge Gateway setup inside its own separate<span class=\"pron\"> (সেপারেট)</span> <code class=\"tech-term\">SPIFFE</code><span class=\"pron\"> (স্পিফি)</span> trust domain, so one customer can never see another. External partner platforms and federated<span class=\"pron\"> (ফেডারেটেড)</span> testbeds connect via <code class=\"tech-term\">Keycloak OIDC/SAML</code><span class=\"pron\"> (কিক্লক ওআইডিসি/স্যামল)</span> and <code class=\"tech-term\">SPIFFE</code><span class=\"pron\"> (স্পিফি)</span> trust-domain federation, while future field sites get unified<span class=\"pron\"> (ইউনিফায়েড)</span> monitoring from day one."], "plain": "Each new client factory uses SmartAvatar's repeatable Edge Gateway setup inside its own separate SPIFFE trust domain, so one customer can never see another. External partner platforms and federated testbeds connect via Keycloak OIDC/SAML and SPIFFE trust-domain federation, while future field sites get unified monitoring from day one.", "bn": "প্রতিটি নতুন ফ্যাক্টরি আলাদা SPIFFE ডোমেইনে এই একই গেটওয়ে মডেল পাবে, আর পার্টনাররা Keycloak ফেডারেশনের মাধ্যমে সীমিত API ব্যবহার করবে।"}, {"heading": "Warm Closing & Inviting Panel Questions:", "paras_html": ["To be honest, it gives you real security without sacrificing<span class=\"pron\"> (স্যাক্রিফাইসিং)</span> safety, speed, or open-source freedom<span class=\"pron\"> (ফ্রিডম)</span>. Thank you all very much for your time — I&#x27;d love to answer your questions and walk through any operational<span class=\"pron\"> (অপারেশনাল)</span> scenarios<span class=\"pron\"> (সিনারিওস)</span> you&#x27;d like to explore<span class=\"pron\"> (এক্সপ্লোর)</span>."], "plain": "To be honest, it gives you real security without sacrificing safety, speed, or open-source freedom. Thank you all very much for your time — I'd love to answer your questions and walk through any operational scenarios you'd like to explore.", "bn": "সবশেষে ধন্যবাদ দিয়ে ~১৫ মিনিটের প্রশ্নোত্তর ও প্যানেল সিনারিও আলোচনার জন্য ফ্লোর ছেড়ে দেওয়া।"}], "transition_html": "End of 25-minute briefing — Ready for ~15-minute Panel Q&amp;A &amp; Constraint Walkthrough.", "transition_plain": "End of 25-minute briefing — Ready for ~15-minute Panel Q&A & Constraint Walkthrough.", "qa": [{"q": "When SmartAvatar adds three new client factories next year, what actually changes and what stays the same?", "a_html": "The Delft<span class=\"pron\"> (ডেলফট)</span>, Netherlands Control Plane stays the same — we don&#x27;t rebuild <code class=\"tech-term\">Keycloak</code>, <code class=\"tech-term\">OpenBao</code>, <code class=\"tech-term\">OPA</code>, or <code class=\"tech-term\">OpenSearch</code>. For each new factory, we create a separate<span class=\"pron\"> (সেপারেট)</span> <code class=\"tech-term\">SPIFFE</code> trust domain, add its site and tenant<span class=\"pron\"> (টেন্যান্ট)</span> rules in OPA, install SmartAvatar&#x27;s standard<span class=\"pron\"> (স্ট্যান্ডার্ড)</span> Linux Edge Gateway image over <code class=\"tech-term\">WireGuard</code>, and register that factory&#x27;s devices under its own <code class=\"tech-term\">Step-CA</code> scope. Zero shared secrets across tenants<span class=\"pron\"> (টেন্যান্টস)</span>.", "bn": "ডেলফট (নেদারল্যান্ডস) কন্ট্রোল প্লেন একই থাকবে; নতুন প্রতিটি ফ্যাক্টরির জন্য শুধু আলাদা SPIFFE ডোমেইন, OPA অ্যাট্রিবিউট ও একটি এজ গেটওয়ে যুক্ত হবে।"}, {"q": "If you had to start tomorrow with just two days of engineering time, what's step one?", "a_html": "Step one is running the Discovery<span class=\"pron\"> (ডিসকভারি)</span> checklist from Slide 14: sitting with IT and the Gazipur, Bangladesh lab team for two hours to map the exact network and <code class=\"tech-term\">NAT</code><span class=\"pron\"> (ন্যাট)</span> path, the existing <code class=\"tech-term\">IdP</code>, and every device protocol<span class=\"pron\"> (প্রোটোকল)</span> on the floor. Getting those facts right saves weeks of rework later.", "bn": "প্রথম কাজ হবে স্লাইড ১৪-এর ডিসকভারি চেকলিস্ট নিয়ে আইটি ও গাজীপুর টিমের সাথে বসে আসল নেটওয়ার্ক, IdP ও প্রোটোকলগুলো নিশ্চিত করা।"}, {"q": "How does SmartAvatar connect to external federated testbeds operated by partner organizations?", "a_html": "Two clean mechanisms: partner researchers authenticate through <code class=\"tech-term\">Keycloak OIDC/SAML</code><span class=\"pron\"> (কিক্লক ওআইডিসি/স্যামল)</span> federation with scoped <code class=\"tech-term\">partner-ro</code> rules, while workload-to-workload telemetry across testbed boundaries uses <code class=\"tech-term\">SPIFFE</code><span class=\"pron\"> (স্পিফি)</span> trust-domain federation — exchanging signed trust bundles over <code class=\"tech-term\">WireGuard</code><span class=\"pron\"> (ওয়্যারগার্ড)</span> or <code class=\"tech-term\">mTLS</code><span class=\"pron\"> (এমটিএলএস)</span> without sharing a single root CA.", "bn": "পার্টনার গবেষকদের জন্য Keycloak OIDC/SAML এবং এক্সটার্নাল টেস্টবেডের ওয়ার্কলোড সংযোগের জন্য SPIFFE ট্রাস্ট-ডোমেইন ফেডারেশন ব্যবহার করা হয়।"}]}];
+      const TOTAL = SLIDES.length;
+      const TOTAL_TARGET_STR = fmt(SLIDES[SLIDES.length - 1].end_sec);
+
+      let currentIndex = 0;
+      let fontSize = 17;
+      let timerRunning = false;
+      let timerHandle = null;
+      let elapsedSec = 0;
+
+      const topbarEl = document.getElementById('topbarEl');
+      const sidebarSlot = document.getElementById('sidebarSlot');
+      const sidebarList = document.getElementById('sidebarList');
+      const sidebarDrawer = document.getElementById('sidebarDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const btnMobileMenu = document.getElementById('btnMobileMenu');
+      const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+
+      const badgeSlide = document.getElementById('badgeSlide');
+      const badgeAct = document.getElementById('badgeAct');
+      const badgeTime = document.getElementById('badgeTime');
+      const slideHeading = document.getElementById('slideHeading');
+      const slideBnSub = document.getElementById('slideBnSub');
+      const objectiveBody = document.getElementById('objectiveBody');
+      const reqRow = document.getElementById('reqRow');
+      const scriptContainer = document.getElementById('scriptContainer');
+      const qaContainer = document.getElementById('qaContainer');
+      const footerPos = document.getElementById('footerPos');
+
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const dockPrev = document.getElementById('dockPrev');
+      const dockNext = document.getElementById('dockNext');
+      const dockIndexBtn = document.getElementById('dockIndexBtn');
+
+      const btnCopySpeech = document.getElementById('btnCopySpeech');
+      const btnViewSlide = document.getElementById('btnViewSlide');
+      const btnSlidesDeck = document.getElementById('btnSlidesDeck');
+
+      const btnFocus = document.getElementById('btnFocus');
+      const btnPron = document.getElementById('btnPron');
+      const btnFontDown = document.getElementById('btnFontDown');
+      const btnFontUp = document.getElementById('btnFontUp');
+      const btnTheme = document.getElementById('btnTheme');
+      const btnBangla = document.getElementById('btnBangla');
+      const btnTimer = document.getElementById('btnTimer');
+      const timerLabel = document.getElementById('timerLabel');
+
+      const btnMobileSearch = document.getElementById('btnMobileSearch');
+      const searchBoxWrap = document.getElementById('searchBoxWrap');
+      const searchInput = document.getElementById('searchInput');
+      const searchPop = document.getElementById('searchPop');
+      const mobileNowBar = document.getElementById('mobileNowBar');
+      const mobileNowPill = document.getElementById('mobileNowPill');
+      const mobileNowTitle = document.getElementById('mobileNowTitle');
+      const mobileNowMeta = document.getElementById('mobileNowMeta');
+
+      function fmt(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function toggleDrawer(open) {
+        const shouldOpen = typeof open === 'boolean' ? open : !sidebarDrawer.classList.contains('is-open');
+        sidebarDrawer.classList.toggle('is-open', shouldOpen);
+        drawerBackdrop.classList.toggle('is-open', shouldOpen);
+        if (shouldOpen) {
+          const active = sidebarList.querySelector('.slide-nav-item.is-active');
+          if (active) active.scrollIntoView({ block: 'nearest' });
+        }
+      }
+
+      function buildSidebar() {
+        sidebarList.innerHTML = SLIDES.map((s, i) => `
+          <button type="button" class="slide-nav-item" data-idx="${i}">
+            <span class="nav-num">${s.num}</span>
+            <div style="min-width:0; flex:1 1 auto">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px">
+                <div class="nav-label">${escapeHtml(s.title)}</div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:2px">
+                <div class="nav-meta" style="margin-top:0">${fmt(s.target_sec)} · ${s.words}w</div>
+                <span class="nav-reading-tag">NOW</span>
+              </div>
+            </div>
+          </button>
+        `).join('');
+
+        sidebarList.querySelectorAll('.slide-nav-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            renderSlide(parseInt(btn.dataset.idx, 10));
+            toggleDrawer(false);
+          });
+        });
+      }
+
+      function syncLayoutOffsets() {
+        if (topbarEl) {
+          document.documentElement.style.setProperty('--topbar-h', topbarEl.offsetHeight + 'px');
+        }
+        if (window.innerWidth > 860 && sidebarSlot && sidebarDrawer && !document.body.classList.contains('focus-mode')) {
+          const rect = sidebarSlot.getBoundingClientRect();
+          sidebarDrawer.style.left = Math.max(20, rect.left) + 'px';
+        } else if (sidebarDrawer) {
+          sidebarDrawer.style.left = '';
+        }
+      }
+
+      function renderSlide(idx, updateHash = true, shouldScroll = true) {
+        const clamped = Math.max(0, Math.min(TOTAL - 1, idx));
+        currentIndex = clamped;
+        const s = SLIDES[clamped];
+
+        if (updateHash) {
+          const targetHash = `#slide-${s.num}`;
+          if (window.location.hash !== targetHash) {
+            try { history.replaceState(null, '', targetHash); } catch (_e) {}
+          }
+        }
+
+        sidebarList.querySelectorAll('.slide-nav-item').forEach((el, i) => {
+          el.classList.toggle('is-active', i === clamped);
+        });
+
+        const activeNav = sidebarList.querySelector('.slide-nav-item.is-active');
+        if (activeNav && sidebarDrawer && window.innerWidth > 860) {
+          const itemTop = activeNav.offsetTop;
+          const itemBottom = itemTop + activeNav.offsetHeight;
+          const viewTop = sidebarDrawer.scrollTop;
+          const viewBottom = viewTop + sidebarDrawer.clientHeight;
+          if (itemTop < viewTop + 36) {
+            sidebarDrawer.scrollTop = Math.max(0, itemTop - 36);
+          } else if (itemBottom > viewBottom - 12) {
+            sidebarDrawer.scrollTop = itemBottom - sidebarDrawer.clientHeight + 12;
+          }
+        }
+
+        badgeSlide.textContent = `SLIDE ${s.num}`;
+        badgeAct.textContent = s.act;
+        badgeTime.textContent = `${fmt(s.target_sec)} · ~${s.words} words · Cum ${fmt(s.end_sec)} / ${TOTAL_TARGET_STR}`;
+        slideHeading.textContent = s.title;
+        slideBnSub.textContent = s.bn_subtitle;
+
+        btnViewSlide.href = `index.html#slide-${s.num}`;
+        btnSlidesDeck.href = `index.html#slide-${s.num}`;
+
+        objectiveBody.textContent = s.bn_objective;
+        reqRow.innerHTML = s.requirements
+          .map((r) => `<span class="req-pill">✓ ${escapeHtml(r)}</span>`)
+          .join('');
+
+        const sectionsHtml = s.sections.map((sec) => `
+          <div class="speech-subcard">
+            <h3 class="subcard-head">▶ ${escapeHtml(sec.heading)}</h3>
+            ${sec.paras_html.map((p) => `<p class="subcard-text">${p}</p>`).join('')}
+            <p class="bn-meaning"><strong>সহজ বাংলা অর্থ:</strong> ${escapeHtml(sec.bn)}</p>
+          </div>
+        `).join('');
+
+        const transTitle = s.is_closing ? '▶ Briefing Complete:' : '▶ Transition to Next Slide:';
+        scriptContainer.innerHTML = `
+          <p class="spoken-intro">${s.intro_html}</p>
+          ${sectionsHtml}
+          <div class="transition-card">
+            <div class="transition-kicker">${transTitle}</div>
+            <p class="transition-line">${s.transition_html}</p>
+          </div>
+        `;
+
+        qaContainer.innerHTML = s.qa.map((item, qIdx) => `
+          <article class="qa-card">
+            <h3 class="qa-question"><span class="qa-tag">Q${qIdx + 1}</span>${escapeHtml(item.q)}</h3>
+            <p class="qa-answer">${item.a_html}</p>
+            <p class="bn-meaning"><strong>সহজ বাংলা সারমর্ম:</strong> ${escapeHtml(item.bn)}</p>
+          </article>
+        `).join('');
+
+        const isFirst = clamped === 0;
+        const isLast = clamped === TOTAL - 1;
+        btnPrev.disabled = isFirst;
+        dockPrev.disabled = isFirst;
+        btnNext.disabled = isLast;
+        dockNext.disabled = isLast;
+
+        dockIndexBtn.textContent = `SLIDE ${s.num}/${TOTAL} ▾`;
+        mobileNowPill.textContent = `SLIDE ${s.num}/${TOTAL}`;
+        mobileNowTitle.textContent = s.title;
+        mobileNowMeta.textContent = `${fmt(s.target_sec)} ▾`;
+        footerPos.textContent = `Slide ${s.num} / ${TOTAL} · Target ${fmt(s.target_sec)} (Cum ${fmt(s.end_sec)} / ${TOTAL_TARGET_STR})`;
+        if (shouldScroll) window.scrollTo(0, 0);
+        syncLayoutOffsets();
+      }
+
+      btnPrev.addEventListener('click', () => renderSlide(currentIndex - 1));
+      btnNext.addEventListener('click', () => renderSlide(currentIndex + 1));
+      dockPrev.addEventListener('click', () => renderSlide(currentIndex - 1));
+      dockNext.addEventListener('click', () => renderSlide(currentIndex + 1));
+
+      btnMobileMenu.addEventListener('click', () => toggleDrawer(true));
+      dockIndexBtn.addEventListener('click', () => toggleDrawer(true));
+      mobileNowBar.addEventListener('click', () => toggleDrawer(true));
+      btnCloseDrawer.addEventListener('click', () => toggleDrawer(false));
+      drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+      btnFocus.addEventListener('click', () => {
+        const on = document.body.classList.toggle('focus-mode');
+        btnFocus.classList.toggle('is-active', on);
+        syncLayoutOffsets();
+      });
+
+      btnPron.addEventListener('click', () => {
+        const hidden = document.body.classList.toggle('hide-pron');
+        btnPron.classList.toggle('is-active', !hidden);
+      });
+
+      btnBangla.addEventListener('click', () => {
+        const on = document.body.classList.toggle('show-bn');
+        btnBangla.classList.toggle('is-active', on);
+      });
+
+      btnTheme.addEventListener('click', () => {
+        const dark = document.body.classList.toggle('is-dark');
+        btnTheme.textContent = dark ? '☀️' : '🌙';
+      });
+
+      btnFontDown.addEventListener('click', () => {
+        fontSize = Math.max(14, fontSize - 1);
+        document.documentElement.style.setProperty('--script-size', fontSize + 'px');
+      });
+
+      btnFontUp.addEventListener('click', () => {
+        fontSize = Math.min(24, fontSize + 1);
+        document.documentElement.style.setProperty('--script-size', fontSize + 'px');
+      });
+
+      btnTimer.addEventListener('click', () => {
+        if (timerRunning) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+          timerRunning = false;
+          btnTimer.classList.remove('is-running');
+        } else {
+          timerRunning = true;
+          btnTimer.classList.add('is-running');
+          timerHandle = setInterval(() => {
+            elapsedSec += 1;
+            timerLabel.textContent = `${fmt(elapsedSec)} / ${TOTAL_TARGET_STR}`;
+          }, 1000);
+        }
+      });
+
+      btnTimer.addEventListener('dblclick', () => {
+        if (timerHandle) clearInterval(timerHandle);
+        timerHandle = null;
+        timerRunning = false;
+        elapsedSec = 0;
+        btnTimer.classList.remove('is-running');
+        timerLabel.textContent = `00:00 / ${TOTAL_TARGET_STR}`;
+      });
+
+      btnCopySpeech.addEventListener('click', async () => {
+        const s = SLIDES[currentIndex];
+        const speech = [
+          s.intro_plain,
+          ...s.sections.map((sec) => sec.plain),
+          s.is_closing ? '' : s.transition_plain,
+        ].filter(Boolean).join('\n\n');
+        try {
+          await navigator.clipboard.writeText(speech);
+          btnCopySpeech.textContent = '✓ Copied!';
+          setTimeout(() => { btnCopySpeech.textContent = '📋 Copy Speech'; }, 1600);
+        } catch (_err) {
+          btnCopySpeech.textContent = 'Copy Failed';
+          setTimeout(() => { btnCopySpeech.textContent = '📋 Copy Speech'; }, 1600);
+        }
+      });
+
+      function runSearch(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) {
+          searchPop.classList.remove('is-open');
+          searchPop.innerHTML = '';
+          return;
+        }
+        const hits = SLIDES.filter((s) => {
+          const hay = [
+            s.num, s.title, s.bn_subtitle, s.bn_objective,
+            s.intro_plain,
+            ...s.requirements,
+            ...s.sections.map((x) => x.heading + ' ' + x.plain + ' ' + x.bn),
+            ...s.qa.map((x) => x.q + ' ' + x.bn),
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (hits.length === 0) {
+          searchPop.innerHTML = '<div style="padding:10px; font-size:12.5px; color:var(--ink-muted)">No matching slides found.</div>';
+        } else {
+          searchPop.innerHTML = hits.map((s) => {
+            const idx = SLIDES.indexOf(s);
+            return `
+              <button type="button" class="search-hit" data-hit="${idx}">
+                <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--blue-600)">SLIDE ${s.num} · ${escapeHtml(s.act)}</span>
+                <span style="font-size:13px; font-weight:700">${escapeHtml(s.title)}</span>
+              </button>
+            `;
+          }).join('');
+          searchPop.querySelectorAll('.search-hit').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              renderSlide(parseInt(btn.dataset.hit, 10));
+              searchPop.classList.remove('is-open');
+              searchInput.value = '';
+              searchBoxWrap.classList.remove('is-mobile-open');
+              btnMobileSearch.classList.remove('is-active');
+            });
+          });
+        }
+        searchPop.classList.add('is-open');
+      }
+
+      searchInput.addEventListener('input', () => runSearch(searchInput.value));
+      btnMobileSearch.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = searchBoxWrap.classList.toggle('is-mobile-open');
+        btnMobileSearch.classList.toggle('is-active', open);
+        syncLayoutOffsets();
+        if (open) searchInput.focus();
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-box-wrap') && !e.target.closest('#btnMobileSearch')) {
+          searchPop.classList.remove('is-open');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        if (e.key === 'Escape') {
+          toggleDrawer(false);
+          searchPop.classList.remove('is-open');
+        } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          renderSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          renderSlide(currentIndex - 1);
+        } else if (e.key === 'p' || e.key === 'P') {
+          e.preventDefault();
+          btnPron.click();
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          btnFocus.click();
+        } else if (e.key === 'b' || e.key === 'B') {
+          e.preventDefault();
+          btnBangla.click();
+        } else if (e.key === 't' || e.key === 'T') {
+          e.preventDefault();
+          btnTimer.click();
+        } else if (e.key === '/') {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      function parseInitialHash() {
+        const match = window.location.hash.match(/slide-(\d+)/i);
+        if (match) {
+          const idx = parseInt(match[1], 10) - 1;
+          if (!Number.isNaN(idx) && idx >= 0 && idx < TOTAL) return idx;
+        }
+        return 0;
+      }
+
+      window.addEventListener('hashchange', () => {
+        renderSlide(parseInitialHash(), false);
+      });
+
+      window.addEventListener('resize', syncLayoutOffsets);
+      if (typeof ResizeObserver !== 'undefined' && topbarEl) {
+        new ResizeObserver(syncLayoutOffsets).observe(topbarEl);
+      }
+
+      timerLabel.textContent = `00:00 / ${TOTAL_TARGET_STR}`;
+      buildSidebar();
+      renderSlide(parseInitialHash(), true, false);
+      syncLayoutOffsets();
+    })();
+  </script>
+</body>
+</html>
