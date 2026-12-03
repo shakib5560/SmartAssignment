@@ -243,7 +243,7 @@
     }
 
     .progress-box {
-      min-width: 220px;
+      min-width: 245px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -253,6 +253,8 @@
     .progress-label {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--ink-secondary);
@@ -522,7 +524,8 @@
       margin: 0;
       font-size: 0.96em;
       color: var(--ink-secondary);
-      line-height: 1.7;
+      line-height: 1.72;
+      white-space: pre-line;
     }
 
     .block-text code {
@@ -559,7 +562,7 @@
         <img src="logo.jpeg" alt="SmartAvatar B.V.">
       </div>
       <div class="brand-title">SmartAvatar B.V. <span>· Interview Prep</span></div>
-      <span class="role-pill">20 Q&amp;A · EN + বাংলা</span>
+      <span class="role-pill">40 Q&amp;A · EN + বাংলা</span>
     </div>
 
     <div class="top-actions">
@@ -579,13 +582,13 @@
         <div>
           <h1 class="hero-title">Technical &amp; Architecture Interview Preparation</h1>
           <p class="hero-sub">
-            20 high-probability interview questions covering Zero-Trust Industrial Architecture, SPIFFE/SPIRE, Keycloak, OPA, OpenBao, Step-CA, Envoy, WireGuard, OT/ICS security, and scenario-based engineering decisions — with concise English answers and clear Bangla explanations.
+            40 high-probability questions covering Zero-Trust Industrial Architecture, SPIFFE/SPIRE, Keycloak, OPA, OpenBao, Step-CA, Envoy, WireGuard, OT/ICS security, plus full forms &amp; Bangla explanations of all acronyms used across the 15 slides.
           </p>
         </div>
         <div class="progress-box">
           <div class="progress-label">
             <span>Practice Progress</span>
-            <span id="progressText">0 / 20 Mastered</span>
+            <span id="progressText">0 / 40 Mastered</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
@@ -598,7 +601,7 @@
       <div class="search-row">
         <div class="search-wrap">
           <span>🔍</span>
-          <input type="search" id="searchInput" class="search-input" placeholder="Search questions, answers, Bangla keywords (e.g. SPIRE, mTLS, OPA, Gazipur, Purdue)..." autocomplete="off">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search questions, full forms, Bangla keywords (e.g. JWT, MFA, OPA, SPIRE, mTLS, CRL, Gazipur)..." autocomplete="off">
         </div>
       </div>
       <div class="filter-pills" id="filterPills"></div>
@@ -768,6 +771,166 @@
         q: "Why did you choose open-source components (Keycloak, SPIRE, OpenBao, Step-CA, OPA, Envoy, WireGuard) instead of a single proprietary vendor suite?",
         a: "Open-source CNCF and Linux Foundation standards prevent vendor lock-in, allow full code auditability for critical industrial infrastructure, reduce licensing costs as we scale to new client factories, and run consistently across cloud (Delft) and resource-constrained edge hardware (Gazipur). Every component is battle-tested and interoperable via open standards like OIDC, SPIFFE, mTLS, and xDS.",
         bn: "ইন্টারভিউয়ে প্রায়ই জানতে চাওয়া হয় কেন বড় কোনো পেইড ভেন্ডরের বদলে ওপেন-সোর্স ব্যবহার করা হলো। এর মূল কারণ ৪টি: (১) Vendor lock-in থাকে না—কোনো এক কোম্পানির ওপর নির্ভরশীল হতে হয় না, (২) গুরুত্বপূর্ণ ইন্ডাস্ট্রিয়াল সিস্টেমের কোড নিজেরা অডিট করা যায়, (৩) নতুন নতুন ফ্যাক্টরিতে স্কেল করার সময় লাইসেন্স খরচ আকাশচুম্বী হয় না, এবং (৪) ক্লাউড ও ছোট এজ হার্ডওয়্যার—সব জায়গায় একইভাবে চালানো যায়।"
+      },
+      {
+        id: 21,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "JWT & JWK — What are their full forms and roles in this architecture?",
+        a: "• JWT — JSON Web Token: A compact, cryptographically signed digital token (valid 15m here) issued by Keycloak carrying user ID, role, org, and expiry claims.\n• JWK — JSON Web Key: A JSON-formatted cryptographic key used to verify JWT signatures or authenticate single-use device enrollment in Step-CA.",
+        bn: "• JWT (JSON Web Token): Keycloak থেকে পাওয়া স্বল্পমেয়াদী (১৫ মিনিট) ক্রিপ্টোগ্রাফিকভাবে স্বাক্ষরিত ডিজিটাল টোকেন, যার ভেতরে ইউজারের পরিচয়, রোল ও অর্গানাইজেশন লেখা থাকে—তাই কেউ নিজের রোল বদলাতে পারে না।\n• JWK (JSON Web Key): JSON আকারের ক্রিপ্টোগ্রাফিক কী, যা দিয়ে JWT সিগনেচার যাচাই বা Step-CA-তে ডিভাইস অনবোর্ডিং করা হয়।"
+      },
+      {
+        id: 22,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "MFA & FIDO2 (HW MFA / Ed25519-SK) — What do they stand for?",
+        a: "• MFA / HW MFA — Multi-Factor Authentication / Hardware Multi-Factor Authentication: Requiring 2+ independent proofs (e.g., password + physical security key) before issuing tokens.\n• FIDO2 — Fast Identity Online 2: Modern phishing-resistant authentication standard using hardware security keys (such as Ed25519-SK SSH keys for site-op offline access).",
+        bn: "• MFA (Multi-Factor Authentication): শুধু পাসওয়ার্ড নয়, লগইনের জন্য অতিরিক্ত প্রমাণ (যেমন হার্ডওয়্যার কী বা OTP) চাওয়ার নিরাপত্তা ব্যবস্থা।\n• FIDO2 (Fast Identity Online 2): ফিশিং-প্রতিরোধী হার্ডওয়্যার কী স্ট্যান্ডার্ড—যার Ed25519-SK কী ব্যবহার করে গাজীপুরে অফলাইন অবস্থাতেও site-op নিরাপদে SSH লগইন করতে পারেন।"
+      },
+      {
+        id: 23,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "OPA, PDP, PEP & ext_authz — What are their full forms and how do they interact?",
+        a: "• OPA — Open Policy Agent: Cloud-native policy engine evaluating Rego v1 rules in microseconds.\n• PDP — Policy Decision Point: The brain (OPA) that evaluates rules and returns Allow or Deny.\n• PEP — Policy Enforcement Point: The gatekeeper (Envoy Proxy / Mosquitto) sitting in the traffic path.\n• ext_authz — External Authorization: Envoy's gRPC filter that queries OPA before forwarding any request.",
+        bn: "• OPA (Open Policy Agent): Rego ভাষায় লেখা নিয়ম যাচাই করার পলিসি ইঞ্জিন।\n• PDP (Policy Decision Point): সিদ্ধান্ত গ্রহণকারী অংশ (এখানে OPA), যে বলে দেয় অ্যাক্সেস মিলবে কি না।\n• PEP (Policy Enforcement Point): বাস্তবে ট্রাফিক আটকানো বা ছাড়ার দরজা (Envoy ও Mosquitto)।\n• ext_authz (External Authorization): Envoy-এর ফিল্টার, যা প্রতিটি রিকোয়েস্ট ছাড়ার আগে OPA-কে জিজ্ঞেস করে।"
+      },
+      {
+        id: 24,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "RBAC & ABAC — What are their full forms and why combine both?",
+        a: "• RBAC — Role-Based Access Control: Grants permissions based on assigned user/partner roles (e.g., sec-admin, twin-eng, site-op, partner-ro, edge-svc).\n• ABAC — Attribute-Based Access Control: Adds dynamic context checks—target factory site, partner tenant, online/offline mode, bundle expiry, and device assurance level.",
+        bn: "• RBAC (Role-Based Access Control): ইউজার বা পার্টনারের পদের (Role) ওপর ভিত্তি করে অনুমতি দেওয়া (যেমন partner-ro শুধু দেখতে পারবে, কমান্ড দিতে পারবে না)।\n• ABAC (Attribute-Based Access Control): রোলের সাথে তাৎক্ষণিক শর্ত যাচাই—যেমন ইউজার কোন ফ্যাক্টরি সাইটের, কোন পার্টনার কোম্পানির, নেট অনলাইন নাকি অফলাইন, এবং সময়সীমা ঠিক আছে কি না।"
+      },
+      {
+        id: 25,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "IAM, OIDC, SAML, SSO, LDAP & IdP — What do these identity acronyms stand for?",
+        a: "• IAM — Identity and Access Management: System governing user identities and access rights (Keycloak).\n• OIDC — OpenID Connect: Modern identity layer on top of OAuth 2.0 using JSON/JWT tokens.\n• SAML — Security Assertion Markup Language: XML-based enterprise SSO federation standard.\n• SSO — Single Sign-On: One verified login across authorized apps.\n• LDAP — Lightweight Directory Access Protocol & IdP — Identity Provider (corporate login directory like Entra ID/Google).",
+        bn: "• IAM (Identity and Access Management): মানুষ ও পার্টনারদের পরিচয় ও অ্যাক্সেস পরিচালনার ব্যবস্থা (Keycloak)।\n• OIDC (OpenID Connect) ও SAML (Security Assertion Markup Language): কর্পোরেট ও পার্টনার কোম্পানিগুলোর মধ্যে নিরাপদ লগইন শেয়ার করার (Federation) আধুনিক ও এন্টারপ্রাইজ স্ট্যান্ডার্ড।\n• SSO (Single Sign-On), LDAP ও IdP (Identity Provider): একবার লগইনে সব অনুমোদিত অ্যাপ চালানো এবং কোম্পানির মূল ইউজার ডিরেক্টরি (যেমন Entra ID বা Google)।"
+      },
+      {
+        id: 26,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "AuthN, AuthZ & ACR — What do these shorthand terms mean?",
+        a: "• AuthN — Authentication: Verifying 'Who are you?' using cryptographic proofs (JWT, X.509-SVID, device cert).\n• AuthZ — Authorization: Deciding 'What are you allowed to do?' via OPA policies.\n• acr — Authentication Context Class Reference: A JWT claim proving how strongly a user authenticated (e.g., confirming MFA was completed).",
+        bn: "• AuthN (Authentication): কলার আসলে কে তা প্রমাণ করা (যেমন পাসপোর্ট বা ডিজিটাল পরিচয় যাচাই)।\n• AuthZ (Authorization): পরিচয় পাওয়ার পর সে কী কী কাজ করতে পারবে তার অনুমতি যাচাই।\n• acr (Authentication Context Class Reference): টোকেনের ভেতরের তথ্য, যা প্রমাণ করে ইউজার MFA সম্পন্ন করেই লগইন করেছে।"
+      },
+      {
+        id: 27,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "SPIFFE, SPIRE, SVID & SDS — What are their full forms?",
+        a: "• SPIFFE — Secure Production Identity Framework for Everyone: Open standard naming workloads via URI IDs (spiffe://trust-domain/workload).\n• SPIRE — SPIFFE Runtime Environment: Software that attests nodes/processes and issues identities automatically.\n• SVID — SPIFFE Verifiable Identity Document: Short-lived X.509 certificate proving workload identity.\n• SDS — Secret Discovery Service: Envoy API that receives rotating SVIDs from SPIRE without restarts.",
+        bn: "• SPIFFE: সফটওয়্যার ওয়ার্কলোডের পরিচয়ের আন্তর্জাতিক ওপেন স্ট্যান্ডার্ড।\n• SPIRE: যে সফটওয়্যার সার্ভার ও কন্টেইনারকে যাচাই (Attest) করে স্বয়ংক্রিয়ভাবে পরিচয়পত্র দেয়।\n• SVID: SPIRE থেকে পাওয়া ডিজিটাল সার্টিফিকেট (এখানে ৭২ ঘণ্টার X.509-SVID ব্যবহৃত হয়)।\n• SDS (Secret Discovery Service): এই API-এর মাধ্যমে Envoy রিস্টার্ট না করেই নতুন SVID পেয়ে যায়।"
+      },
+      {
+        id: 28,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "PKI, CA, RA (vaultcas), CSR & CRL — What do these certificate terms mean?",
+        a: "• PKI — Public Key Infrastructure: Complete framework creating, managing, and revoking digital certificates.\n• CA — Certificate Authority: Trusted issuer signing certificates (Offline Root CA + OpenBao Intermediate CAs).\n• RA — Registration Authority (vaultcas): Step-CA mode that validates enrollment requests and forwards them to OpenBao without holding CA keys.\n• CSR — Certificate Signing Request & CRL — Certificate Revocation List (list of revoked serials in crlfile).",
+        bn: "• PKI (Public Key Infrastructure): ডিজিটাল সার্টিফিকেট তৈরি ও পরিচালনার সম্পূর্ণ কাঠামো।\n• CA (Certificate Authority) ও RA (Registration Authority): OpenBao মূল CA হিসেবে গোপন চাবি ধরে রাখে এবং সার্টিফিকেটে স্বাক্ষর করে, আর Step-CA (RA) ডিভাইসের আবেদন যাচাই করে OpenBao-তে পাঠায়।\n• CSR ও CRL: সার্টিফিকেটের আবেদন (CSR) এবং বাতিল করা সার্টিফিকেটের তালিকা (CRL)।"
+      },
+      {
+        id: 29,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "TLS, mTLS, CN & ACME — What are their full forms?",
+        a: "• TLS — Transport Layer Security (TLS 1.3): Encrypts network data in transit.\n• mTLS — Mutual Transport Layer Security: Both client and server verify each other's certificates before communicating.\n• CN — Common Name: Identity field inside an X.509 certificate used by Mosquitto to lock each device to its own MQTT topic.\n• ACME — Automated Certificate Management Environment: Protocol automating certificate enrollment and renewal.",
+        bn: "• TLS (Transport Layer Security): ইন্টারনেটে পাঠানো ডেটা এনক্রিপ্ট করে নিরাপদ রাখার প্রযুক্তি।\n• mTLS (Mutual TLS): দুই পক্ষই একে অপরের সার্টিফিকেট যাচাই করে (একতরফা নয়, দ্বিমুখী নিরাপত্তা)।\n• CN (Common Name): সার্টিফিকেটের ভেতরে থাকা ডিভাইসের নাম, যা দেখে Mosquitto প্রতিটি ডিভাইসকে শুধু নিজের টপিকে আটকে রাখে।\n• ACME: স্বয়ংক্রিয়ভাবে সার্টিফিকেট নেওয়া ও রিনিউ করার প্রোটোকল।"
+      },
+      {
+        id: 30,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "OT, IT, PLC, HVAC, HMI & E-Stop — What do these industrial terms mean?",
+        a: "• OT — Operational Technology: Hardware/software directly monitoring or controlling physical factory equipment.\n• IT — Information Technology: Enterprise computing, cloud services, and business networks.\n• PLC — Programmable Logic Controller: Rugged industrial computer controlling machinery.\n• HVAC — Heating, Ventilation, and Air Conditioning.\n• HMI — Human-Machine Interface (local operator screen) & E-Stop — Emergency Stop (independent hardwired safety switch).",
+        bn: "• OT (Operational Technology) ও IT (Information Technology): ফ্যাক্টরির সরাসরি যন্ত্রপাতি ও সেন্সর হলো OT, আর অফিস/ক্লাউডের সার্ভার ও সফটওয়্যার হলো IT।\n• PLC: কারখানার মেশিন নিয়ন্ত্রণকারী মূল ইন্ডাস্ট্রিয়াল কন্ট্রোলার।\n• HVAC ও HMI: ফ্যাক্টরির এসি/ভেন্টিলেশন সিস্টেম এবং স্থানীয় অপারেটর স্ক্রিন।\n• E-Stop (Emergency Stop): জরুরি অবস্থায় মেশিন থামানোর হার্ডওয়্যার সেফটি সুইচ, যা সফটওয়্যার ছাড়াই স্বাধীনভাবে কাজ করে।"
+      },
+      {
+        id: 31,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "MQTT, MQTTS, ACL, QoS & dynsec — What are their full forms?",
+        a: "• MQTT — Message Queuing Telemetry Transport: Lightweight publish/subscribe protocol for IoT sensors.\n• MQTTS — MQTT over TLS (Secure, port 8883): Encrypted & authenticated MQTT.\n• ACL — Access Control List: Rules defining which MQTT topics a device CN can publish or subscribe to.\n• QoS — Quality of Service (QoS 1 = At-least-once guaranteed delivery).\n• dynsec — Dynamic Security: Mosquitto plugin allowing instant client revocation (disableClient).",
+        bn: "• MQTT ও MQTTS: সেন্সর থেকে ডেটা পাঠানোর হালকা প্রোটোকল; পোর্ট ৮৮৮৩-তে TLS নিরাপত্তা থাকলে তাকে MQTTS বলে।\n• ACL (Access Control List): কোন ডিভাইস কোন টপিকে ডেটা পাঠাতে পারবে তার কঠোর তালিকা।\n• QoS 1: ডেটা অন্তত একবার অবশ্যই পৌঁছাবে তার নিশ্চয়তা।\n• dynsec (Dynamic Security): Mosquitto-র প্লাগিন, যা দিয়ে হ্যাক হওয়া ডিভাইসের কানেকশন তাৎক্ষণিক কেটে দেওয়া যায়।"
+      },
+      {
+        id: 32,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "Modbus, OPC-UA & BACnet — What do these OT protocol names mean?",
+        a: "• Modbus — Modicon Bus: Classic serial/TCP industrial protocol used by legacy PLCs and meters (lacks built-in TLS).\n• OPC-UA — Open Platform Communications Unified Architecture: Modern industrial interoperability protocol.\n• BACnet — Building Automation and Control Networks: Protocol commonly used in HVAC and smart building controls.",
+        bn: "• Modbus: পুরোনো ইন্ডাস্ট্রিয়াল PLC ও মিটারের বহুল ব্যবহৃত প্রোটোকল, যাতে বিল্ট-ইন এনক্রিপশন থাকে না।\n• OPC-UA: আধুনিক ইন্ডাস্ট্রিয়াল মেশিনগুলোর মধ্যে ডেটা আদান-প্রদানের নিরাপদ ও সমন্বিত মানদণ্ড।\n• BACnet: বিল্ডিং অটোমেশন ও HVAC কন্ট্রোলের প্রোটোকল। পুরোনো এসব ডিভাইসকে অ্যাডাপ্টারের মাধ্যমে assurance=low হিসেবে আলাদা VLAN-এ রাখা হয়।"
+      },
+      {
+        id: 33,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "WAL, AES-256, TPM, LUKS & KMS — What do these storage and encryption terms stand for?",
+        a: "• WAL — Write-Ahead Log: Durable local queue (inside AES-256 encrypted SQLCipher) buffering 24h+ telemetry during outages.\n• AES-256 — Advanced Encryption Standard (256-bit): Strong symmetric encryption.\n• TPM — Trusted Platform Module (TPM 2.0): Hardware security chip binding disk keys and signing audit checkpoints.\n• LUKS — Linux Unified Key Setup (full-disk encryption) & KMS — Key Management Service (cloud key auto-unseal).",
+        bn: "• WAL (Write-Ahead Log): ইন্টারনেট না থাকলে ২৪ ঘণ্টার বেশি ডেটা নিরাপদে জমিয়ে রাখার AES-256 এনক্রিপ্টেড লোকাল বাফার।\n• TPM 2.0 (Trusted Platform Module): মাদারবোর্ডের হার্ডওয়্যার সিকিউরিটি চিপ, যা ডিস্কের চাবি লক রাখে ও অডিট লগ সাইন করে।\n• LUKS ও KMS: লিনাক্সের ফুল-ডিস্ক এনক্রিপশন এবং ক্লাউডে OpenBao স্বয়ংক্রিয়ভাবে আনসিল করার কী সার্ভিস।"
+      },
+      {
+        id: 34,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "WAN, VLAN, NAT, VPN, UDP & L3 — What do these networking acronyms mean?",
+        a: "• WAN — Wide Area Network: Long-distance internet link connecting Delft and Gazipur.\n• VLAN — Virtual Local Area Network: Isolated logical network segment keeping OT sensors separated.\n• NAT — Network Address Translation & VPN — Virtual Private Network.\n• UDP — User Datagram Protocol: Fast transport used by WireGuard on UDP port 51820.\n• L3 — Layer 3 (Network Layer): IP routing layer encrypted by WireGuard.",
+        bn: "• WAN: ডেল্ফট ও গাজীপুরের মতো দুই দূরের অফিসকে যুক্ত করা ইন্টারনেট লিংক।\n• VLAN: একই নেটওয়ার্ককে ভার্চুয়ালি ভাগ করে OT ডিভাইসগুলোকে আলাদা ও নিরাপদ রাখা।\n• NAT ও VPN: প্রাইভেট আইপি ট্রান্সলেশন ও এনক্রিপ্টেড নেটওয়ার্ক টানেল।\n• UDP (:51820) ও L3 (Layer 3): WireGuard টানেলের দ্রুত ট্রান্সপোর্ট প্রোটোকল ও আইপি রাউটিং লেয়ার।"
+      },
+      {
+        id: 35,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "API, gRPC, HTTP 403, UUID & JSON — What are their full forms?",
+        a: "• API — Application Programming Interface: Structured interface for software communication.\n• gRPC — Google Remote Procedure Call: High-speed binary protocol used between Envoy and OPA.\n• HTTP 403 — Hypertext Transfer Protocol 403 (Forbidden): Status returned whenever OPA/Envoy blocks unauthorized or blacklisted requests.\n• UUID — Universally Unique Identifier (msg_uuid for deduplication) & JSON — JavaScript Object Notation.",
+        bn: "• API: দুটি সফটওয়্যারের মধ্যে যোগাযোগের মাধ্যম।\n• gRPC: Envoy ও OPA-র মধ্যে মাইক্রোসেকেন্ডে যোগাযোগের দ্রুতগতির প্রোটোকল।\n• HTTP 403 (Forbidden): অনুমতি না থাকলে বা টোকেন ব্ল্যাকলিস্টেড হলে সিস্টেম সাথে সাথে যে ব্লক কোড ফেরত দেয়।\n• UUID ও JSON: প্রতিটি মেসেজকে ইউনিকভাবে চিনে ডুপ্লিকেট ঠেকানোর আইডি (msg_uuid) ও ডেটা ফরম্যাট।"
+      },
+      {
+        id: 36,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "SIEM, HIDS, FIM, CVE, IR, RCE & SHA-256 — What do these security operations terms stand for?",
+        a: "• SIEM — Security Information and Event Management (Wazuh + OpenSearch).\n• HIDS — Host-based Intrusion Detection System & FIM — File Integrity Monitoring (detects tampered files).\n• CVE — Common Vulnerabilities and Exposures (known security flaws).\n• IR — Incident Response, RCE — Remote Code Execution & TSDB — Time-Series Database (Prometheus).\n• SHA-256 — Secure Hash Algorithm 256-bit (creates tamper-evident audit hash chains).",
+        bn: "• SIEM (Wazuh + OpenSearch): সব লগ সংগ্রহ করে নিরাপত্তা ঝুঁকি ও আক্রমণ শনাক্ত করার কেন্দ্রীয় ব্যবস্থা।\n• HIDS ও FIM: সার্ভারে কোনো অননুমোদিত অনুপ্রবেশ বা সিস্টেম ফাইল পরিবর্তনের চেষ্টা হলে সাথে সাথে অ্যালার্ট দেওয়া।\n• CVE, IR ও RCE: পরিচিত সফটওয়্যার দুর্বলতা, ইনসিডেন্ট রেসপন্স ধাপ এবং রিমোট কোড এক্সিকিউশন ঝুঁকি।\n• SHA-256: অডিট লগকে হ্যাশ-চেইন করে টেম্পার-এভিডেন্ট রাখার অ্যালগরিদম।"
+      },
+      {
+        id: 37,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "TTL, NTP, RTC, SIGHUP & ACK — What are their full forms and operational roles?",
+        a: "• TTL — Time To Live: Lifespan of a certificate or policy bundle (e.g., 15m JWT, 72h SVID, 48h OPA bundle).\n• NTP — Network Time Protocol: Authenticated clock synchronization on reconnect.\n• RTC — Real-Time Clock: Battery-backed hardware clock detecting offline clock tampering.\n• SIGHUP — Signal Hangup: Linux reload signal (not blindly assumed sufficient for Mosquitto CRL refresh).\n• ACK — Acknowledgment: Cloud Ingestion batch confirmation before SQLCipher marks rows sent.",
+        bn: "• TTL (Time To Live): একটি সার্টিফিকেট বা টোকেন কতক্ষণ বৈধ থাকবে তার সময়সীমা।\n• NTP ও RTC: ইন্টারনেট ফিরলে সঠিক সময় সিঙ্ক (NTP) এবং অফলাইনে হার্ডওয়্যার ঘড়ি পেছানোর চেষ্টা ধরা (RTC)।\n• SIGHUP: প্রসেস রিলোড সিগন্যাল (তবে CRL আপডেটে ভরসা না করে নিয়ন্ত্রিত রিস্টার্ট ফলব্যাক রাখা হয়)।\n• ACK: ক্লাউডে ডেটা সঠিকভাবে পৌঁছানোর পর পাওয়া নিশ্চিতকরণ বার্তা।"
+      },
+      {
+        id: 38,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "PoC, IaC, TF, CI, SOP & SBOM (SPDX / CycloneDX) — What do these delivery acronyms mean?",
+        a: "• PoC — Proof of Concept (PoC Dep = unverified integration dependency tested in Weeks 3 & 7).\n• IaC — Infrastructure as Code & TF — Terraform (plus Helm / Docker Compose / systemd).\n• CI — Continuous Integration & SOP — Standard Operating Procedure (outage/IR runbooks).\n• SBOM — Software Bill of Materials (CycloneDX / SPDX): Automated dependency inventory checking LGPL-2.1+ libraries like libmodbus.",
+        bn: "• PoC (Proof of Concept): মূল প্রোডাকশনে যাওয়ার আগে ছোট পরিসরে পরীক্ষা করে ডিজাইন প্রমাণ করা।\n• IaC ও TF (Terraform): কোডের মাধ্যমে স্বয়ংক্রিয়ভাবে সার্ভার ও নেটওয়ার্ক সেটআপ করা।\n• CI ও SOP: অটোমেটেড কোড টেস্ট এবং জরুরি অবস্থায় অপারেটরদের কাজের লিখিত নির্দেশিকা।\n• SBOM (CycloneDX / SPDX): সফটওয়্যারের ভেতরের সব থার্ড-পার্টি লাইব্রেরি ও লাইসেন্স যাচাইয়ের তালিকা।"
+      },
+      {
+        id: 39,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "GDPR, NIS2, IEC 62443, CNCF, LF, OSS & B.V. — What do these governance & standards terms mean?",
+        a: "• GDPR — General Data Protection Regulation: EU personal data privacy law.\n• NIS2 — Network and Information Security Directive 2: EU critical-infrastructure cybersecurity directive.\n• IEC 62443 — International Electrotechnical Commission 62443: Global OT/industrial cybersecurity standard.\n• CNCF — Cloud Native Computing Foundation, LF — Linux Foundation & OSS — Open Source Software.\n• B.V. — Besloten Vennootschap: Dutch private limited company structure (SmartAvatar B.V.).",
+        bn: "• GDPR ও NIS2: ইউরোপীয় ইউনিয়নের ডেটা সুরক্ষা ও গুরুত্বপূর্ণ অবকাঠামোর সাইবার নিরাপত্তা আইন।\n• IEC 62443: ইন্ডাস্ট্রিয়াল কন্ট্রোল সিস্টেম ও ফ্যাক্টরি নিরাপত্তার আন্তর্জাতিক মানদণ্ড।\n• CNCF, LF ও OSS: ওপেন-সোর্স প্রজেক্টগুলো পরিচালনাকারী আন্তর্জাতিক ফাউন্ডেশন ও ওপেন-সোর্স সফটওয়্যার।\n• B.V.: নেদারল্যান্ডসের প্রাইভেট লিমিটেড কোম্পানির আইনি ধরন।"
+      },
+      {
+        id: 40,
+        category: "Acronyms & Full Forms",
+        difficulty: "Full Form",
+        q: "Apache-2.0, MPL-2.0, GPL-2.0, AGPL-3.0, EDL-1.0, LGPL-2.1+, BSL-1.1 & SSPL — What are all these license full forms?",
+        a: "• Permissive / Safe Commercial: Apache-2.0 (Apache License 2.0), EDL-1.0 (Eclipse Distribution License 1.0, BSD-3 equivalent), BSD-3/2 (Berkeley Software Distribution), MIT, ISC.\n• Copyleft (Managed): MPL-2.0 (Mozilla Public License 2.0 — file-level), EPL-2.0 (Eclipse Public License 2.0), GPL-2.0 (GNU General Public License v2.0), LGPL-2.1+ (GNU Lesser GPL), AGPL-3.0 (GNU Affero GPL — internal unmodified use only).\n• Rejected Traps: BSL-1.1 (Business Source License 1.1) & SSPL (Server Side Public License).",
+        bn: "• নিরাপদ ও কমার্শিয়াল-ফ্রেন্ডলি (Apache-2.0, EDL-1.0, BSD, MIT): কপিরাইট নোটিশ রেখে নিশ্চিন্তে বাণিজ্যিকভাবে ব্যবহারযোগ্য।\n• নিয়ন্ত্রিত কপিলেফট (MPL-2.0, GPL-2.0, LGPL-2.1+, AGPL-3.0): সোর্স কোড বদলালে বা ডিস্ট্রিবিউট করলে নিয়ম প্রযোজ্য—তাই Grafana ও Wazuh-এর AGPL-3.0 অংশ কেবল আনমডিফায়েডভাবে ইন্টারনাল টিমের জন্য রাখা হয়।\n• বর্জিত লাইসেন্স (BSL-1.1 ও SSPL): বাণিজ্যিক ভেন্ডর-লক এড়াতে Vault, Consul, EMQX ও ELK বাদ দেওয়া হয়েছে।"
       }
     ];
 
@@ -777,7 +940,8 @@
       "Identity & Workload",
       "Policy & Secrets",
       "Network & OT Edge",
-      "Scenario & Leadership"
+      "Scenario & Leadership",
+      "Acronyms & Full Forms"
     ];
 
     const STORAGE_KEY = "smartavatar_prep_mastered_v1";
