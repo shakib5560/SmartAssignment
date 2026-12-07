@@ -1551,9 +1551,43 @@ body {
   opacity: 0.84;
 }
 
+.s07-roles-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.s07-role-chip {
+  background: #ffffff;
+  border: 1px solid #d4dbe2;
+  border-left: 3px solid #547a96;
+  border-radius: 5px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9px;
+  line-height: 1.15;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.s07-role-chip--warn { border-left-color: #b58119; }
+.s07-role-chip--green { border-left-color: #2c7a5b; }
+.s07-role-chip--dark { border-left-color: #1e293b; }
+
+.s07-role-chip code {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
 .s07-mid-stage {
   position: relative;
-  height: 272px;
+  height: 242px;
   width: 100%;
   flex: 1 1 auto;
   min-height: 0;
@@ -1575,11 +1609,11 @@ body {
 }
 
 .s07-mid-img {
-  width: 1120px;
+  width: 1030px;
   max-width: none;
   height: auto;
   display: block;
-  margin-top: 8px;
+  margin-top: 2px;
   pointer-events: none;
 }
 
