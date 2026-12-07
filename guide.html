@@ -1545,21 +1545,28 @@
           .map((r) => `<span class="req-pill">✓ ${escapeHtml(r)}</span>`)
           .join('');
 
+        // Keep the spoken guide focused: one clear point per section is easier
+        // to deliver than the full background notes stored for each slide.
+        const makeNatural = (html) => html
+          .replace(/\bYou know,\s*/gi, '')
+          .replace(/\bTo be honest,\s*/gi, '')
+          .replace(/\bActually,\s*/gi, '')
+          .replace(/\bLook at\s+/gi, 'Here, ');
         const sectionsHtml = s.sections.map((sec) => `
           <div class="speech-subcard">
             <h3 class="subcard-head">▶ ${sec.heading_html || escapeHtml(sec.heading)}</h3>
-            ${sec.paras_html.map((p) => `<p class="subcard-text">${p}</p>`).join('')}
+            ${sec.paras_html.slice(0, 1).map((p) => `<p class="subcard-text">${makeNatural(p)}</p>`).join('')}
             <p class="bn-meaning"><strong>সহজ বাংলা অর্থ:</strong> ${escapeHtml(sec.bn)}</p>
           </div>
         `).join('');
 
         const transTitle = s.is_closing ? '▶ Briefing Complete:' : '▶ Transition to Next Slide:';
         scriptContainer.innerHTML = `
-          <p class="spoken-intro">${s.intro_html}</p>
+          <p class="spoken-intro">${makeNatural(s.intro_html)}</p>
           ${sectionsHtml}
           <div class="transition-card">
             <div class="transition-kicker">${transTitle}</div>
-            <p class="transition-line">${s.transition_html}</p>
+            <p class="transition-line">${makeNatural(s.transition_html)}</p>
           </div>
         `;
 
