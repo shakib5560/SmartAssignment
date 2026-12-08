@@ -2435,3 +2435,62 @@ body {
   align-items: center;
   justify-content: center;
 }
+
+/* ==========================================================================
+   Client Story Framing: Question Subtitle Badge + Problem / Solution / Value
+   ========================================================================== */
+.q-tag-inline {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  background: var(--accent-blue-soft);
+  border: 1px solid var(--accent-blue-border);
+  padding: 1px 6px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.psv-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.psv-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: 2px;
+  padding: 5px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+}
+
+.psv-card--problem { border-left-color: var(--semantic-red); }
+.psv-card--solution { border-left-color: var(--accent-blue); }
+.psv-card--value { border-left-color: var(--semantic-green); }
+
+.psv-label {
+  font-family: var(--font-mono);
+  font-size: 8.2px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.psv-card--problem .psv-label { color: var(--semantic-red); }
+.psv-card--solution .psv-label { color: var(--accent-blue); }
+.psv-card--value .psv-label { color: var(--semantic-green); }
+
+.psv-text {
+  font-size: 9.4px;
+  line-height: 1.28;
+  color: var(--ink-secondary);
+}
