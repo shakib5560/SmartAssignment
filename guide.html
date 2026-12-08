@@ -29,6 +29,11 @@
       --green-50: #ecfdf5;
       --green-border: #a7f3d0;
 
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+      --red-50: #fef2f2;
+      --red-border: #fecaca;
+
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
 
@@ -56,6 +61,9 @@
 
       --green-50: rgba(5, 150, 105, 0.16);
       --green-border: rgba(52, 211, 153, 0.3);
+
+      --red-50: rgba(220, 38, 38, 0.14);
+      --red-border: rgba(248, 113, 113, 0.35);
 
       --border: #1f2937;
       --border-strong: #334155;
@@ -657,6 +665,81 @@
       display: none;
     }
 
+    /* Red-Marked Main Points Box (Quick Explain Fallback) */
+    .red-points-box {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: var(--red-50);
+      border: 1px solid var(--red-border);
+      border-left: 5px solid var(--red-600);
+      max-width: 68ch;
+    }
+
+    .red-points-title {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--red-700);
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .red-points-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red-600);
+      flex-shrink: 0;
+    }
+
+    body.is-dark .red-points-title {
+      color: #fca5a5;
+    }
+
+    .red-points-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .red-points-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: calc(var(--script-size) - 1.5px);
+      line-height: 1.65;
+      color: var(--ink-primary);
+    }
+
+    .red-points-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--red-600);
+      font-weight: 800;
+    }
+
+    body.is-dark .red-points-list li::before {
+      color: #f87171;
+    }
+
+    .red-points-list strong {
+      color: var(--red-700);
+      font-weight: 700;
+    }
+
+    body.is-dark .red-points-list strong {
+      color: #fca5a5;
+    }
+
     /* Bottom Slide Footer Navigation (Desktop) */
     .card-footer-nav {
       padding-top: 16px;
@@ -1089,6 +1172,12 @@
       "The center diagram and bottom cards show the solution. We add identity <span class=\"pron\">(আইডেন্টিটি)</span> and role checks around existing factory machines, so nothing needs to be replaced. Gazipur, Bangladesh also keeps running safely on a local Linux gateway even during a 24-hour internet cut.",
       "The business value is clear: zero downtime, separate access for every partner, and no vendor <span class=\"pron\">(ভেন্ডর)</span> lock-in."
     ],
+    "key_points": [
+      "<strong>Problem:</strong> One shared password or one internet drop can stop a whole factory.",
+      "<strong>Goal:</strong> Connect Delft (Netherlands), Gazipur (Bangladesh), external partners, and factory floors using Zero-Trust security without halting production.",
+      "<strong>Solution:</strong> Wrap continuous identity and role checks around existing Internet of Things (IoT) and Operational Technology (OT) machines—no hardware replacement needed.",
+      "<strong>Business Value:</strong> Zero downtime during a 24-hour internet outage, isolated partner access, and zero vendor lock-in."
+    ],
     "start_sec": 0,
     "end_sec": 95
   },
@@ -1106,6 +1195,12 @@
       "Delft, Netherlands works as the Central Control Plane. It manages logins, security certificates <span class=\"pron\">(সার্টিফিকেটস)</span>, access rules, partner portals, and the Digital Twin brain.",
       "Gazipur, Bangladesh runs the local Linux environment right next to factory sensors, PLCs <span class=\"full-form\">(Programmable Logic Controllers)</span>, and HVAC <span class=\"full-form\">(Heating, Ventilation, and Air Conditioning)</span> units. Between both sites, WireGuard <span class=\"pron\">(ওয়্যারগার্ড)</span> and mTLS <span class=\"full-form\">(Mutual Transport Layer Security)</span> build a secure, encrypted <span class=\"pron\">(এনক্রিপ্টেড)</span> tunnel.",
       "This split makes scaling <span class=\"pron\">(স্কেলিং)</span> easy. Whenever a new factory or partner joins, Delft already holds the main rules, and the Gazipur gateway setup can be copied to the new site in days."
+    ],
+    "key_points": [
+      "<strong>Problem:</strong> Cloud-only control fails when internet drops, while disconnected local boxes create security gaps.",
+      "<strong>Delft, Netherlands (Central Control Plane):</strong> Manages central logins, digital certificates, security rules, partner portals, and the Digital Twin brain.",
+      "<strong>Gazipur, Bangladesh (Edge Local Environment):</strong> Runs on Linux right beside sensors, Programmable Logic Controllers (PLCs), and Heating, Ventilation, and Air Conditioning (HVAC) units.",
+      "<strong>Encrypted Bridge &amp; Scale:</strong> WireGuard and Mutual Transport Layer Security (mTLS) link both sites safely, so new factories copy the same blueprint in days."
     ],
     "start_sec": 95,
     "end_sec": 190
@@ -1125,6 +1220,12 @@
       "In Layer 2, OPA <span class=\"full-form\">(Open Policy Agent)</span> and Envoy <span class=\"pron\">(এনভয়)</span> check every incoming request before it reaches any app. In Layer 3, the Digital Twin Core updates safely while Wazuh <span class=\"pron\">(ওয়াজু)</span>, OpenSearch, and Grafana monitor system health and security logs.",
       "The business value is central control. If you update one rule or block one user in Delft, the whole ecosystem <span class=\"pron\">(ইকোসিস্টেম)</span> stays protected <span class=\"pron\">(প্রোটেক্টেড)</span>."
     ],
+    "key_points": [
+      "<strong>Problem:</strong> Separate password lists and static keys across apps leave security holes when a contractor leaves.",
+      "<strong>Layer 1 (Identity &amp; Key Custody):</strong> Keycloak Identity and Access Management (IAM) checks users with Multi-Factor Authentication (MFA) and 15-minute JSON Web Token (JWT) passes; SPIFFE Runtime Environment (SPIRE) verifies services; OpenBao and Step Certificate Authority (Step-CA) guard private keys.",
+      "<strong>Layer 2 (Policy &amp; Gateway):</strong> Open Policy Agent (OPA) and Envoy check every incoming request before it reaches any app.",
+      "<strong>Layer 3 (Core &amp; Audit):</strong> Updates the Digital Twin Core safely while Wazuh, OpenSearch, and Grafana monitor logs from one central control point."
+    ],
     "start_sec": 190,
     "end_sec": 290
   },
@@ -1142,6 +1243,12 @@
       "Look at the right side of the slide. Without internet, local sensor reading, data buffering, and approved local loops keep running for 24 hours or more. Meanwhile, new user logins, partner APIs <span class=\"full-form\">(Application Programming Interfaces)</span>, and new key requests wait until Delft reconnects.",
       "Look at the yellow box for older OT <span class=\"full-form\">(Operational Technology)</span> gear. Legacy <span class=\"pron\">(লেগাসি)</span> machines connect only through a read-only adapter. They never touch the internet and cannot be controlled remotely.",
       "When internet returns, all saved local data syncs <span class=\"pron\">(সিংক্রোনাইজ)</span> automatically <span class=\"pron\">(অটোমেটিক্যালি)</span>. That gives steady factory uptime without replacing old hardware."
+    ],
+    "key_points": [
+      "<strong>Problem:</strong> Older factory machines have no encryption and cannot go straight online safely.",
+      "<strong>Gazipur Linux Gateway:</strong> Keeps signed Open Policy Agent (OPA) rules, the Mosquitto local broker, an encrypted 24-hour data buffer, and locked disk storage on site.",
+      "<strong>24-Hour Offline vs. Cloud:</strong> Local sensor collection and approved loops keep running offline; new user logins, partner Application Programming Interfaces (APIs), and new keys wait for Delft.",
+      "<strong>Legacy Machines &amp; Sync:</strong> Older Operational Technology (OT) machines use an isolated read-only adapter, and saved data syncs automatically when internet returns."
     ],
     "start_sec": 290,
     "end_sec": 395
@@ -1161,6 +1268,12 @@
       "Along the bottom, the lifecycle <span class=\"pron\">(লাইফসাইকেল)</span> runs in five steps: onboard cleanly, issue short-lived IDs, check identity and permission, renew automatically with zero downtime, and review access regularly.",
       "If an account or device goes missing, Step 5 kills active sessions and updates the blocklist across Delft and Gazipur right away. That means no shared passwords, smooth auto-renewal, and instant offboarding <span class=\"pron\">(অফবোর্ডিং)</span>."
     ],
+    "key_points": [
+      "<strong>Problem:</strong> Shared passwords or permanent keys often stay valid long after workers leave or devices are replaced.",
+      "<strong>Dedicated Identities:</strong> Keycloak Identity and Access Management (IAM) gives 15-minute JSON Web Token (JWT) passes to staff and partners; SPIFFE Runtime Environment (SPIRE) verifies apps and gateways; OpenBao and Step Certificate Authority (Step-CA) issue device certificates.",
+      "<strong>5-Step Lifecycle:</strong> Onboard cleanly, issue short-lived digital identities, check who you are and what you may do, rotate silently without downtime, and review regularly.",
+      "<strong>Instant Revocation:</strong> Step 5 kills active sessions and updates blocklists across Delft and Gazipur immediately."
+    ],
     "start_sec": 395,
     "end_sec": 490
   },
@@ -1178,6 +1291,12 @@
       "Gate 1 is Authentication <span class=\"pron\">(অথেনটিকেশন)</span>. Keycloak JWT <span class=\"full-form\">(JSON Web Token)</span> passes and device certificates prove who is calling.",
       "Gate 2 is Authorization <span class=\"pron\">(অথোরাইজেশন)</span>. OPA <span class=\"full-form\">(Open Policy Agent)</span> checks your role, company, factory site, and rule freshness to decide what you may do. Gate 3 enforces <span class=\"pron\">(এনফোর্সেস)</span> that decision at Envoy <span class=\"pron\">(এনভয়)</span> and the local broker, blocking anything not explicitly allowed.",
       "Even a signed-in user or partner is blocked outside their own area, keeping SmartAvatar’s clients safe from cross-system leaks."
+    ],
+    "key_points": [
+      "<strong>Problem:</strong> In a classic Virtual Private Network (VPN), entering the network trusts you everywhere—one stolen login risks a full factory breach.",
+      "<strong>Tunnel ≠ Permission:</strong> Being inside the WireGuard tunnel gives zero application permission by itself.",
+      "<strong>Gate 1 — Authentication (Who are you?):</strong> Keycloak JSON Web Token (JWT) passes and device certificates prove caller identity.",
+      "<strong>Gate 2 &amp; 3 — Authorization &amp; Enforcement (What can you do?):</strong> Open Policy Agent (OPA) checks role, company, site, and rule freshness, while Envoy and the local broker enforce fail-closed blocking by default."
     ],
     "start_sec": 490,
     "end_sec": 590
@@ -1197,6 +1316,12 @@
       "OPA <span class=\"full-form\">(Open Policy Agent)</span> also checks context <span class=\"pron\">(কনটেক্সট)</span>, like which company you belong to and whether the site is online. When online, remote engineering and partner portals work normally. During a 24-hour offline cut, only safe local data collection runs, and all remote or partner traffic stays blocked.",
       "This guarantees strict company isolation alongside reliable local operations in Gazipur, Bangladesh."
     ],
+    "key_points": [
+      "<strong>Problem:</strong> Broad admin rights risk letting one partner view another company's factory or leaving remote commands exposed offline.",
+      "<strong>Least-Privilege Roles:</strong> Role-Based Access Control (RBAC) separates Security Admins with Multi-Factor Authentication (MFA), Twin Engineers, Site Operators, External Partners (read-only to their own company), and factory services.",
+      "<strong>Context Checks:</strong> Open Policy Agent (OPA) checks Attribute-Based Access Control (ABAC) context such as company tenant identity and connectivity mode.",
+      "<strong>Online vs. 24-Hour Offline:</strong> Online mode serves remote engineering and partner portals; offline mode allows only safe local data collection and blocks all remote or partner traffic."
+    ],
     "start_sec": 590,
     "end_sec": 690
   },
@@ -1214,6 +1339,12 @@
       "First, traffic travels over an encrypted web link or the site tunnel. Second, Keycloak checks the user’s JWT <span class=\"full-form\">(JSON Web Token)</span> login while SPIRE checks service connections with mTLS <span class=\"full-form\">(Mutual Transport Layer Security)</span>.",
       "Third, OPA <span class=\"full-form\">(Open Policy Agent)</span> checks their role and company ID, so Partner A can never see Partner B’s factory. Fourth, Envoy <span class=\"pron\">(এনভয়)</span> blocks anything outside those rules before it reaches Digital Twin APIs <span class=\"full-form\">(Application Programming Interfaces)</span>. Fifth, every allow or block decision is logged.",
       "Adding a new partner takes only minutes from Delft, with zero risk of cross-company data leaks."
+    ],
+    "key_points": [
+      "<strong>Problem:</strong> Fragile custom Virtual Private Networks (VPNs) and scattered app checks cause partner failures and cross-company leaks.",
+      "<strong>Steps 1 &amp; 2 (Transport &amp; Identity):</strong> Traffic moves over encrypted links; Keycloak Identity and Access Management (IAM) checks JSON Web Token (JWT) logins while SPIFFE Runtime Environment (SPIRE) verifies services with Mutual Transport Layer Security (mTLS).",
+      "<strong>Step 3 (Tenant Isolation):</strong> Open Policy Agent (OPA) checks role and company attributes so Partner A never sees Partner B's factory.",
+      "<strong>Steps 4 &amp; 5 (Enforce &amp; Log):</strong> Envoy blocks unauthorized calls before Digital Twin Application Programming Interfaces (APIs), and every allow or block decision is logged."
     ],
     "start_sec": 690,
     "end_sec": 795
@@ -1233,6 +1364,12 @@
       "Now look at the yellow bar at the bottom for machine commands. Any remote action requires live internet, MFA <span class=\"full-form\">(Multi-Factor Authentication)</span> approval, and gateway safety checks. Hardwired Emergency Stops always work outside software.",
       "This gives SmartAvatar accurate Digital Twin data along with unbreakable physical safety."
     ],
+    "key_points": [
+      "<strong>Problem:</strong> Outages risk losing sensor data, scrambling event order on reconnect, or letting software bugs push unsafe commands.",
+      "<strong>Upward Telemetry:</strong> Sensors and Programmable Logic Controllers (PLCs) feed the Linux gateway and Mosquitto broker; an Edge Forwarder buffers encrypted data for 24+ hours, prioritizing safety alerts.",
+      "<strong>Clean Reconnect Sync:</strong> When WireGuard reconnects, safety alerts drain first in order and Delft confirms batches so nothing duplicates or disappears.",
+      "<strong>Downward Command Safety:</strong> Remote actions require live internet, Multi-Factor Authentication (MFA) approval, and bounds checks, while hardwired Emergency Stops work outside software."
+    ],
     "start_sec": 795,
     "end_sec": 895
   },
@@ -1251,6 +1388,12 @@
       "When Delft reconnects in Steps 5 and 6, clocks sync, fresh rules load, clean keys are issued, and all saved data drains automatically.",
       "This gives full 24-hour offline resilience <span class=\"pron\">(রেজিলিয়েন্স)</span> plus instant threat containment <span class=\"pron\">(কনটেইনমেন্ট)</span> even without internet."
     ],
+    "key_points": [
+      "<strong>Problem:</strong> An outage could halt production, or a stolen device key could stay active while waiting for cloud reconnection.",
+      "<strong>Offline Matrix (Gazipur):</strong> Local sensor collection, encrypted disk buffering, local hardware-key checks, and approved local loops keep running; partner Application Programming Interfaces (APIs), remote admin, and remote Programmable Logic Controller (PLC) commands stay blocked.",
+      "<strong>Offline Containment (Steps 1–4):</strong> For a stolen key, site operators kill its live Mosquitto broker session, add it to the local blocklist, and confirm zero active links.",
+      "<strong>Reconnect Recovery (Steps 5–6):</strong> When Delft reconnects, clocks sync, fresh rules load, clean keys reissue, and saved data drains automatically."
+    ],
     "start_sec": 895,
     "end_sec": 1010
   },
@@ -1267,6 +1410,12 @@
       "The table on the right matches each industrial risk to a clear defense. Hardware MFA <span class=\"full-form\">(Multi-Factor Authentication)</span> and 15-minute passes protect admin accounts. Locked Linux disk storage protects edge gateways, and off-site audit checkpoints alert Delft if any local log is missing.",
       "The five-step Incident Response bar below shows how recovery works: Detect issues with Wazuh <span class=\"pron\">(ওয়াজু)</span> and Prometheus, Isolate bad sessions fast, Investigate using tamper-evident logs, Recover with fresh IDs, and Reconcile systems.",
       "Throughout any cyber incident, physical safety interlocks <span class=\"pron\">(ইন্টারলকস)</span> keep protecting workers independently of software."
+    ],
+    "key_points": [
+      "<strong>Problem:</strong> In flat networks, one stolen key or tampered gateway log spreads quietly across the entire factory.",
+      "<strong>Layered Prevention:</strong> Hardware Multi-Factor Authentication (MFA) and 15-minute passes protect admins; locked Linux disk encryption protects edge gateways; off-site audit checkpoints alert Delft if local logs go missing.",
+      "<strong>5-Step Incident Response:</strong> Detect anomalies via Wazuh and Prometheus, Isolate bad sessions fast, Investigate tamper-evident logs, Recover with fresh digital identities, and Reconcile systems.",
+      "<strong>Physical Safety:</strong> Independent physical safety interlocks keep protecting workers outside software."
     ],
     "start_sec": 1010,
     "end_sec": 1110
@@ -1285,6 +1434,12 @@
       "Keeping license notice files clean and running internal dashboards without modifying their source code avoids legal surprises.",
       "The business value is full platform ownership, steady costs, and zero per-user license fees as SmartAvatar adds new factories and partners."
     ],
+    "key_points": [
+      "<strong>Problem:</strong> Many commercial tools start free and later lock growth behind costly Business Source License 1.1 (BSL-1.1) or Server Side Public License (SSPL) fees.",
+      "<strong>12 Verified Open-Source Tools:</strong> Keycloak Identity and Access Management (IAM), SPIFFE Runtime Environment (SPIRE), Open Policy Agent (OPA), Envoy, OpenBao, Mosquitto, and monitoring tools were verified against 2026 licenses.",
+      "<strong>Legal Safety:</strong> Keeping notice files clean and running internal dashboards unmodified avoids copyleft surprises.",
+      "<strong>Business Value:</strong> Full platform ownership, predictable costs, and zero per-user license fees as SmartAvatar grows."
+    ],
     "start_sec": 1110,
     "end_sec": 1210
   },
@@ -1301,6 +1456,12 @@
       "At the top left is a small PoC <span class=\"full-form\">(Proof of Concept)</span> pilot lab linking a simulated Delft cloud with the Gazipur edge lab. It produces four concrete deliverables: signed rule bundles, service configs, repeatable setup scripts, and emergency runbooks <span class=\"pron\">(রানবুকস)</span>.",
       "At the bottom, eleven clear pass-or-fail tests check every claim before launch: zero partner data leaks, instant kill on stolen keys, zero lost data during a 24-hour outage, smooth key renewal, and strict PLC <span class=\"full-form\">(Programmable Logic Controller)</span> safety limits.",
       "Every test is honestly marked as a proposed target to confirm before go-live."
+    ],
+    "key_points": [
+      "<strong>Problem:</strong> Big-bang launches interrupt factory work and hide integration bugs.",
+      "<strong>12-Week Phased Rollout:</strong> Six low-risk, two-week phases starting with a Proof of Concept (PoC) pilot lab linking simulated Delft cloud control with the Gazipur edge lab.",
+      "<strong>4 Concrete Deliverables:</strong> Signed rule bundles, service configurations, repeatable setup scripts, and emergency runbooks.",
+      "<strong>11 Pass/Fail Validation Tests:</strong> Verify zero partner leaks, instant kill on stolen keys, zero lost data in 24-hour outages, smooth key rollover, and strict Programmable Logic Controller (PLC) safety before go-live."
     ],
     "start_sec": 1210,
     "end_sec": 1315
@@ -1319,6 +1480,12 @@
       "On the right, every AI suggestion was verified <span class=\"pron\">(ভেরিফাইড)</span> against official tool docs <span class=\"pron\">(ডকুমেন্টেশন)</span>. That caught licensing traps, adjusted gateway timeouts for 24-hour outages, added offline rule expiry, and proved instant session cut-off.",
       "The business value is clear, honest delivery with no hidden surprises."
     ],
+    "key_points": [
+      "<strong>Problem:</strong> Guessing factory details or copying unverified Artificial Intelligence (AI) output causes expensive rework later.",
+      "<strong>Discovery Checklist (Weeks 1–3):</strong> Confirm cloud hosting, corporate login providers, legacy machine protocols, General Data Protection Regulation (GDPR) boundaries, and live Step Certificate Authority (Step-CA) plus Mosquitto revocation.",
+      "<strong>Artificial Intelligence (AI) Verification Log:</strong> Every suggestion was checked against official documentation—catching license traps, tuning 24-hour timeouts, adding offline rule expiry, and proving instant session cut-off.",
+      "<strong>Business Value:</strong> Transparent, honest delivery with zero hidden surprises."
+    ],
     "start_sec": 1315,
     "end_sec": 1410
   },
@@ -1335,6 +1502,12 @@
       "The three summary cards below sum up the whole story.",
       "First, Problems Solved: removing flat network trust, external data leaks, offline factory halts, and license traps. Second, Solution Architecture: pairing central identity and OPA <span class=\"full-form\">(Open Policy Agent)</span> rules in Delft with a 24-hour Linux edge in Gazipur and independent physical safety. Third, Client Business Value: zero outage downtime, no hardware replacement, instant breach containment, and fast multi-site scaling.",
       "This gives SmartAvatar one reliable Zero-Trust foundation across people, partners, apps, gateways, and machines. Thank you for listening—I am ready for your Q&amp;A <span class=\"full-form\">(Questions and Answers)</span>."
+    ],
+    "key_points": [
+      "<strong>Closing Architecture Hub:</strong> One unified trust model scales from Delft outward to Gazipur, repeatable client factories, and isolated partner portals.",
+      "<strong>1. Problems Solved:</strong> Eliminates flat network trust, external partner data leaks, offline factory halts, and restrictive license traps.",
+      "<strong>2. Solution Architecture:</strong> Pairs central identity and Open Policy Agent (OPA) rules in Delft with a 24-hour Linux edge in Gazipur and independent physical safety.",
+      "<strong>3. Business Value:</strong> Zero outage downtime, no hardware replacement, instant breach containment, and fast multi-site scaling—ready for Questions and Answers (Q&amp;A)."
     ],
     "start_sec": 1410,
     "end_sec": 1500
@@ -1504,7 +1677,13 @@
           ? `<div class="visual-cue-line"><strong>Visual Focus:</strong> ${escapeHtml(s.cue)}</div>`
           : '';
         const parasHtml = s.paras.map((p) => `<p class="script-para">${p}</p>`).join('');
-        scriptContainer.innerHTML = `<div style="display:flex; flex-direction:column; gap:12px;">${qHtml}${cueHtml}</div>${parasHtml}`;
+        const pointsHtml = (s.key_points && s.key_points.length)
+          ? `<div class="red-points-box" aria-label="Main Points to Explain">
+              <div class="red-points-title"><span class="red-points-dot"></span>Main Points to Explain (Quick Cue)</div>
+              <ul class="red-points-list">${s.key_points.map((pt) => `<li>${pt}</li>`).join('')}</ul>
+            </div>`
+          : '';
+        scriptContainer.innerHTML = `<div style="display:flex; flex-direction:column; gap:12px;">${qHtml}${cueHtml}</div>${parasHtml}${pointsHtml}`;
 
         const isFirst = clamped === 0;
         const isLast = clamped === TOTAL - 1;
@@ -1591,7 +1770,7 @@
 
       btnCopySpeech.addEventListener('click', async () => {
         const copy = scriptContainer.cloneNode(true);
-        copy.querySelectorAll('.pron, .slide-question-box, .visual-cue-line').forEach((el) => el.remove());
+        copy.querySelectorAll('.pron, .slide-question-box, .visual-cue-line, .red-points-box').forEach((el) => el.remove());
         const speech = copy.innerText.trim();
         try {
           await navigator.clipboard.writeText(speech);
@@ -1612,7 +1791,8 @@
         }
         const hits = SLIDES.filter((s) => {
           const spokenText = s.paras.join(' ').replace(/<[^>]+>/g, ' ');
-          const hay = `${s.num} ${s.title} ${s.act} ${s.question || ''} ${s.cue} ${spokenText}`.toLowerCase();
+          const pointsText = (s.key_points || []).join(' ').replace(/<[^>]+>/g, ' ');
+          const hay = `${s.num} ${s.title} ${s.act} ${s.question || ''} ${s.cue} ${spokenText} ${pointsText}`.toLowerCase();
           return hay.includes(q);
         });
 
