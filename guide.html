@@ -6,7 +6,7 @@
   <title>SmartAvatar B.V. — Client Presentation &amp; Architecture Guide (25-Min A-to-Z)</title>
   <style>
     :root {
-      --bg-page: #f5f7fa;
+      --bg-page: #f3f5f8;
       --bg-surface: #ffffff;
       --bg-subtle: #f8fafc;
       --bg-card-inner: #f9fafb;
@@ -14,7 +14,7 @@
       --ink-primary: #0f172a;
       --ink-secondary: #334155;
       --ink-muted: #64748b;
-      --ink-pron: #475569;
+      --ink-pron: #92400e;
 
       --blue-600: #2563eb;
       --blue-700: #1d4ed8;
@@ -27,6 +27,7 @@
       --indigo-border: #c7d2fe;
 
       --green-600: #059669;
+      --green-700: #047857;
       --green-50: #ecfdf5;
       --green-border: #a7f3d0;
 
@@ -34,40 +35,42 @@
       --amber-50: #fffbeb;
       --amber-border: #fde68a;
 
+      --slate-accent: #36566e;
+
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
 
-      --font-sans: 'Inter', 'Noto Sans Bengali', 'Hind Siliguri', 'Kalpurush', system-ui, -apple-system, sans-serif;
-      --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --script-size: 17px;
-      --topbar-h: 60px;
+      --font-sans: 'Inter', 'Noto Sans Bengali', 'Hind Siliguri', 'Kalpurush', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --script-size: 18px;
+      --topbar-h: 58px;
     }
 
     body.is-dark {
       --bg-page: #0b1120;
       --bg-surface: #111827;
-      --bg-subtle: #1e293b;
-      --bg-card-inner: #172033;
+      --bg-subtle: #1a2436;
+      --bg-card-inner: #151f32;
 
-      --ink-primary: #f8fafc;
+      --ink-primary: #f1f5f9;
       --ink-secondary: #cbd5e1;
       --ink-muted: #94a3b8;
-      --ink-pron: #9fb0c7;
+      --ink-pron: #fcd34d;
 
       --blue-50: rgba(37, 99, 235, 0.16);
       --blue-100: rgba(37, 99, 235, 0.25);
       --blue-border: rgba(96, 165, 250, 0.35);
 
-      --indigo-50: rgba(79, 70, 229, 0.18);
+      --indigo-50: rgba(79, 70, 229, 0.2);
       --indigo-border: rgba(129, 140, 248, 0.35);
 
       --green-50: rgba(5, 150, 105, 0.16);
-      --green-border: rgba(52, 211, 153, 0.3);
+      --green-border: rgba(52, 211, 153, 0.32);
 
       --amber-50: rgba(217, 119, 6, 0.16);
-      --amber-border: rgba(251, 191, 36, 0.35);
+      --amber-border: rgba(251, 191, 36, 0.32);
 
-      --border: #1f2937;
+      --border: #1e293b;
       --border-strong: #334155;
     }
 
@@ -81,6 +84,7 @@
       color: var(--ink-primary);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     .app-shell {
@@ -100,18 +104,19 @@
       z-index: 40;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       flex-shrink: 0;
     }
 
@@ -139,7 +144,7 @@
     .brand-mark {
       width: 30px;
       height: 30px;
-      border-radius: 6px;
+      border-radius: 7px;
       background: #0f172a;
       display: flex;
       align-items: center;
@@ -169,35 +174,25 @@
       font-weight: 500;
     }
 
-    .role-pill {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--blue-50);
-      border: 1px solid var(--blue-border);
-      color: var(--blue-600);
-      white-space: nowrap;
-    }
-
     .timer-pill {
       appearance: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       background: var(--green-50);
       border: 1px solid var(--green-border);
-      color: var(--green-600);
+      color: var(--green-700);
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    body.is-dark .timer-pill {
+      color: #6ee7b7;
     }
 
     .timer-dot {
@@ -220,8 +215,26 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .btn-group .tool-btn {
+      border: none;
+      border-radius: 0;
+    }
+
+    .btn-group .tool-btn + .tool-btn {
+      border-left: 1px solid var(--border);
     }
 
     .tool-btn {
@@ -230,9 +243,9 @@
       border: 1px solid var(--border-strong);
       color: var(--ink-secondary);
       font-family: var(--font-sans);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 5px 8px;
+      padding: 5px 9px;
       border-radius: 8px;
       cursor: pointer;
       display: inline-flex;
@@ -284,18 +297,20 @@
     }
 
     .search-input {
-      width: 138px;
-      padding: 5px 8px 5px 25px;
+      width: 155px;
+      padding: 5px 9px 5px 27px;
       font-family: var(--font-sans);
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-primary);
       background: var(--bg-subtle);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       outline: none;
+      transition: width 160ms ease, border-color 140ms ease;
     }
 
     .search-input:focus {
+      width: 210px;
       border-color: var(--blue-600);
       background: var(--bg-surface);
     }
@@ -312,13 +327,13 @@
       position: absolute;
       top: calc(100% + 6px);
       right: 0;
-      width: min(340px, 92vw);
-      max-height: 360px;
+      width: min(380px, 92vw);
+      max-height: 380px;
       overflow-y: auto;
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
       padding: 6px;
       display: none;
       z-index: 70;
@@ -335,16 +350,26 @@
       border: none;
       background: transparent;
       padding: 9px 10px;
-      border-radius: 6px;
+      border-radius: 7px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       color: var(--ink-primary);
     }
 
     .search-hit:hover {
       background: var(--blue-50);
+    }
+
+    .search-snippet {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     /* ==============================================================
@@ -355,16 +380,16 @@
       max-width: 1240px;
       width: 100%;
       margin: 0 auto;
-      padding: calc(var(--topbar-h) + 20px) 20px 56px 20px;
+      padding: calc(var(--topbar-h) + 22px) 22px 64px 22px;
       display: grid;
-      grid-template-columns: 270px minmax(0, 1fr);
-      gap: 24px;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 26px;
       align-items: start;
     }
 
     body.focus-mode .workspace {
       grid-template-columns: 1fr;
-      max-width: 900px;
+      max-width: 860px;
     }
 
     body.focus-mode .sidebar-slot,
@@ -373,7 +398,7 @@
     }
 
     .sidebar-slot {
-      width: 270px;
+      width: 280px;
       min-height: 1px;
     }
 
@@ -393,11 +418,11 @@
 
     .sidebar {
       position: fixed;
-      top: calc(var(--topbar-h) + 20px);
-      width: 270px;
-      max-height: calc(100vh - var(--topbar-h) - 36px);
+      top: calc(var(--topbar-h) + 22px);
+      width: 280px;
+      max-height: calc(100vh - var(--topbar-h) - 38px);
       overflow-y: auto;
-      padding-right: 4px;
+      padding-right: 6px;
       scrollbar-width: thin;
       z-index: 20;
     }
@@ -409,7 +434,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      padding: 0 6px 10px 6px;
+      padding: 0 8px 10px 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -434,18 +459,32 @@
       gap: 4px;
     }
 
+    .nav-act-divider {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 10px 8px 4px 8px;
+    }
+
+    .nav-act-divider:first-child {
+      padding-top: 2px;
+    }
+
     .slide-nav-item {
       appearance: none;
       width: 100%;
       text-align: left;
       background: transparent;
       border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: 9px;
+      padding: 9px 10px;
       cursor: pointer;
       display: flex;
       align-items: flex-start;
-      gap: 9px;
+      gap: 10px;
       color: var(--ink-secondary);
       transition: all 130ms ease;
     }
@@ -457,8 +496,9 @@
     }
 
     .slide-nav-item.is-active {
-      background: var(--blue-50);
-      border-color: var(--blue-border);
+      background: var(--bg-surface);
+      border-color: var(--blue-600);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
       color: var(--blue-700);
     }
 
@@ -470,9 +510,9 @@
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      min-width: 24px;
-      height: 22px;
-      border-radius: 5px;
+      min-width: 26px;
+      height: 24px;
+      border-radius: 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -490,16 +530,15 @@
     }
 
     .nav-label {
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       line-height: 1.35;
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.005em;
     }
 
     .nav-meta {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 10.5px;
       color: var(--ink-muted);
       margin-top: 2px;
     }
@@ -508,13 +547,28 @@
     .main-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px 30px 28px 30px;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      border-radius: 16px;
+      padding: 26px 32px 30px 32px;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
       display: flex;
       flex-direction: column;
       gap: 20px;
       min-width: 0;
+    }
+
+    .deck-progress-track {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-bottom: -6px;
+    }
+
+    .deck-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-600), var(--indigo-600));
+      border-radius: 999px;
+      transition: width 240ms ease;
     }
 
     .card-top {
@@ -528,17 +582,17 @@
     .badge-row {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .slide-badge-dark {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 5px;
+      padding: 3px 10px;
+      border-radius: 6px;
       background: #0f172a;
       color: #ffffff;
     }
@@ -552,7 +606,7 @@
       font-size: 11px;
       font-weight: 700;
       padding: 3px 10px;
-      border-radius: 5px;
+      border-radius: 6px;
       background: var(--indigo-50);
       border: 1px solid var(--indigo-border);
       color: var(--indigo-600);
@@ -567,7 +621,7 @@
       font-size: 11px;
       font-weight: 600;
       padding: 3px 9px;
-      border-radius: 5px;
+      border-radius: 6px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       color: var(--ink-muted);
@@ -575,19 +629,11 @@
 
     .slide-heading {
       margin: 0;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
+      letter-spacing: -0.025em;
       color: var(--ink-primary);
-      line-height: 1.22;
-    }
-
-    .bn-subtitle {
-      margin: 6px 0 0 0;
-      font-size: 14.5px;
-      color: var(--ink-muted);
-      line-height: 1.55;
+      line-height: 1.24;
     }
 
     .card-actions {
@@ -607,148 +653,241 @@
       color: #93c5fd;
     }
 
-    /* Objective Callout Box */
-    .objective-box {
+    /* ==============================================================
+       QUESTION & VISUAL FLOW STRIP
+       ============================================================== */
+    .question-card {
       background: var(--blue-50);
       border: 1px solid var(--blue-border);
       border-left: 4px solid var(--blue-600);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .question-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--blue-700);
+    }
+
+    body.is-dark .question-kicker {
+      color: #93c5fd;
+    }
+
+    .question-text {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink-primary);
+    }
+
+    .visual-flow-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
       border-radius: 10px;
-      padding: 15px 18px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .cue-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .cue-step {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      line-height: 1.35;
+    }
+
+    .cue-arrow {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    /* ==============================================================
+       STRUCTURED BEAT CARDS (PROBLEM -> SOLUTION -> VALUE)
+       ============================================================== */
+    .script-beats {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .beat-card {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px 20px;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+      cursor: pointer;
+    }
+
+    .beat-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .beat-card.is-reading {
+      background: var(--bg-surface);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    }
+
+    .beat-card.beat-problem { border-left-color: var(--amber-700); }
+    .beat-card.beat-solution { border-left-color: var(--blue-600); }
+    .beat-card.beat-value { border-left-color: var(--green-600); }
+
+    .beat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .beat-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .beat-problem .beat-badge {
+      background: var(--amber-50);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-700);
+    }
+
+    body.is-dark .beat-problem .beat-badge {
+      color: #fcd34d;
+    }
+
+    .beat-solution .beat-badge {
+      background: var(--blue-50);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-700);
+    }
+
+    body.is-dark .beat-solution .beat-badge {
+      color: #93c5fd;
+    }
+
+    .beat-value .beat-badge {
+      background: var(--green-50);
+      border: 1px solid var(--green-border);
+      color: var(--green-700);
+    }
+
+    body.is-dark .beat-value .beat-badge {
+      color: #6ee7b7;
+    }
+
+    .beat-reading-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue-600);
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+
+    .beat-card.is-reading .beat-reading-hint {
+      opacity: 1;
+    }
+
+    .beat-body {
+      max-width: 68ch;
+      font-size: var(--script-size);
+      line-height: 1.85;
+      color: var(--ink-primary);
+    }
+
+    .spoken-line {
+      margin: 0 0 11px 0;
+    }
+
+    .spoken-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .spoken-steps {
+      list-style: none;
+      margin: 10px 0 12px 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    .objective-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--blue-700);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    body.is-dark .objective-title {
-      color: #93c5fd;
-    }
-
-    .objective-body {
-      margin: 0;
-      font-size: 14.5px;
-      line-height: 1.68;
-      color: var(--ink-secondary);
-    }
-
-    .req-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .req-pill {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      border: 1px solid var(--blue-border);
-      color: var(--blue-700);
-    }
-
-    body.is-dark .req-pill {
-      color: #93c5fd;
-    }
-
-    /* Spoken Script Section */
-    .section-kicker {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-
-    .spoken-intro,
-    .script-para {
-      margin: 0 0 16px 0;
-      font-size: var(--script-size);
-      line-height: 1.88;
-      color: var(--ink-primary);
-      max-width: 74ch;
-    }
-
-    .script-para:last-child {
+    .spoken-steps:last-child {
       margin-bottom: 0;
     }
 
-    .visual-cue-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-      padding: 8px 12px;
+    .spoken-steps li {
+      position: relative;
+      padding: 8px 12px 8px 14px;
       border-radius: 8px;
-      background: var(--blue-50);
-      border: 1px solid var(--blue-border);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      line-height: 1.78;
+    }
+
+    .step-lead {
+      font-weight: 700;
       color: var(--blue-700);
     }
 
-    body.is-dark .visual-cue-bar {
+    body.is-dark .step-lead {
       color: #93c5fd;
     }
 
-    .cue-label {
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      opacity: 0.85;
-    }
-
+    /* ==============================================================
+       INLINE TECHNICAL TERMS, FULL FORMS & BANGLA PRONUNCIATION
+       ============================================================== */
     .tech-term {
       font-family: var(--font-mono);
-      font-size: 0.87em;
+      font-size: 0.88em;
       font-weight: 600;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
+      background: var(--blue-50);
       border-radius: 5px;
       padding: 1px 6px;
-      color: var(--ink-primary);
+      color: var(--blue-700);
       white-space: nowrap;
     }
 
-    .pron {
-      color: var(--ink-pron);
-      font-size: 0.89em;
-      font-weight: 500;
-    }
-
-    .full-form {
-      color: var(--blue-700);
-      font-size: 0.88em;
-      font-weight: 500;
-    }
-
-    body.is-dark .full-form {
+    body.is-dark .tech-term {
       color: #93c5fd;
-    }
-
-    body.hide-pron .pron {
-      display: none;
     }
 
     .tech-term.jwt-term {
       background: var(--indigo-50);
-      border-color: var(--indigo-border);
       color: var(--indigo-600);
     }
 
@@ -756,137 +895,35 @@
       color: #a5b4fc;
     }
 
-
-    .speech-subcard {
-      background: var(--bg-card-inner);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-      margin-bottom: 14px;
+    .full-form {
+      color: var(--ink-muted);
+      font-size: 0.8em;
+      font-weight: 500;
+      font-style: italic;
+      margin-left: 2px;
     }
 
-    .subcard-head {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--blue-700);
-      margin: 0 0 10px 0;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    body.is-dark .subcard-head {
-      color: #93c5fd;
-    }
-
-    .subcard-text {
-      margin: 0 0 11px 0;
-      font-size: var(--script-size);
-      line-height: 1.86;
-      color: var(--ink-primary);
-      max-width: 72ch;
-    }
-
-    .subcard-text:last-of-type {
-      margin-bottom: 0;
-    }
-
-    .bn-meaning {
-      margin: 12px 0 0 0;
-      padding: 9px 12px;
-      border-radius: 7px;
+    .pron {
+      color: var(--ink-pron);
       background: var(--amber-50);
-      border: 1px solid var(--amber-border);
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--ink-secondary);
+      border-radius: 4px;
+      padding: 0 5px;
+      font-size: 0.78em;
+      font-weight: 500;
+      margin-left: 2px;
+    }
+
+    body.hide-pron .pron {
       display: none;
     }
 
-    body.show-bn .bn-meaning {
-      display: block;
+    body.hide-full-form .full-form {
+      display: none;
     }
 
-    .transition-card {
-      background: var(--blue-50);
-      border: 1px solid var(--blue-border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-top: 4px;
-    }
-
-    .transition-kicker {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--blue-700);
-      margin-bottom: 4px;
-    }
-
-    body.is-dark .transition-kicker {
-      color: #93c5fd;
-    }
-
-    .transition-line {
-      margin: 0;
-      font-size: var(--script-size);
-      font-weight: 600;
-      line-height: 1.72;
-      color: var(--ink-primary);
-    }
-
-    /* Panel Q&A Section */
-    .qa-wrap {
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .qa-card {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--amber-700);
-      border-radius: 10px;
-      padding: 15px 17px;
-    }
-
-    .qa-question {
-      margin: 0 0 9px 0;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.5;
-    }
-
-    .qa-tag {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--amber-50);
-      border: 1px solid var(--amber-border);
-      color: var(--amber-700);
-      margin-right: 7px;
-      vertical-align: 1px;
-    }
-
-    body.is-dark .qa-tag {
-      color: #fcd34d;
-    }
-
-    .qa-answer {
-      margin: 0;
-      font-size: calc(var(--script-size) - 0.5px);
-      line-height: 1.78;
-      color: var(--ink-secondary);
-      max-width: 72ch;
-    }
-
-    /* Bottom Slide Footer Navigation (Desktop) */
+    /* ==============================================================
+       BOTTOM NAVIGATION & SHORTCUT BAR
+       ============================================================== */
     .card-footer-nav {
       padding-top: 16px;
       border-top: 1px solid var(--border);
@@ -912,6 +949,24 @@
     .tool-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
+    }
+
+    .shortcut-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .shortcut-hint kbd {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
     }
 
     /* Mobile Thumb Dock (Hidden on Desktop) */
@@ -955,8 +1010,8 @@
 
       .brand-mark,
       .brand-title span,
-      .role-pill,
-      #btnFocus {
+      #btnFocus,
+      .shortcut-hint {
         display: none;
       }
 
@@ -977,8 +1032,8 @@
       }
 
       .tool-btn {
-        padding: 6px 9px;
-        font-size: 12px;
+        padding: 6px 8px;
+        font-size: 11.5px;
         flex-shrink: 0;
       }
 
@@ -1005,6 +1060,10 @@
         width: 100%;
         font-size: 14px;
         padding: 8px 12px 8px 30px;
+      }
+
+      .search-input:focus {
+        width: 100%;
       }
 
       .search-ico {
@@ -1113,8 +1172,8 @@
 
       .main-card {
         border-radius: 12px;
-        padding: 15px 14px 20px 14px;
-        gap: 13px;
+        padding: 16px 14px 20px 14px;
+        gap: 14px;
       }
 
       .card-top {
@@ -1123,11 +1182,11 @@
       }
 
       .slide-heading {
-        font-size: 18.5px;
+        font-size: 20px;
       }
 
-      .bn-subtitle {
-        font-size: 13px;
+      .question-text {
+        font-size: 14.5px;
       }
 
       .card-actions {
@@ -1138,31 +1197,12 @@
         flex: 1 1 0;
       }
 
-      .objective-box {
-        padding: 11px 13px;
-        gap: 7px;
+      .beat-card {
+        padding: 13px 14px;
       }
 
-      .objective-body {
-        font-size: 13.5px;
-        line-height: 1.6;
-      }
-
-      .req-pill {
-        font-size: 10.5px;
-        padding: 2px 8px;
-      }
-
-      .speech-subcard {
-        padding: 13px 13px;
-        margin-bottom: 12px;
-      }
-
-      .spoken-intro,
-      .subcard-text,
-      .transition-line,
-      .qa-answer {
-        line-height: 1.86;
+      .spoken-steps li {
+        padding: 7px 10px;
       }
 
       .tech-term {
@@ -1239,46 +1279,13 @@
     }
 
     @media print {
-      .topbar, .sidebar, .card-actions, .card-footer-nav, .mobile-bottom-dock, .drawer-backdrop { display: none !important; }
+      .topbar, .sidebar, .card-actions, .card-footer-nav, .mobile-bottom-dock, .drawer-backdrop, .shortcut-hint { display: none !important; }
       .workspace { grid-template-columns: 1fr; padding: 0; }
       .main-card { border: none; box-shadow: none; }
     }
-  
-    .visual-ref-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-      display: none;
-    }
-    .visual-ref-box.is-visible { display: block; }
-    .visual-ref-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .visual-ref-img {
-      width: 100%;
-      max-height: 210px;
-      object-fit: contain;
-      display: block;
-      border-radius: 6px;
-      background: transparent;
-      mix-blend-mode: multiply;
-      padding: 2px;
-    }
-
   </style>
 </head>
-<body class="show-bn">
+<body>
   <div class="app-shell">
     <header class="topbar" id="topbarEl">
       <div class="brand-group">
@@ -1286,8 +1293,7 @@
         <div class="brand-mark">
           <img src="logo.jpeg" alt="SmartAvatar B.V.">
         </div>
-        <div class="brand-title">SmartAvatar B.V. <span>· Client Presentation Guide</span></div>
-        <span class="role-pill">ZERO-TRUST ARCHITECT</span>
+        <div class="brand-title">SmartAvatar B.V. <span>· Slide Guide</span></div>
         <button type="button" class="timer-pill" id="btnTimer" title="Tap to Start/Pause 25-Min Timer (T); Double-tap to Reset">
           <span class="timer-dot"></span>
           <span id="timerLabel">00:00 / 25:00</span>
@@ -1295,18 +1301,21 @@
       </div>
 
       <div class="top-actions">
-        <button type="button" class="tool-btn" id="btnFocus" title="Hide sidebar for clean reading (F)">🎯 Focus</button>
-        <button type="button" class="tool-btn is-active" id="btnPron" title="Show/Hide Bangla pronunciation for tricky technical terms (P)">উচ্চারণ</button>
-        <button type="button" class="tool-btn" id="btnFontDown" title="Decrease font size">A-</button>
-        <button type="button" class="tool-btn" id="btnFontUp" title="Increase font size">A+</button>
-        <button type="button" class="tool-btn" id="btnTheme" title="Toggle Dark/Light mode">🌙</button>
+        <button type="button" class="tool-btn" id="btnFocus" title="Hide sidebar for clean reading (F)">Focus</button>
+        <button type="button" class="tool-btn is-active" id="btnPron" title="Show/Hide Bangla pronunciation hints (P)">উচ্চারণ</button>
+        <button type="button" class="tool-btn is-active" id="btnFullForm" title="Show/Hide acronym full forms (A)">Full Forms</button>
+        <div class="btn-group" role="group" aria-label="Font size">
+          <button type="button" class="tool-btn" id="btnFontDown" title="Decrease font size">A-</button>
+          <button type="button" class="tool-btn" id="btnFontUp" title="Increase font size">A+</button>
+        </div>
+        <button type="button" class="tool-btn" id="btnTheme" title="Toggle Dark/Light mode (D)">🌙</button>
         <button type="button" class="tool-btn mobile-search-toggle" id="btnMobileSearch" style="display:none" title="Search slides">🔍</button>
         <a class="tool-btn" href="preparation.html" target="_blank" rel="noopener" title="Open 40 Interview Q&amp;A &amp; Acronyms">Prep Q&amp;A</a>
         <a class="tool-btn tool-btn-dark" id="btnSlidesDeck" href="index.html#slide-01" target="_blank" rel="noopener">Slides Deck</a>
 
         <div class="search-box-wrap" id="searchBoxWrap">
           <span class="search-ico">🔍</span>
-          <input type="search" id="searchInput" class="search-input" placeholder="Search JWT, OPA, mTLS, partner..." autocomplete="off">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search JWT, OPA, mTLS..." autocomplete="off">
           <div class="search-results-pop" id="searchPop" role="listbox" aria-label="Search results"></div>
         </div>
       </div>
@@ -1316,7 +1325,7 @@
           <span class="mobile-now-pill" id="mobileNowPill">SLIDE 01/15</span>
           <span class="mobile-now-title" id="mobileNowTitle">Zero-Trust Industrial Architecture</span>
         </span>
-        <span class="mobile-now-meta" id="mobileNowMeta">01:25 ▾</span>
+        <span class="mobile-now-meta" id="mobileNowMeta">01:35 ▾</span>
       </button>
     </header>
 
@@ -1334,14 +1343,18 @@
       </div>
 
       <main class="main-card" id="mainCard">
+        <div class="deck-progress-track" aria-hidden="true">
+          <div class="deck-progress-fill" id="deckProgressFill" style="width: 6.67%"></div>
+        </div>
+
         <div class="card-top">
           <div>
             <div class="badge-row">
               <span class="slide-badge-dark" id="badgeSlide">SLIDE 01</span>
               <span class="act-badge" id="badgeAct">THE VISION</span>
-              <span class="timing-chip" id="badgeTime">01:30 · Cum 01:30 / 25:00</span>
+              <span class="timing-chip" id="badgeTime">01:35 · 223w · 01:35 / 25:00</span>
             </div>
-            <h1 class="slide-heading" id="slideHeading">ZERO-TRUST INDUSTRIAL ARCHITECTURE</h1>
+            <h1 class="slide-heading" id="slideHeading">Zero-Trust Industrial Architecture</h1>
           </div>
           <div class="card-actions">
             <button type="button" class="tool-btn" id="btnCopySpeech">📋 Copy Speech</button>
@@ -1349,16 +1362,17 @@
           </div>
         </div>
 
-        <section aria-label="English Spoken Script">
-          <div class="section-kicker">PRESENTATION SCRIPT</div>
-          <div id="scriptContainer"></div>
-        </section>
+        <div id="scriptContainer"></div>
 
         <footer class="card-footer-nav">
           <button type="button" class="tool-btn" id="btnPrev">← Previous Slide</button>
           <span style="font-family:var(--font-mono); font-size:12px; color:var(--ink-muted)" id="footerPos">Slide 01 / 15</span>
           <button type="button" class="tool-btn nav-btn-primary" id="btnNext">Next Slide →</button>
         </footer>
+
+        <div class="shortcut-hint">
+          Shortcuts: <kbd>←</kbd> <kbd>→</kbd> Slides · <kbd>P</kbd> উচ্চারণ · <kbd>A</kbd> Full Forms · <kbd>F</kbd> Focus · <kbd>D</kbd> Dark · <kbd>T</kbd> Timer · <kbd>/</kbd> Search · Click any card to highlight
+        </div>
       </main>
     </div>
 
@@ -1375,252 +1389,599 @@
       'use strict';
 
       const SLIDES = [
-  {
-    "num": "01",
-    "act": "THE VISION",
-    "title": "Zero-Trust Industrial Architecture",
-    "target_sec": 95,
-    "question": "How can SmartAvatar securely connect central platforms, factories, and partners without stopping local production?",
-    "cue": "Intro → Slide Question → 4 Domains & Continuous Trust Hub → Bottom 4 Cards (Problem, Solution, Linux Edge, Business Value)",
-    "paras": [
-      "After getting the requirement <span class=\"pron\">(রিকোয়ারমেন্ট)</span> of the presentation <span class=\"pron\">(প্রেজেন্টেশন)</span>, the first thing I realized <span class=\"pron\">(রিয়ালাইজড)</span> is I can create something that actually <span class=\"pron\">(অ্যাকচুয়ালি)</span> adds value <span class=\"pron\">(ভ্যালু)</span> to the whole ecosystem <span class=\"pron\">(ইকোসিস্টেম)</span> of <code class=\"tech-term\">SmartAvatar B.V.</code> Also, how to connect securely <span class=\"pron\">(সিকিউরলি)</span> using a <code class=\"tech-term\">Zero-Trust</code> architecture <span class=\"pron\">(আর্কিটেকচার)</span> with SmartAvatar’s client <span class=\"pron\">(ক্লায়েন্ট)</span> and partner industries <span class=\"pron\">(ইন্ডাস্ট্রিস)</span>. So yeah, as a security and <code class=\"tech-term\">IoT</code> <span class=\"full-form\">(Internet of Things)</span> architecture enthusiast <span class=\"pron\">(এনথুজিয়াস্ট)</span>, feel free to shoot the question anytime during this walkthrough.",
-      "Instead of throwing a long list of tools at you today, every slide starts with a real business question. Here on Slide 1, the main question is: how can <code class=\"tech-term\">SmartAvatar B.V.</code> connect Delft, Netherlands <span class=\"pron\">(ডেল্ফট, নেদারল্যান্ডস)</span>, Gazipur, Bangladesh, external partners, and factory floors cleanly without stopping daily production <span class=\"pron\">(প্রোডাকশন)</span>? Basically <span class=\"pron\">(বেসিক্যালি)</span>, the real problem <span class=\"pron\">(প্রবলেম)</span> in most industrial networks is simple: one shared password or one internet drop turns a small issue into a factory shutdown.",
-      "Look at the four-part diagram in the center and the four cards along the bottom. The solution architecture <span class=\"pron\">(সলিউশন আর্কিটেকচার)</span> wraps continuous <span class=\"pron\">(কন্টিনিউয়াস)</span> identity <span class=\"pron\">(আইডেন্টিটি)</span> and role checks around existing factory equipment—so nothing needs to be thrown away. Gazipur, Bangladesh runs safely on a local Linux environment <span class=\"pron\">(এনভায়রনমেন্ট)</span> even during a 24-hour internet cut. At the end of the day, the business value is zero disruption <span class=\"pron\">(ডিসরাপশন)</span>, isolated <span class=\"pron\">(আইসোলেটেড)</span> partner access, and zero vendor <span class=\"pron\">(ভেন্ডর)</span> lock-in."
-    ],
-    "start_sec": 0,
-    "end_sec": 95,
-    "words": 223
-  },
-  {
-    "num": "02",
-    "act": "ACT I · ARCHITECTURE TOPOLOGY",
-    "title": "One Architecture. Two Environments.",
-    "target_sec": 95,
-    "question": "Why divide the system between Delft, Netherlands and Gazipur, Bangladesh—and how do they scale?",
-    "cue": "Top 2 Environments (Delft, NL vs Gazipur, BD) → WireGuard + mTLS Tunnel → Bottom Problem, Solution, Business Value",
-    "paras": [
-      "Let us start Slide 2 with an important question: why divide the whole software system between Delft, Netherlands and Gazipur, Bangladesh—and how do they work together as SmartAvatar scales? The problem is that pure cloud control fails the moment factory internet drops, while running unconnected local boxes creates isolated security gaps <span class=\"pron\">(গ্যাপস)</span> and inconsistent <span class=\"pron\">(ইনকনসিস্টেন্ট)</span> rules.",
-      "So behind the scene <span class=\"pron\">(বিহাইন্ড দ্য সিন)</span>, this architecture splits duties cleanly into two environments. Delft, Netherlands acts as the Central Control Plane—managing central logins, certificates <span class=\"pron\">(সার্টিফিকেটস)</span>, security rules, partner portals <span class=\"pron\">(পোর্টালস)</span>, and the Digital Twin brain. On the other hand, Gazipur, Bangladesh hosts the Linux Local Environment right beside sensors, <code class=\"tech-term\">PLCs</code> <span class=\"full-form\">(Programmable Logic Controllers)</span>, and <code class=\"tech-term\">HVAC</code> <span class=\"full-form\">(Heating, Ventilation, and Air Conditioning)</span> units. Between them, <code class=\"tech-term\">WireGuard</code> <span class=\"pron\">(ওয়্যারগার্ড)</span> and <code class=\"tech-term\">mTLS</code> <span class=\"full-form\">(Mutual Transport Layer Security)</span> build an encrypted <span class=\"pron\">(এনক্রিপ্টেড)</span>, verified bridge.",
-      "You know, choosing this split architecture gives clear future scalability <span class=\"pron\">(স্কেলেবিলিটি)</span>. Whenever a new client factory or partner joins, Delft, Netherlands already holds the central rules, and Gazipur, Bangladesh’s Linux gateway blueprint copies cleanly to the next site in days rather than rebuilding from scratch."
-    ],
-    "start_sec": 95,
-    "end_sec": 190,
-    "words": 176
-  },
-  {
-    "num": "03",
-    "act": "ACT I · DELFT, NETHERLANDS CONTROL PLANE",
-    "title": "Establishing a Central Trust Layer",
-    "target_sec": 100,
-    "question": "How does Delft, Netherlands manage logins, security rules, and partner access centrally without complexity?",
-    "cue": "Layer 01 Identity & Key Custody → Layer 02 OPA & Envoy Gate → Layer 03 Twin Core & Audit → Bottom 3 Cards",
-    "paras": [
-      "Now on Slide 3, a client naturally asks: how does Delft, Netherlands manage staff, partners, and factory identities from one place without making the system messy? To be honest, when every service keeps its own password list and static <span class=\"pron\">(স্ট্যাটিক)</span> keys, one departed contractor <span class=\"pron\">(কনট্রাক্টর)</span> leaves security holes across ten apps.",
-      "Look at the three clean layers inside Delft, Netherlands. Layer 1 handles Central Access and Key Custody <span class=\"pron\">(কাস্টডি)</span>: <code class=\"tech-term\">Keycloak</code> <span class=\"pron\">(কী-ক্লোক)</span> checks human and partner logins using <code class=\"tech-term\">MFA</code> <span class=\"full-form\">(Multi-Factor Authentication)</span> and short-lived <code class=\"tech-term jwt-term\">JWT</code> <span class=\"full-form\">(JSON Web Token)</span> passes; <code class=\"tech-term\">SPIRE</code> <span class=\"full-form\">(SPIFFE Runtime Environment)</span> <span class=\"pron\">(স্পায়ার)</span> verifies software services; and <code class=\"tech-term\">OpenBao</code> with <code class=\"tech-term\">Step-CA</code> <span class=\"full-form\">(Certificate Authority)</span> safeguards private signing keys. Layer 2 uses <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> and an <code class=\"tech-term\">Envoy</code> <span class=\"pron\">(এনভয়)</span> gateway to inspect every incoming request.",
-      "Finally, Layer 3 safely updates the <code class=\"tech-term\">Digital Twin</code> Core and watches health and security logs via <code class=\"tech-term\">Wazuh</code> <span class=\"pron\">(ওয়াজু)</span>, <code class=\"tech-term\">OpenSearch</code>, and <code class=\"tech-term\">Grafana</code>. Long story short, the business value is single-point governance <span class=\"pron\">(গভর্ন্যান্স)</span>: change one rule or block one account in Delft, Netherlands, and the entire ecosystem stays protected <span class=\"pron\">(প্রোটেক্টেড)</span>."
-    ],
-    "start_sec": 190,
-    "end_sec": 290,
-    "words": 165
-  },
-  {
-    "num": "04",
-    "act": "ACT I · GAZIPUR, BANGLADESH EDGE TESTBED",
-    "title": "Bringing Trust to the Industrial Edge",
-    "target_sec": 105,
-    "question": "If internet drops for 24 hours, why won't Gazipur, Bangladesh operations stop—and how are legacy machines protected?",
-    "cue": "Left OT Equipment → Center Linux Edge Gateway → Right Split (Offline Local vs Delft Cloud + Legacy OT Card) → Bottom PSV",
-    "paras": [
-      "Slide 4 answers one of the biggest factory fears: if internet connectivity <span class=\"pron\">(কানেক্টিভিটি)</span> breaks for 24 hours, why won’t Gazipur, Bangladesh stop running—and how are older machines kept safe? Actually <span class=\"pron\">(অ্যাকচুয়ালি)</span>, many industrial machines were built without modern encryption <span class=\"pron\">(এনক্রিপশন)</span>, so putting them straight online creates serious safety risk.",
-      "That is exactly why this Linux-based Local Environment in Gazipur, Bangladesh matters so much. Inside this locked Linux gateway, four essential resources stay stored right on site: signed local <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> policy rules, the <code class=\"tech-term\">Mosquitto</code> <span class=\"pron\">(মস্কুইটো)</span> local broker, an encrypted 24-hour local storage buffer <span class=\"pron\">(বাফার)</span>, and hardware-locked disk protection. Look at Card 1 versus Card 2 on the right: local sensor collection, buffering, and approved local loops keep running for 24+ hours without internet, whereas new user logins, partner <code class=\"tech-term\">APIs</code> <span class=\"full-form\">(Application Programming Interfaces)</span>, and central key issuance <span class=\"pron\">(ইস্যুয়েন্স)</span> wait cleanly for Delft, Netherlands connectivity.",
-      "Look at the yellow box for older <code class=\"tech-term\">OT</code> <span class=\"full-form\">(Operational Technology)</span> gear: legacy <span class=\"pron\">(লেগাসি)</span> machines connect only through an isolated read-only adapter—never directly to the internet, and never open to remote control. When internet returns, saved local readings synchronize <span class=\"pron\">(সিংক্রোনাইজ)</span> automatically <span class=\"pron\">(অটোমেটিক্যালি)</span>. That gives uninterrupted factory uptime with zero hardware replacement."
-    ],
-    "start_sec": 290,
-    "end_sec": 395,
-    "words": 204
-  },
-  {
-    "num": "05",
-    "act": "ACT II · IDENTITY & ONBOARDING LIFECYCLE",
-    "title": "Five Identities, Full Lifecycle",
-    "target_sec": 95,
-    "question": "How are identities verified, rotated, and quickly revoked across staff, partners, gateways, and machines?",
-    "cue": "Top 5 Actor Groups → Center Identity Hub → Bottom 5 Lifecycle Steps & Review Loop → Bottom PSV",
-    "paras": [
-      "Moving to Slide 5, let us ask: how does SmartAvatar verify <span class=\"pron\">(ভেরিফাই)</span>, rotate, and quickly cancel access for everyone and every machine? The problem is that shared factory passwords or permanent keys often stay valid for years after a worker leaves or a device is replaced.",
-      "On the point, every actor across top cards one through five gets a dedicated short-lived cryptographic <span class=\"pron\">(ক্রিপ্টোগ্রাফিক)</span> identity: <code class=\"tech-term\">Keycloak</code> <span class=\"pron\">(কী-ক্লোক)</span> with 15-minute <code class=\"tech-term jwt-term\">JWT</code> <span class=\"full-form\">(JSON Web Token)</span> passes for staff and partners; <code class=\"tech-term\">SPIRE</code> <span class=\"full-form\">(SPIFFE Runtime Environment)</span> service IDs for Digital Twin apps and gateways; and <code class=\"tech-term\">OpenBao</code> plus <code class=\"tech-term\">Step-CA</code> <span class=\"full-form\">(Certificate Authority)</span> certificates for factory devices. Follow the five steps along the bottom: onboard cleanly, issue short-lived IDs, check both who you are and what you may do, rotate silently without downtime, and review regularly.",
-      "If any account or sensor goes missing, Step 5 kills active sessions and updates the blocklist across Delft, Netherlands and Gazipur, Bangladesh right away. The business value is clear: zero shared passwords, automatic renewal with zero disruption <span class=\"pron\">(ডিসরাপশন)</span>, and instant offboarding <span class=\"pron\">(অফবোর্ডিং)</span>."
-    ],
-    "start_sec": 395,
-    "end_sec": 490,
-    "words": 175
-  },
-  {
-    "num": "06",
-    "act": "ACT II · AUTHENTICATION & AUTHORIZATION",
-    "title": "Authentication vs. Authorization",
-    "target_sec": 100,
-    "question": "How do we verify who is calling (Authentication) separately from deciding what they can do (Authorization)?",
-    "cue": "Left Transport Pipe → Gate 1 Who (AuthN) → Gate 2 What (AuthZ) → Gate 3 Envoy Fail-Closed → Bottom 3 Cards",
-    "paras": [
-      "Slide 6 explains a core security boundary simply: how do we separate proving who someone is—Authentication <span class=\"pron\">(অথেনটিকেশন)</span>—from deciding what they are allowed to do—Authorization <span class=\"pron\">(অথোরাইজেশন)</span>? Look at Card 1 at the bottom: in traditional <code class=\"tech-term\">VPN</code> <span class=\"full-form\">(Virtual Private Network)</span> setups, once you enter the network, the system trusts you everywhere—turning one stolen login into a full breach <span class=\"pron\">(ব্রিচ)</span>.",
-      "This solution architecture builds three strict checkpoints from left to right. Being inside the <code class=\"tech-term\">WireGuard</code> tunnel gives zero app permission by itself. Gate 1 handles Authentication: <code class=\"tech-term\">Keycloak JWT</code> <span class=\"full-form\">(JSON Web Token)</span> passes and device certificates answer \"Who are you?\" cryptographically. Then Gate 2 handles Authorization: <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> answers \"What can you access?\" by checking your role, client company, site, and rule freshness.",
-      "Finally, Gate 3 enforces <span class=\"pron\">(এনফোর্সেস)</span> every decision fail-closed at the <code class=\"tech-term\">Envoy</code> <span class=\"pron\">(এনভয়)</span> gateway and local broker. At the end of the day, even a signed-in user or external partner is blocked by default outside their assigned scope, protecting SmartAvatar’s clients against lateral <span class=\"pron\">(ল্যাটারাল)</span> leaks."
-    ],
-    "start_sec": 490,
-    "end_sec": 590,
-    "words": 173
-  },
-  {
-    "num": "07",
-    "act": "ACT II · ROLE-BASED AUTHORIZATION",
-    "title": "Role-Based & Context-Aware Authorization",
-    "target_sec": 100,
-    "question": "How do role permissions keep each engineer, site operator, and partner strictly inside their own scope?",
-    "cue": "Top 4-Step Formula → 5 Role Chips Bar → Center OPA Engine → Bottom Online/Offline Split & PSV Card",
-    "paras": [
-      "On Slide 7, the client question is: how does <code class=\"tech-term\">RBAC</code> <span class=\"full-form\">(Role-Based Access Control)</span> ensure engineers, local operators, and partner companies only reach their exact area? Basically, broad admin rights create huge risk—one partner could view another company’s factory, or sloppy offline rules could leave remote commands exposed.",
-      "As shown in the top bar and those five role chips, every actor receives least-privilege <span class=\"pron\">(লিস্ট-প্রিভিলেজ)</span> access: Security Admins hold <code class=\"tech-term\">MFA</code> <span class=\"full-form\">(Multi-Factor Authentication)</span> admin control; Twin Engineers manage online analytics; Site Operators run local hardware checks; External Partners get strict read-only access to their own client data only; and factory services stick to scoped device channels. <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> checks both role and context—such as tenant <span class=\"pron\">(টেন্যান্ট)</span> ID and connectivity mode.",
-      "Look closely at the bottom-left split: Online mode serves remote engineering and isolated partner portals, while 24-hour Offline mode permits only safe local data collection and blocks all remote or partner traffic. That guarantees strict multi-tenant <span class=\"pron\">(মাল্টি-টেন্যান্ট)</span> safety alongside reliable local work in Gazipur, Bangladesh."
-    ],
-    "start_sec": 590,
-    "end_sec": 690,
-    "words": 177
-  },
-  {
-    "num": "08",
-    "act": "ACT III · PARTNER INTEGRATION & ACCESS FLOW",
-    "title": "Trust Every Request. Authorize Every Action.",
-    "target_sec": 105,
-    "question": "How are partners and engineers securely verified so one partner never accesses another company's data?",
-    "cue": "Top 5 Request Steps → Delft, NL ↔ Gazipur, BD Tunnel → 4 Enforcement Cards → Bottom Problem/Solution/Value",
-    "paras": [
-      "Now on Slide 8, let us walk through Partner Integration <span class=\"pron\">(পার্টনার ইন্টিগ্রেশন)</span> like an engineering story: how are external partners verified end-to-end so one partner never sees another company’s factory data? You know, opening partner portals often fails when companies rely on brittle custom <code class=\"tech-term\">VPNs</code> <span class=\"full-form\">(Virtual Private Networks)</span> or scattered app checks.",
-      "Follow the five steps across the top whenever a partner or engineer sends a request. First, traffic moves over encrypted web transport or the site tunnel. Second, central <code class=\"tech-term\">Keycloak IAM</code> <span class=\"full-form\">(Identity and Access Management)</span> verifies their <code class=\"tech-term jwt-term\">JWT</code> <span class=\"full-form\">(JSON Web Token)</span> login while <code class=\"tech-term\">SPIRE</code> <span class=\"full-form\">(SPIFFE Runtime Environment)</span> verifies services with <code class=\"tech-term\">mTLS</code> <span class=\"full-form\">(Mutual Transport Layer Security)</span>. Third, <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> checks their role and company attribute—stopping Partner A from viewing Partner B’s factory.",
-      "Fourth, <code class=\"tech-term\">Envoy</code> enforces that boundary fail-closed before touching Digital Twin <code class=\"tech-term\">APIs</code> <span class=\"full-form\">(Application Programming Interfaces)</span>, and Step 5 logs every allow or block decision. On the other hand, onboarding a new partner takes minutes centrally—delivering zero cross-tenant <span class=\"pron\">(ক্রস-টেন্যান্ট)</span> exposure."
-    ],
-    "start_sec": 690,
-    "end_sec": 795,
-    "words": 160
-  },
-  {
-    "num": "09",
-    "act": "ACT III · TELEMETRY & COMMAND SAFETY",
-    "title": "From Physical Signals to Digital Intelligence",
-    "target_sec": 100,
-    "question": "How does factory sensor data reliably sync during outages—and what keeps remote machine commands safe?",
-    "cue": "Top 8-Stage Pipeline → Center Twin Mirror + 4 PSV Points → Bottom Hardwired Safety Flow",
-    "paras": [
-      "Slide 9 covers data reliability and machine safety: how does Gazipur, Bangladesh telemetry <span class=\"pron\">(টেলিমেট্রি)</span> sync to Delft, Netherlands during outages, and what keeps remote commands safe? The risk is losing crucial sensor data mid-outage, scrambling timeline order on reconnect, or letting a software glitch <span class=\"pron\">(গ্লিচ)</span> push unsafe instructions to machinery.",
-      "Follow the eight steps across the top: sensors and <code class=\"tech-term\">PLCs</code> <span class=\"full-form\">(Programmable Logic Controllers)</span> feed the isolated Linux gateway and local <code class=\"tech-term\">Mosquitto</code> broker. A lightweight Edge Forwarder writes encrypted data to disk for 24+ hours—giving priority <span class=\"pron\">(প্রায়োরিটি)</span> to safety alerts and audit checkpoints over routine metrics. When <code class=\"tech-term\">WireGuard</code> reconnects, safety alerts drain first in order, and Delft, Netherlands Ingestion confirms every batch cleanly so nothing duplicates <span class=\"pron\">(ডুপ্লিকেটস)</span> or disappears.",
-      "Now check the yellow bar below for downward commands: remote machine actions require live internet, <code class=\"tech-term\">MFA</code> <span class=\"full-form\">(Multi-Factor Authentication)</span> approval, and gateway bounds checks—while hardwired Emergency Stops act independently of software. That guarantees accurate Digital Twin intelligence plus unbreakable physical safety."
-    ],
-    "start_sec": 795,
-    "end_sec": 895,
-    "words": 168
-  },
-  {
-    "num": "10",
-    "act": "ACT III · 24-HOUR OFFLINE & INCIDENT CONTAINMENT",
-    "title": "The Edge Keeps Operating",
-    "target_sec": 115,
-    "question": "What works vs. stays blocked during a 24h internet outage—and how is a stolen credential stopped offline?",
-    "cue": "Left Isolated Island Art → Right Online vs 24h Offline Matrix → Middle 6 Containment Steps → Bottom PSV",
-    "paras": [
-      "Slide 10 tackles a real stress scenario <span class=\"pron\">(সিনারিও)</span>: if Gazipur, Bangladesh turns into an Isolated Island for 24 hours without internet, what keeps working versus stays blocked—and what happens if a device credential <span class=\"pron\">(ক্রিডেনশিয়াল)</span> is stolen offline? Basically, the dual danger is stopping factory work during an outage or letting a compromised device stay active until cloud internet returns.",
-      "Look clearly at the Online versus 24-Hour Offline separation table on the right. Without internet in Gazipur, Bangladesh, local sensor collection, encrypted disk buffering, local site checks with a hardware key, and pre-approved local automation run safely on the Linux gateway’s cached rules and <code class=\"tech-term\">Mosquitto</code> broker. Meanwhile, Partner <code class=\"tech-term\">APIs</code> <span class=\"full-form\">(Application Programming Interfaces)</span>, remote administration, and remote <code class=\"tech-term\">PLC</code> <span class=\"full-form\">(Programmable Logic Controller)</span> commands stay strictly blocked.",
-      "Now trace Steps 1 to 6 below for a stolen key during that cut: site operators immediately terminate <span class=\"pron\">(টার্মিনেট)</span> the live broker session in Step 2, add the device to the local denylist and blocklist in Step 3, confirm zero active links in Step 4, and once Delft, Netherlands reconnects in Steps 5 and 6, clocks sync, fresh rules load, clean keys reissue, and buffered readings drain automatically. That delivers 24-hour resilience <span class=\"pron\">(রেজিলিয়েন্স)</span> plus instant offline containment."
-    ],
-    "start_sec": 895,
-    "end_sec": 1010,
-    "words": 213
-  },
-  {
-    "num": "11",
-    "act": "ACT IV · THREAT DEFENSE & RECOVERY",
-    "title": "Detect. Isolate. Recover.",
-    "target_sec": 100,
-    "question": "How do we detect, isolate, and recover from attacks without halting safe operations or trusting breached nodes?",
-    "cue": "Left Attack Surface → Center Layered Defense → Right Threat Matrix → Incident Response Bar → Bottom PSV",
-    "paras": [
-      "Moving to Slide 11, a client asks: how do we detect <span class=\"pron\">(ডিটেক্ট)</span>, isolate, and recover from security attacks without stopping safe operations? In traditional flat networks, a single stolen device key or tampered gateway log spreads undetected across the entire factory.",
-      "This defense-in-depth table maps major industrial risks—stolen IDs, gateway tampering, partner <code class=\"tech-term\">API</code> <span class=\"full-form\">(Application Programming Interface)</span> abuse, admin mistakes, audit log edits, 24-hour network cuts, and machine safety—straight to prevention and fast isolation. Hardware <code class=\"tech-term\">MFA</code> <span class=\"full-form\">(Multi-Factor Authentication)</span> and 15-minute passes protect admins, locked Linux disk storage protects edge gateways, and off-site audit checkpoints alert Delft, Netherlands if any local log record goes missing.",
-      "Follow the five-step Incident Response bar right below: Detect anomalies via <code class=\"tech-term\">Wazuh</code> <span class=\"pron\">(ওয়াজু)</span> and <code class=\"tech-term\">Prometheus</code>, Isolate rogue sessions fast, Investigate via hash-chained logs, Recover with fresh IDs, and Reconcile—all while physical safety interlocks <span class=\"pron\">(ইন্টারলকস)</span> keep protecting workers outside software."
-    ],
-    "start_sec": 1010,
-    "end_sec": 1110,
-    "words": 161
-  },
-  {
-    "num": "12",
-    "act": "ACT IV · TECHNOLOGY SELECTION & LICENSING",
-    "title": "Open-Source Stack, Alternatives & License Compliance",
-    "target_sec": 100,
-    "question": "Why use this open-source security foundation—and how does SmartAvatar avoid vendor lock-in and legal risk?",
-    "cue": "Left 12 Verified Open-Source Components → Right Commercial Safety & Problem/Solution/Business Value",
-    "paras": [
-      "Slide 12 shifts cleanly from security flow to business protection: why pick these twelve verified open-source tools, and how does <code class=\"tech-term\">SmartAvatar B.V.</code> avoid commercial lock-in? To be honest, many commercial tools start free and later block growth behind restrictive <code class=\"tech-term\">BSL-1.1</code> <span class=\"full-form\">(Business Source License 1.1)</span> or <code class=\"tech-term\">SSPL</code> <span class=\"full-form\">(Server Side Public License)</span> fees.",
-      "All twelve components on the left—including <code class=\"tech-term\">Keycloak</code>, <code class=\"tech-term\">SPIRE</code>, <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span>, <code class=\"tech-term\">Envoy</code>, <code class=\"tech-term\">OpenBao</code>, and <code class=\"tech-term\">Mosquitto</code>—were verified directly against 2026 upstream licenses, rejecting restrictive commercial alternatives. On the top right, keeping notice files clean and running internal dashboards unmodified avoids copyleft surprise risks.",
-      "At the end of the day, the business value is full platform ownership with predictable costs and zero per-seat vendor bills as SmartAvatar expands across client factories and partner industries."
-    ],
-    "start_sec": 1110,
-    "end_sec": 1210,
-    "words": 139
-  },
-  {
-    "num": "13",
-    "act": "ACT V · DELIVERY ROADMAP & VALIDATION",
-    "title": "Phased Rollout, PoC, Validation & Artifacts",
-    "target_sec": 105,
-    "question": "How do we roll out safely over 12 weeks and prove offline reliability, partner isolation, and PLC safety before go-live?",
-    "cue": "Top Left Pilot Lab & 4 Deliverables → Top Right 12-Week Roadmap → Bottom 11 Pass/Fail Validation Tests",
-    "paras": [
-      "On Slide 13, clients ask a practical question: how do we deploy smoothly over 12 weeks and prove every claim before production? Big-bang cutovers interrupt factories and hide integration <span class=\"pron\">(ইন্টিগ্রেশন)</span> bugs, so we follow six low-risk two-week phases instead.",
-      "Look at the minimal <code class=\"tech-term\">PoC</code> <span class=\"full-form\">(Proof of Concept)</span> pilot lab linking simulated Delft, Netherlands cloud control with the Gazipur, Bangladesh edge lab, plus the four concrete deliverables: signed rule bundles, service configs, repeatable setup automation, and emergency runbooks <span class=\"pron\">(রানবুকস)</span>.",
-      "Below that, eleven measurable acceptance tests verify every scenario before launch: zero cross-company partner leaks, instant kill on stolen credentials, zero message loss during 24-hour outages, automatic key rollover, and strict <code class=\"tech-term\">PLC</code> <span class=\"full-form\">(Programmable Logic Controller)</span> safety enforcement—honestly marked as proposed targets to confirm prior to go-live."
-    ],
-    "start_sec": 1210,
-    "end_sec": 1315,
-    "words": 144
-  },
-  {
-    "num": "14",
-    "act": "ACT V · ASSUMPTIONS & AI GOVERNANCE",
-    "title": "Assumptions, Confirmations & AI Decision Log",
-    "target_sec": 95,
-    "question": "What must be confirmed during Discovery—and how were AI design suggestions verified against official docs?",
-    "cue": "Left 6 Discovery Confirmations → Right 5 Primary-Source AI Verification Decisions → Bottom PSV Summary",
-    "paras": [
-      "Slide 14 establishes engineering honesty before implementation: what details must be confirmed during Discovery, and how were <code class=\"tech-term\">AI</code> <span class=\"full-form\">(Artificial Intelligence)</span> research suggestions verified? Blind assumptions or unverified AI copy-pasting cause costly rework once factory deployment begins.",
-      "On the left yellow checklist, six environment confirmations are flagged upfront for Weeks 1 to 3—covering cloud hosting, existing corporate login providers, legacy equipment protocols, <code class=\"tech-term\">GDPR</code> <span class=\"full-form\">(General Data Protection Regulation)</span> boundaries, plus validating <code class=\"tech-term\">Step-CA</code> and <code class=\"tech-term\">Mosquitto</code> revocation behavior live in the testbed.",
-      "On the right, every AI suggestion was checked against official engineering documentation <span class=\"pron\">(ডকুমেন্টেশন)</span>—catching licensing traps, tuning gateway timeouts so 24-hour outages survive, adding explicit offline rule expiry, and proving instant session termination. The business value is transparent <span class=\"pron\">(ট্রান্সপারেন্ট)</span>, dependable delivery with zero hidden surprises."
-    ],
-    "start_sec": 1315,
-    "end_sec": 1410,
-    "words": 135
-  },
-  {
-    "num": "15",
-    "act": "ACT V · SCALABLE INDUSTRIAL VISION",
-    "title": "One Trust Model. Every Industrial Environment.",
-    "target_sec": 90,
-    "question": "How does this single security architecture scale safely to new factories and partner industries as SmartAvatar grows?",
-    "cue": "Center Multi-Site Hub → 3 Bottom Cards (1. Problems Solved, 2. Solution Architecture, 3. Business Value) → Closing Quote",
-    "paras": [
-      "Bringing the entire story together on Slide 15, the closing question is: how does one unified <span class=\"pron\">(ইউনিফায়েড)</span> architecture scale effortlessly as <code class=\"tech-term\">SmartAvatar B.V.</code> adds client factories and partner ecosystems worldwide? Look at the hub in the center: Delft, Netherlands connects securely outward to Gazipur, Bangladesh, repeatable client factories with isolated tenant boundaries, and partner portals.",
-      "Look at the three summary cards right below it: first, Problems Identified—eliminating flat perimeter <span class=\"pron\">(পেরিমিটার)</span> trust, external data leaks, offline factory halts, and license traps. Second, Solution Architecture—pairing central identity and <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> rules in Delft, Netherlands with a 24-hour Linux edge in Gazipur, Bangladesh and independent physical safety. Third, Client Business Value—zero outage downtime, zero rip-and-replace, instant breach containment, and repeatable multi-site scaling.",
-      "At the end of the day, that delivers one consistent, verifiable Zero-Trust foundation across SmartAvatar’s people, partners, workloads, gateways, and industrial machines. Thank you for listening—feel free to shoot your questions anytime, and I am ready for your <code class=\"tech-term\">Q&amp;A</code> <span class=\"full-form\">(Questions and Answers)</span>."
-    ],
-    "start_sec": 1410,
-    "end_sec": 1500,
-    "words": 185
-  }
-];
+        {
+          num: "01",
+          act: "THE VISION",
+          title: "Zero-Trust Industrial Architecture",
+          target_sec: 95,
+          question: "How can SmartAvatar securely connect central platforms, factories, and partners without stopping local production?",
+          cue: "Intro → Slide Question → 4 Domains & Continuous Trust Hub → Bottom 4 Cards (Problem, Solution, Linux Edge, Business Value)",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Opening & Problem",
+              lines: [
+                "After getting the requirement <span class=\"pron\">(রিকোয়ারমেন্ট)</span> of the presentation <span class=\"pron\">(প্রেজেন্টেশন)</span>, the first thing I realized <span class=\"pron\">(রিয়ালাইজড)</span> is I can create something that actually <span class=\"pron\">(অ্যাকচুয়ালি)</span> adds value <span class=\"pron\">(ভ্যালু)</span> to the whole ecosystem <span class=\"pron\">(ইকোসিস্টেম)</span> of <code class=\"tech-term\">SmartAvatar B.V.</code>",
+                "Also, how to connect securely <span class=\"pron\">(সিকিউরলি)</span> using a <code class=\"tech-term\">Zero-Trust</code> architecture <span class=\"pron\">(আর্কিটেকচার)</span> with SmartAvatar’s client <span class=\"pron\">(ক্লায়েন্ট)</span> and partner industries <span class=\"pron\">(ইন্ডাস্ট্রিস)</span>. So yeah, as a security and <code class=\"tech-term\">IoT</code> <span class=\"full-form\">(Internet of Things)</span> architecture enthusiast <span class=\"pron\">(এনথুজিয়াস্ট)</span>, feel free to shoot the question anytime during this walkthrough.",
+                "Instead of throwing a long list of tools at you today, every slide starts with a real business question. Here on Slide 1, the main question is: how can <code class=\"tech-term\">SmartAvatar B.V.</code> connect Delft, Netherlands <span class=\"pron\">(ডেল্ফট, নেদারল্যান্ডস)</span>, Gazipur, Bangladesh, external partners, and factory floors cleanly without stopping daily production <span class=\"pron\">(প্রোডাকশন)</span>?",
+                "Basically <span class=\"pron\">(বেসিক্যালি)</span>, the real problem <span class=\"pron\">(প্রবলেম)</span> in most industrial networks is simple: one shared password or one internet drop turns a small issue into a factory shutdown."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Solution Architecture",
+              lines: [
+                "Look at the four-part diagram in the center and the four cards along the bottom."
+              ],
+              steps: [
+                { lead: "No Hardware Replacement:", text: "The solution architecture <span class=\"pron\">(সলিউশন আর্কিটেকচার)</span> wraps continuous <span class=\"pron\">(কন্টিনিউয়াস)</span> identity <span class=\"pron\">(আইডেন্টিটি)</span> and role checks around existing factory equipment—so nothing needs to be thrown away." },
+                { lead: "24-Hour Offline Edge:", text: "Gazipur, Bangladesh runs safely on a local Linux environment <span class=\"pron\">(এনভায়রনমেন্ট)</span> even during a 24-hour internet cut." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "At the end of the day, the business value is zero disruption <span class=\"pron\">(ডিসরাপশন)</span>, isolated <span class=\"pron\">(আইসোলেটেড)</span> partner access, and zero vendor <span class=\"pron\">(ভেন্ডর)</span> lock-in."
+              ]
+            }
+          ],
+          start_sec: 0,
+          end_sec: 95,
+          words: 223
+        },
+        {
+          num: "02",
+          act: "ACT I · ARCHITECTURE TOPOLOGY",
+          title: "One Architecture. Two Environments.",
+          target_sec: 95,
+          question: "Why divide the system between Delft, Netherlands and Gazipur, Bangladesh—and how do they scale?",
+          cue: "Top 2 Environments (Delft, NL vs Gazipur, BD) → WireGuard + mTLS Tunnel → Bottom Problem, Solution, Business Value",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Let us start Slide 2 with an important question: why divide the whole software system between Delft, Netherlands and Gazipur, Bangladesh—and how do they work together as SmartAvatar scales?",
+                "The problem is that pure cloud control fails the moment factory internet drops, while running unconnected local boxes creates isolated security gaps <span class=\"pron\">(গ্যাপস)</span> and inconsistent <span class=\"pron\">(ইনকনসিস্টেন্ট)</span> rules."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Two Environments & Bridge",
+              lines: [
+                "So behind the scene <span class=\"pron\">(বিহাইন্ড দ্য সিন)</span>, this architecture splits duties cleanly into two environments."
+              ],
+              steps: [
+                { lead: "Delft, Netherlands (Central Control Plane):", text: "Managing central logins, certificates <span class=\"pron\">(সার্টিফিকেটস)</span>, security rules, partner portals <span class=\"pron\">(পোর্টালস)</span>, and the Digital Twin brain." },
+                { lead: "Gazipur, Bangladesh (Linux Local Environment):", text: "Hosted right beside sensors, <code class=\"tech-term\">PLCs</code> <span class=\"full-form\">(Programmable Logic Controllers)</span>, and <code class=\"tech-term\">HVAC</code> <span class=\"full-form\">(Heating, Ventilation, and Air Conditioning)</span> units." },
+                { lead: "Encrypted Bridge:", text: "Between them, <code class=\"tech-term\">WireGuard</code> <span class=\"pron\">(ওয়্যারগার্ড)</span> and <code class=\"tech-term\">mTLS</code> <span class=\"full-form\">(Mutual Transport Layer Security)</span> build an encrypted <span class=\"pron\">(এনক্রিপ্টেড)</span>, verified bridge." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value & Scale",
+              lines: [
+                "You know, choosing this split architecture gives clear future scalability <span class=\"pron\">(স্কেলেবিলিটি)</span>.",
+                "Whenever a new client factory or partner joins, Delft, Netherlands already holds the central rules, and Gazipur, Bangladesh’s Linux gateway blueprint copies cleanly to the next site in days rather than rebuilding from scratch."
+              ]
+            }
+          ],
+          start_sec: 95,
+          end_sec: 190,
+          words: 176
+        },
+        {
+          num: "03",
+          act: "ACT I · DELFT, NETHERLANDS CONTROL PLANE",
+          title: "Establishing a Central Trust Layer",
+          target_sec: 100,
+          question: "How does Delft, Netherlands manage logins, security rules, and partner access centrally without complexity?",
+          cue: "Layer 01 Identity & Key Custody → Layer 02 OPA & Envoy Gate → Layer 03 Twin Core & Audit → Bottom 3 Cards",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Now on Slide 3, a client naturally asks: how does Delft, Netherlands manage staff, partners, and factory identities from one place without making the system messy?",
+                "To be honest, when every service keeps its own password list and static <span class=\"pron\">(স্ট্যাটিক)</span> keys, one departed contractor <span class=\"pron\">(কনট্রাক্টর)</span> leaves security holes across ten apps."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Three Layers in Delft",
+              lines: [
+                "Look at the three clean layers inside Delft, Netherlands."
+              ],
+              steps: [
+                { lead: "Layer 1 — Central Access & Key Custody (কাস্টডি):", text: "<code class=\"tech-term\">Keycloak</code> <span class=\"pron\">(কী-ক্লোক)</span> checks human and partner logins using <code class=\"tech-term\">MFA</code> <span class=\"full-form\">(Multi-Factor Authentication)</span> and short-lived <code class=\"tech-term jwt-term\">JWT</code> <span class=\"full-form\">(JSON Web Token)</span> passes; <code class=\"tech-term\">SPIRE</code> <span class=\"full-form\">(SPIFFE Runtime Environment)</span> <span class=\"pron\">(স্পায়ার)</span> verifies software services; and <code class=\"tech-term\">OpenBao</code> with <code class=\"tech-term\">Step-CA</code> <span class=\"full-form\">(Certificate Authority)</span> safeguards private signing keys." },
+                { lead: "Layer 2 — Policy & Gateway:", text: "Uses <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> and an <code class=\"tech-term\">Envoy</code> <span class=\"pron\">(এনভয়)</span> gateway to inspect every incoming request." },
+                { lead: "Layer 3 — Twin Core & Security Logs:", text: "Safely updates the <code class=\"tech-term\">Digital Twin</code> Core and watches health and security logs via <code class=\"tech-term\">Wazuh</code> <span class=\"pron\">(ওয়াজু)</span>, <code class=\"tech-term\">OpenSearch</code>, and <code class=\"tech-term\">Grafana</code>." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "Long story short, the business value is single-point governance <span class=\"pron\">(গভর্ন্যান্স)</span>: change one rule or block one account in Delft, Netherlands, and the entire ecosystem stays protected <span class=\"pron\">(প্রোটেক্টেড)</span>."
+              ]
+            }
+          ],
+          start_sec: 190,
+          end_sec: 290,
+          words: 165
+        },
+        {
+          num: "04",
+          act: "ACT I · GAZIPUR, BANGLADESH EDGE TESTBED",
+          title: "Bringing Trust to the Industrial Edge",
+          target_sec: 105,
+          question: "If internet drops for 24 hours, why won't Gazipur, Bangladesh operations stop—and how are legacy machines protected?",
+          cue: "Left OT Equipment → Center Linux Edge Gateway → Right Split (Offline Local vs Delft Cloud + Legacy OT Card) → Bottom PSV",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Slide 4 answers one of the biggest factory fears: if internet connectivity <span class=\"pron\">(কানেক্টিভিটি)</span> breaks for 24 hours, why won’t Gazipur, Bangladesh stop running—and how are older machines kept safe?",
+                "Actually <span class=\"pron\">(অ্যাকচুয়ালি)</span>, many industrial machines were built without modern encryption <span class=\"pron\">(এনক্রিপশন)</span>, so putting them straight online creates serious safety risk."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Gazipur Linux Edge & Legacy OT",
+              lines: [
+                "That is exactly why this Linux-based Local Environment in Gazipur, Bangladesh matters so much."
+              ],
+              steps: [
+                { lead: "4 On-Site Resources:", text: "Inside this locked Linux gateway, four essential resources stay stored right on site: signed local <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> policy rules, the <code class=\"tech-term\">Mosquitto</code> <span class=\"pron\">(মস্কুইটো)</span> local broker, an encrypted 24-hour local storage buffer <span class=\"pron\">(বাফার)</span>, and hardware-locked disk protection." },
+                { lead: "Card 1 vs Card 2 (Offline vs Cloud):", text: "Local sensor collection, buffering, and approved local loops keep running for 24+ hours without internet, whereas new user logins, partner <code class=\"tech-term\">APIs</code> <span class=\"full-form\">(Application Programming Interfaces)</span>, and central key issuance <span class=\"pron\">(ইস্যুয়েন্স)</span> wait cleanly for Delft, Netherlands connectivity." },
+                { lead: "Yellow Box (Legacy OT Gear):", text: "Older <code class=\"tech-term\">OT</code> <span class=\"full-form\">(Operational Technology)</span> legacy <span class=\"pron\">(লেগাসি)</span> machines connect only through an isolated read-only adapter—never directly to the internet, and never open to remote control. When internet returns, saved local readings synchronize <span class=\"pron\">(সিংক্রোনাইজ)</span> automatically <span class=\"pron\">(অটোমেটিক্যালি)</span>." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "That gives uninterrupted factory uptime with zero hardware replacement."
+              ]
+            }
+          ],
+          start_sec: 290,
+          end_sec: 395,
+          words: 204
+        },
+        {
+          num: "05",
+          act: "ACT II · IDENTITY & ONBOARDING LIFECYCLE",
+          title: "Five Identities, Full Lifecycle",
+          target_sec: 95,
+          question: "How are identities verified, rotated, and quickly revoked across staff, partners, gateways, and machines?",
+          cue: "Top 5 Actor Groups → Center Identity Hub → Bottom 5 Lifecycle Steps & Review Loop → Bottom PSV",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Moving to Slide 5, let us ask: how does SmartAvatar verify <span class=\"pron\">(ভেরিফাই)</span>, rotate, and quickly cancel access for everyone and every machine?",
+                "The problem is that shared factory passwords or permanent keys often stay valid for years after a worker leaves or a device is replaced."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Dedicated IDs & 5 Lifecycle Steps",
+              lines: [
+                "On the point, every actor across top cards one through five gets a dedicated short-lived cryptographic <span class=\"pron\">(ক্রিপ্টোগ্রাফিক)</span> identity:"
+              ],
+              steps: [
+                { lead: "Who Gets What:", text: "<code class=\"tech-term\">Keycloak</code> <span class=\"pron\">(কী-ক্লোক)</span> with 15-minute <code class=\"tech-term jwt-term\">JWT</code> <span class=\"full-form\">(JSON Web Token)</span> passes for staff and partners; <code class=\"tech-term\">SPIRE</code> <span class=\"full-form\">(SPIFFE Runtime Environment)</span> service IDs for Digital Twin apps and gateways; and <code class=\"tech-term\">OpenBao</code> plus <code class=\"tech-term\">Step-CA</code> <span class=\"full-form\">(Certificate Authority)</span> certificates for factory devices." },
+                { lead: "5 Lifecycle Steps:", text: "Follow the five steps along the bottom: onboard cleanly, issue short-lived IDs, check both who you are and what you may do, rotate silently without downtime, and review regularly." },
+                { lead: "Step 5 Instant Kill:", text: "If any account or sensor goes missing, Step 5 kills active sessions and updates the blocklist across Delft, Netherlands and Gazipur, Bangladesh right away." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "The business value is clear: zero shared passwords, automatic renewal with zero disruption <span class=\"pron\">(ডিসরাপশন)</span>, and instant offboarding <span class=\"pron\">(অফবোর্ডিং)</span>."
+              ]
+            }
+          ],
+          start_sec: 395,
+          end_sec: 490,
+          words: 175
+        },
+        {
+          num: "06",
+          act: "ACT II · AUTHENTICATION & AUTHORIZATION",
+          title: "Authentication vs. Authorization",
+          target_sec: 100,
+          question: "How do we verify who is calling (Authentication) separately from deciding what they can do (Authorization)?",
+          cue: "Left Transport Pipe → Gate 1 Who (AuthN) → Gate 2 What (AuthZ) → Gate 3 Envoy Fail-Closed → Bottom 3 Cards",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Slide 6 explains a core security boundary simply: how do we separate proving who someone is—Authentication <span class=\"pron\">(অথেনটিকেশন)</span>—from deciding what they are allowed to do—Authorization <span class=\"pron\">(অথোরাইজেশন)</span>?",
+                "Look at Card 1 at the bottom: in traditional <code class=\"tech-term\">VPN</code> <span class=\"full-form\">(Virtual Private Network)</span> setups, once you enter the network, the system trusts you everywhere—turning one stolen login into a full breach <span class=\"pron\">(ব্রিচ)</span>."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Three Strict Checkpoints",
+              lines: [
+                "This solution architecture builds three strict checkpoints from left to right. Being inside the <code class=\"tech-term\">WireGuard</code> tunnel gives zero app permission by itself."
+              ],
+              steps: [
+                { lead: "Gate 1 — Authentication (Who are you?):", text: "<code class=\"tech-term\">Keycloak JWT</code> <span class=\"full-form\">(JSON Web Token)</span> passes and device certificates answer \"Who are you?\" cryptographically." },
+                { lead: "Gate 2 — Authorization (What can you do?):", text: "<code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> answers \"What can you access?\" by checking your role, client company, site, and rule freshness." },
+                { lead: "Gate 3 — Fail-Closed Enforcement:", text: "Enforces <span class=\"pron\">(এনফোর্সেস)</span> every decision fail-closed at the <code class=\"tech-term\">Envoy</code> <span class=\"pron\">(এনভয়)</span> gateway and local broker." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "At the end of the day, even a signed-in user or external partner is blocked by default outside their assigned scope, protecting SmartAvatar’s clients against lateral <span class=\"pron\">(ল্যাটারাল)</span> leaks."
+              ]
+            }
+          ],
+          start_sec: 490,
+          end_sec: 590,
+          words: 173
+        },
+        {
+          num: "07",
+          act: "ACT II · ROLE-BASED AUTHORIZATION",
+          title: "Role-Based & Context-Aware Authorization",
+          target_sec: 100,
+          question: "How do role permissions keep each engineer, site operator, and partner strictly inside their own scope?",
+          cue: "Top 4-Step Formula → 5 Role Chips Bar → Center OPA Engine → Bottom Online/Offline Split & PSV Card",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "On Slide 7, the client question is: how does <code class=\"tech-term\">RBAC</code> <span class=\"full-form\">(Role-Based Access Control)</span> ensure engineers, local operators, and partner companies only reach their exact area?",
+                "Basically, broad admin rights create huge risk—one partner could view another company’s factory, or sloppy offline rules could leave remote commands exposed."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Five Roles & Context Split",
+              lines: [
+                "As shown in the top bar and those five role chips, every actor receives least-privilege <span class=\"pron\">(লিস্ট-প্রিভিলেজ)</span> access:"
+              ],
+              steps: [
+                { lead: "5 Scoped Roles:", text: "Security Admins hold <code class=\"tech-term\">MFA</code> <span class=\"full-form\">(Multi-Factor Authentication)</span> admin control; Twin Engineers manage online analytics; Site Operators run local hardware checks; External Partners get strict read-only access to their own client data only; and factory services stick to scoped device channels." },
+                { lead: "Context Check:", text: "<code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> checks both role and context—such as tenant <span class=\"pron\">(টেন্যান্ট)</span> ID and connectivity mode." },
+                { lead: "Online vs 24h Offline Split:", text: "Look closely at the bottom-left split: Online mode serves remote engineering and isolated partner portals, while 24-hour Offline mode permits only safe local data collection and blocks all remote or partner traffic." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "That guarantees strict multi-tenant <span class=\"pron\">(মাল্টি-টেন্যান্ট)</span> safety alongside reliable local work in Gazipur, Bangladesh."
+              ]
+            }
+          ],
+          start_sec: 590,
+          end_sec: 690,
+          words: 177
+        },
+        {
+          num: "08",
+          act: "ACT III · PARTNER INTEGRATION & ACCESS FLOW",
+          title: "Trust Every Request. Authorize Every Action.",
+          target_sec: 105,
+          question: "How are partners and engineers securely verified so one partner never accesses another company's data?",
+          cue: "Top 5 Request Steps → Delft, NL ↔ Gazipur, BD Tunnel → 4 Enforcement Cards → Bottom Problem/Solution/Value",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Now on Slide 8, let us walk through Partner Integration <span class=\"pron\">(পার্টনার ইন্টিগ্রেশন)</span> like an engineering story: how are external partners verified end-to-end so one partner never sees another company’s factory data?",
+                "You know, opening partner portals often fails when companies rely on brittle custom <code class=\"tech-term\">VPNs</code> <span class=\"full-form\">(Virtual Private Networks)</span> or scattered app checks."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Five Request Steps",
+              lines: [
+                "Follow the five steps across the top whenever a partner or engineer sends a request."
+              ],
+              steps: [
+                { lead: "Step 1 — Transport:", text: "Traffic moves over encrypted web transport or the site tunnel." },
+                { lead: "Step 2 — Identity:", text: "Central <code class=\"tech-term\">Keycloak IAM</code> <span class=\"full-form\">(Identity and Access Management)</span> verifies their <code class=\"tech-term jwt-term\">JWT</code> <span class=\"full-form\">(JSON Web Token)</span> login while <code class=\"tech-term\">SPIRE</code> <span class=\"full-form\">(SPIFFE Runtime Environment)</span> verifies services with <code class=\"tech-term\">mTLS</code> <span class=\"full-form\">(Mutual Transport Layer Security)</span>." },
+                { lead: "Step 3 — Tenant Isolation:", text: "<code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> checks their role and company attribute—stopping Partner A from viewing Partner B’s factory." },
+                { lead: "Step 4 & Step 5 — Enforce & Audit:", text: "<code class=\"tech-term\">Envoy</code> enforces that boundary fail-closed before touching Digital Twin <code class=\"tech-term\">APIs</code> <span class=\"full-form\">(Application Programming Interfaces)</span>, and Step 5 logs every allow or block decision." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "On the other hand, onboarding a new partner takes minutes centrally—delivering zero cross-tenant <span class=\"pron\">(ক্রস-টেন্যান্ট)</span> exposure."
+              ]
+            }
+          ],
+          start_sec: 690,
+          end_sec: 795,
+          words: 160
+        },
+        {
+          num: "09",
+          act: "ACT III · TELEMETRY & COMMAND SAFETY",
+          title: "From Physical Signals to Digital Intelligence",
+          target_sec: 100,
+          question: "How does factory sensor data reliably sync during outages—and what keeps remote machine commands safe?",
+          cue: "Top 8-Stage Pipeline → Center Twin Mirror + 4 PSV Points → Bottom Hardwired Safety Flow",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Slide 9 covers data reliability and machine safety: how does Gazipur, Bangladesh telemetry <span class=\"pron\">(টেলিমেট্রি)</span> sync to Delft, Netherlands during outages, and what keeps remote commands safe?",
+                "The risk is losing crucial sensor data mid-outage, scrambling timeline order on reconnect, or letting a software glitch <span class=\"pron\">(গ্লিচ)</span> push unsafe instructions to machinery."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Telemetry Pipeline & Command Safety",
+              steps: [
+                { lead: "Upward Telemetry (Steps 1–8):", text: "Sensors and <code class=\"tech-term\">PLCs</code> <span class=\"full-form\">(Programmable Logic Controllers)</span> feed the isolated Linux gateway and local <code class=\"tech-term\">Mosquitto</code> broker. A lightweight Edge Forwarder writes encrypted data to disk for 24+ hours—giving priority <span class=\"pron\">(প্রায়োরিটি)</span> to safety alerts and audit checkpoints over routine metrics." },
+                { lead: "Reconnect Sync:", text: "When <code class=\"tech-term\">WireGuard</code> reconnects, safety alerts drain first in order, and Delft, Netherlands Ingestion confirms every batch cleanly so nothing duplicates <span class=\"pron\">(ডুপ্লিকেটস)</span> or disappears." },
+                { lead: "Yellow Bar (Downward Commands):", text: "Remote machine actions require live internet, <code class=\"tech-term\">MFA</code> <span class=\"full-form\">(Multi-Factor Authentication)</span> approval, and gateway bounds checks—while hardwired Emergency Stops act independently of software." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "That guarantees accurate Digital Twin intelligence plus unbreakable physical safety."
+              ]
+            }
+          ],
+          start_sec: 795,
+          end_sec: 895,
+          words: 168
+        },
+        {
+          num: "10",
+          act: "ACT III · 24-HOUR OFFLINE & INCIDENT CONTAINMENT",
+          title: "The Edge Keeps Operating",
+          target_sec: 115,
+          question: "What works vs. stays blocked during a 24h internet outage—and how is a stolen credential stopped offline?",
+          cue: "Left Isolated Island Art → Right Online vs 24h Offline Matrix → Middle 6 Containment Steps → Bottom PSV",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Slide 10 tackles a real stress scenario <span class=\"pron\">(সিনারিও)</span>: if Gazipur, Bangladesh turns into an Isolated Island for 24 hours without internet, what keeps working versus stays blocked—and what happens if a device credential <span class=\"pron\">(ক্রিডেনশিয়াল)</span> is stolen offline?",
+                "Basically, the dual danger is stopping factory work during an outage or letting a compromised device stay active until cloud internet returns."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Offline Matrix & 6 Containment Steps",
+              lines: [
+                "Look clearly at the Online versus 24-Hour Offline separation table on the right."
+              ],
+              steps: [
+                { lead: "Runs Safely Offline:", text: "Without internet in Gazipur, Bangladesh, local sensor collection, encrypted disk buffering, local site checks with a hardware key, and pre-approved local automation run safely on the Linux gateway’s cached rules and <code class=\"tech-term\">Mosquitto</code> broker." },
+                { lead: "Strictly Blocked Offline:", text: "Meanwhile, Partner <code class=\"tech-term\">APIs</code> <span class=\"full-form\">(Application Programming Interfaces)</span>, remote administration, and remote <code class=\"tech-term\">PLC</code> <span class=\"full-form\">(Programmable Logic Controller)</span> commands stay strictly blocked." },
+                { lead: "Steps 1–6 (Stolen Key Offline):", text: "Site operators immediately terminate <span class=\"pron\">(টার্মিনেট)</span> the live broker session in Step 2, add the device to the local denylist and blocklist in Step 3, confirm zero active links in Step 4, and once Delft, Netherlands reconnects in Steps 5 and 6, clocks sync, fresh rules load, clean keys reissue, and buffered readings drain automatically." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "That delivers 24-hour resilience <span class=\"pron\">(রেজিলিয়েন্স)</span> plus instant offline containment."
+              ]
+            }
+          ],
+          start_sec: 895,
+          end_sec: 1010,
+          words: 213
+        },
+        {
+          num: "11",
+          act: "ACT IV · THREAT DEFENSE & RECOVERY",
+          title: "Detect. Isolate. Recover.",
+          target_sec: 100,
+          question: "How do we detect, isolate, and recover from attacks without halting safe operations or trusting breached nodes?",
+          cue: "Left Attack Surface → Center Layered Defense → Right Threat Matrix → Incident Response Bar → Bottom PSV",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Moving to Slide 11, a client asks: how do we detect <span class=\"pron\">(ডিটেক্ট)</span>, isolate, and recover from security attacks without stopping safe operations?",
+                "In traditional flat networks, a single stolen device key or tampered gateway log spreads undetected across the entire factory."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Threat Matrix & 5-Step Response",
+              steps: [
+                { lead: "Defense-in-Depth Table:", text: "Maps major industrial risks—stolen IDs, gateway tampering, partner <code class=\"tech-term\">API</code> <span class=\"full-form\">(Application Programming Interface)</span> abuse, admin mistakes, audit log edits, 24-hour network cuts, and machine safety—straight to prevention and fast isolation." },
+                { lead: "Layered Protections:", text: "Hardware <code class=\"tech-term\">MFA</code> <span class=\"full-form\">(Multi-Factor Authentication)</span> and 15-minute passes protect admins, locked Linux disk storage protects edge gateways, and off-site audit checkpoints alert Delft, Netherlands if any local log record goes missing." },
+                { lead: "5-Step Incident Response Bar:", text: "Detect anomalies via <code class=\"tech-term\">Wazuh</code> <span class=\"pron\">(ওয়াজু)</span> and <code class=\"tech-term\">Prometheus</code>, Isolate rogue sessions fast, Investigate via hash-chained logs, Recover with fresh IDs, and Reconcile." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Physical Safety Guarantee",
+              lines: [
+                "All while physical safety interlocks <span class=\"pron\">(ইন্টারলকস)</span> keep protecting workers outside software."
+              ]
+            }
+          ],
+          start_sec: 1010,
+          end_sec: 1110,
+          words: 161
+        },
+        {
+          num: "12",
+          act: "ACT IV · TECHNOLOGY SELECTION & LICENSING",
+          title: "Open-Source Stack, Alternatives & License Compliance",
+          target_sec: 100,
+          question: "Why use this open-source security foundation—and how does SmartAvatar avoid vendor lock-in and legal risk?",
+          cue: "Left 12 Verified Open-Source Components → Right Commercial Safety & Problem/Solution/Business Value",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Slide 12 shifts cleanly from security flow to business protection: why pick these twelve verified open-source tools, and how does <code class=\"tech-term\">SmartAvatar B.V.</code> avoid commercial lock-in?",
+                "To be honest, many commercial tools start free and later block growth behind restrictive <code class=\"tech-term\">BSL-1.1</code> <span class=\"full-form\">(Business Source License 1.1)</span> or <code class=\"tech-term\">SSPL</code> <span class=\"full-form\">(Server Side Public License)</span> fees."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Verified 2026 Stack & Compliance",
+              steps: [
+                { lead: "12 Verified Components:", text: "All twelve components on the left—including <code class=\"tech-term\">Keycloak</code>, <code class=\"tech-term\">SPIRE</code>, <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span>, <code class=\"tech-term\">Envoy</code>, <code class=\"tech-term\">OpenBao</code>, and <code class=\"tech-term\">Mosquitto</code>—were verified directly against 2026 upstream licenses, rejecting restrictive commercial alternatives." },
+                { lead: "Legal Hygiene (Top Right):", text: "Keeping notice files clean and running internal dashboards unmodified avoids copyleft surprise risks." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "At the end of the day, the business value is full platform ownership with predictable costs and zero per-seat vendor bills as SmartAvatar expands across client factories and partner industries."
+              ]
+            }
+          ],
+          start_sec: 1110,
+          end_sec: 1210,
+          words: 139
+        },
+        {
+          num: "13",
+          act: "ACT V · DELIVERY ROADMAP & VALIDATION",
+          title: "Phased Rollout, PoC, Validation & Artifacts",
+          target_sec: 105,
+          question: "How do we roll out safely over 12 weeks and prove offline reliability, partner isolation, and PLC safety before go-live?",
+          cue: "Top Left Pilot Lab & 4 Deliverables → Top Right 12-Week Roadmap → Bottom 11 Pass/Fail Validation Tests",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "On Slide 13, clients ask a practical question: how do we deploy smoothly over 12 weeks and prove every claim before production?",
+                "Big-bang cutovers interrupt factories and hide integration <span class=\"pron\">(ইন্টিগ্রেশন)</span> bugs, so we follow six low-risk two-week phases instead."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Pilot Lab, Deliverables & 11 Tests",
+              steps: [
+                { lead: "PoC Pilot Lab & 4 Deliverables:", text: "Look at the minimal <code class=\"tech-term\">PoC</code> <span class=\"full-form\">(Proof of Concept)</span> pilot lab linking simulated Delft, Netherlands cloud control with the Gazipur, Bangladesh edge lab, plus the four concrete deliverables: signed rule bundles, service configs, repeatable setup automation, and emergency runbooks <span class=\"pron\">(রানবুকস)</span>." },
+                { lead: "11 Acceptance Tests:", text: "Below that, eleven measurable acceptance tests verify every scenario before launch: zero cross-company partner leaks, instant kill on stolen credentials, zero message loss during 24-hour outages, automatic key rollover, and strict <code class=\"tech-term\">PLC</code> <span class=\"full-form\">(Programmable Logic Controller)</span> safety enforcement." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Pre-Go-Live Honesty",
+              lines: [
+                "All tests are honestly marked as proposed targets to confirm prior to go-live."
+              ]
+            }
+          ],
+          start_sec: 1210,
+          end_sec: 1315,
+          words: 144
+        },
+        {
+          num: "14",
+          act: "ACT V · ASSUMPTIONS & AI GOVERNANCE",
+          title: "Assumptions, Confirmations & AI Decision Log",
+          target_sec: 95,
+          question: "What must be confirmed during Discovery—and how were AI design suggestions verified against official docs?",
+          cue: "Left 6 Discovery Confirmations → Right 5 Primary-Source AI Verification Decisions → Bottom PSV Summary",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Question & Problem",
+              lines: [
+                "Slide 14 establishes engineering honesty before implementation: what details must be confirmed during Discovery, and how were <code class=\"tech-term\">AI</code> <span class=\"full-form\">(Artificial Intelligence)</span> research suggestions verified?",
+                "Blind assumptions or unverified AI copy-pasting cause costly rework once factory deployment begins."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Discovery Checklist & AI Verification",
+              steps: [
+                { lead: "Left Yellow Checklist (Weeks 1–3):", text: "Six environment confirmations are flagged upfront—covering cloud hosting, existing corporate login providers, legacy equipment protocols, <code class=\"tech-term\">GDPR</code> <span class=\"full-form\">(General Data Protection Regulation)</span> boundaries, plus validating <code class=\"tech-term\">Step-CA</code> and <code class=\"tech-term\">Mosquitto</code> revocation behavior live in the testbed." },
+                { lead: "Right Primary-Source AI Log:", text: "Every AI suggestion was checked against official engineering documentation <span class=\"pron\">(ডকুমেন্টেশন)</span>—catching licensing traps, tuning gateway timeouts so 24-hour outages survive, adding explicit offline rule expiry, and proving instant session termination." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Business Value",
+              lines: [
+                "The business value is transparent <span class=\"pron\">(ট্রান্সপারেন্ট)</span>, dependable delivery with zero hidden surprises."
+              ]
+            }
+          ],
+          start_sec: 1315,
+          end_sec: 1410,
+          words: 135
+        },
+        {
+          num: "15",
+          act: "ACT V · SCALABLE INDUSTRIAL VISION",
+          title: "One Trust Model. Every Industrial Environment.",
+          target_sec: 90,
+          question: "How does this single security architecture scale safely to new factories and partner industries as SmartAvatar grows?",
+          cue: "Center Multi-Site Hub → 3 Bottom Cards (1. Problems Solved, 2. Solution Architecture, 3. Business Value) → Closing Quote",
+          beats: [
+            {
+              kind: "problem",
+              label: "01 · Closing Question & Hub",
+              lines: [
+                "Bringing the entire story together on Slide 15, the closing question is: how does one unified <span class=\"pron\">(ইউনিফায়েড)</span> architecture scale effortlessly as <code class=\"tech-term\">SmartAvatar B.V.</code> adds client factories and partner ecosystems worldwide?",
+                "Look at the hub in the center: Delft, Netherlands connects securely outward to Gazipur, Bangladesh, repeatable client factories with isolated tenant boundaries, and partner portals."
+              ]
+            },
+            {
+              kind: "solution",
+              label: "02 · Three Summary Cards",
+              lines: [
+                "Look at the three summary cards right below it:"
+              ],
+              steps: [
+                { lead: "1. Problems Identified:", text: "Eliminating flat perimeter <span class=\"pron\">(পেরিমিটার)</span> trust, external data leaks, offline factory halts, and license traps." },
+                { lead: "2. Solution Architecture:", text: "Pairing central identity and <code class=\"tech-term\">OPA</code> <span class=\"full-form\">(Open Policy Agent)</span> rules in Delft, Netherlands with a 24-hour Linux edge in Gazipur, Bangladesh and independent physical safety." },
+                { lead: "3. Client Business Value:", text: "Zero outage downtime, zero rip-and-replace, instant breach containment, and repeatable multi-site scaling." }
+              ]
+            },
+            {
+              kind: "value",
+              label: "03 · Closing & Q&A",
+              lines: [
+                "At the end of the day, that delivers one consistent, verifiable Zero-Trust foundation across SmartAvatar’s people, partners, workloads, gateways, and industrial machines.",
+                "Thank you for listening—feel free to shoot your questions anytime, and I am ready for your <code class=\"tech-term\">Q&amp;A</code> <span class=\"full-form\">(Questions and Answers)</span>."
+              ]
+            }
+          ],
+          start_sec: 1410,
+          end_sec: 1500,
+          words: 185
+        }
+      ];
+
       const TOTAL = SLIDES.length;
       const TOTAL_TARGET_STR = fmt(SLIDES[SLIDES.length - 1].end_sec);
 
       let currentIndex = 0;
-      let fontSize = 17;
+      let fontSize = 18;
       let timerRunning = false;
       let timerHandle = null;
       let elapsedSec = 0;
@@ -1633,6 +1994,7 @@
       const btnMobileMenu = document.getElementById('btnMobileMenu');
       const btnCloseDrawer = document.getElementById('btnCloseDrawer');
 
+      const deckProgressFill = document.getElementById('deckProgressFill');
       const badgeSlide = document.getElementById('badgeSlide');
       const badgeAct = document.getElementById('badgeAct');
       const badgeTime = document.getElementById('badgeTime');
@@ -1652,6 +2014,7 @@
 
       const btnFocus = document.getElementById('btnFocus');
       const btnPron = document.getElementById('btnPron');
+      const btnFullForm = document.getElementById('btnFullForm');
       const btnFontDown = document.getElementById('btnFontDown');
       const btnFontUp = document.getElementById('btnFontUp');
       const btnTheme = document.getElementById('btnTheme');
@@ -1681,6 +2044,28 @@
           .replace(/"/g, '&quot;');
       }
 
+      function savePref(key, value) {
+        try { localStorage.setItem('sa_guide_' + key, String(value)); } catch (_e) {}
+      }
+
+      function loadPref(key, fallback) {
+        try {
+          const val = localStorage.getItem('sa_guide_' + key);
+          return val === null ? fallback : val;
+        } catch (_e) {
+          return fallback;
+        }
+      }
+
+      function getSlidePlainText(s) {
+        const parts = [];
+        s.beats.forEach((b) => {
+          if (b.lines) parts.push(...b.lines);
+          if (b.steps) b.steps.forEach((st) => parts.push(st.lead + ' ' + st.text));
+        });
+        return parts.join(' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
       function toggleDrawer(open) {
         const shouldOpen = typeof open === 'boolean' ? open : !sidebarDrawer.classList.contains('is-open');
         sidebarDrawer.classList.toggle('is-open', shouldOpen);
@@ -1691,21 +2076,32 @@
         }
       }
 
+      function shortActGroup(act) {
+        if (act === 'THE VISION') return 'THE VISION';
+        return act.split('·')[0].trim();
+      }
+
       function buildSidebar() {
-        sidebarList.innerHTML = SLIDES.map((s, i) => `
-          <button type="button" class="slide-nav-item" data-idx="${i}">
-            <span class="nav-num">${s.num}</span>
-            <div style="min-width:0; flex:1 1 auto">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px">
+        let lastGroup = '';
+        sidebarList.innerHTML = SLIDES.map((s, i) => {
+          const group = shortActGroup(s.act);
+          const divider = group !== lastGroup
+            ? `<div class="nav-act-divider">${escapeHtml(group)}</div>`
+            : '';
+          lastGroup = group;
+          return divider + `
+            <button type="button" class="slide-nav-item" data-idx="${i}">
+              <span class="nav-num">${s.num}</span>
+              <div style="min-width:0; flex:1 1 auto">
                 <div class="nav-label">${escapeHtml(s.title)}</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:2px">
+                  <span class="nav-meta">${fmt(s.target_sec)} · ${fmt(s.end_sec)}</span>
+                  <span class="nav-reading-tag">NOW</span>
+                </div>
               </div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:2px">
-                <span class="nav-meta">${fmt(s.target_sec)} · ${fmt(s.end_sec)}</span>
-                <span class="nav-reading-tag">NOW</span>
-              </div>
-            </div>
-          </button>
-        `).join('');
+            </button>
+          `;
+        }).join('');
 
         sidebarList.querySelectorAll('.slide-nav-item').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1725,6 +2121,35 @@
         } else if (sidebarDrawer) {
           sidebarDrawer.style.left = '';
         }
+      }
+
+      function renderCueChips(cueStr) {
+        const steps = cueStr.split('→').map((part) => part.trim()).filter(Boolean);
+        return steps.map((step) => `<span class="cue-step">${escapeHtml(step)}</span>`)
+          .join('<span class="cue-arrow" aria-hidden="true">→</span>');
+      }
+
+      function renderBeats(beats) {
+        return `<div class="script-beats">` + beats.map((b, idx) => {
+          const linesHtml = (b.lines || []).map((l) => `<p class="spoken-line">${l}</p>`).join('');
+          const stepsHtml = (b.steps && b.steps.length)
+            ? `<ul class="spoken-steps">` + b.steps.map((st) =>
+                `<li><span class="step-lead">${escapeHtml(st.lead)}</span> ${st.text}</li>`
+              ).join('') + `</ul>`
+            : '';
+          return `
+            <article class="beat-card beat-${b.kind}${idx === 0 ? ' is-reading' : ''}" data-beat="${idx}">
+              <div class="beat-head">
+                <span class="beat-badge">${escapeHtml(b.label)}</span>
+                <span class="beat-reading-hint">● READING</span>
+              </div>
+              <div class="beat-body">
+                ${linesHtml}
+                ${stepsHtml}
+              </div>
+            </article>
+          `;
+        }).join('') + `</div>`;
       }
 
       function renderSlide(idx, updateHash = true, shouldScroll = true) {
@@ -1756,6 +2181,10 @@
           }
         }
 
+        if (deckProgressFill) {
+          deckProgressFill.style.width = (((clamped + 1) / TOTAL) * 100).toFixed(2) + '%';
+        }
+
         badgeSlide.textContent = `SLIDE ${s.num}`;
         if (badgeAct) badgeAct.textContent = s.act;
         if (badgeTime) badgeTime.textContent = `${fmt(s.target_sec)} · ${s.words}w · ${fmt(s.end_sec)} / ${TOTAL_TARGET_STR}`;
@@ -1765,13 +2194,22 @@
         btnSlidesDeck.href = `index.html#slide-${s.num}`;
 
         const qHtml = s.question
-          ? `<div class="visual-cue-bar" style="margin-bottom:10px; border-left:3px solid #36566e; background:rgba(54,86,110,0.08);"><span class="cue-label" style="color:#36566e;">Slide Question:</span> <span style="font-weight:600;">${escapeHtml(s.question)}</span></div>`
+          ? `<div class="question-card"><div class="question-kicker">Client Question</div><p class="question-text">${escapeHtml(s.question)}</p></div>`
           : '';
         const cueHtml = s.cue
-          ? `<div class="visual-cue-bar"><span class="cue-label">Slide Visual Focus:</span> <span>${escapeHtml(s.cue)}</span></div>`
+          ? `<div class="visual-flow-bar"><span class="cue-label">Slide Flow:</span>${renderCueChips(s.cue)}</div>`
           : '';
-        const parasHtml = s.paras.map((p) => `<p class="script-para">${p}</p>`).join('');
-        scriptContainer.innerHTML = qHtml + cueHtml + parasHtml;
+        const beatsHtml = renderBeats(s.beats);
+        scriptContainer.innerHTML = `<div style="display:flex; flex-direction:column; gap:14px;">${qHtml}${cueHtml}${beatsHtml}</div>`;
+
+        scriptContainer.querySelectorAll('.beat-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const sel = window.getSelection();
+            if (sel && sel.toString().trim().length > 0) return;
+            scriptContainer.querySelectorAll('.beat-card').forEach((c) => c.classList.remove('is-reading'));
+            card.classList.add('is-reading');
+          });
+        });
 
         const isFirst = clamped === 0;
         const isLast = clamped === TOTAL - 1;
@@ -1803,27 +2241,38 @@
       btnFocus.addEventListener('click', () => {
         const on = document.body.classList.toggle('focus-mode');
         btnFocus.classList.toggle('is-active', on);
+        savePref('focus', on ? '1' : '0');
         syncLayoutOffsets();
       });
 
       btnPron.addEventListener('click', () => {
         const hidden = document.body.classList.toggle('hide-pron');
         btnPron.classList.toggle('is-active', !hidden);
+        savePref('hide_pron', hidden ? '1' : '0');
+      });
+
+      btnFullForm.addEventListener('click', () => {
+        const hidden = document.body.classList.toggle('hide-full-form');
+        btnFullForm.classList.toggle('is-active', !hidden);
+        savePref('hide_full', hidden ? '1' : '0');
       });
 
       btnTheme.addEventListener('click', () => {
         const dark = document.body.classList.toggle('is-dark');
         btnTheme.textContent = dark ? '☀️' : '🌙';
+        savePref('dark', dark ? '1' : '0');
       });
 
       btnFontDown.addEventListener('click', () => {
         fontSize = Math.max(14, fontSize - 1);
         document.documentElement.style.setProperty('--script-size', fontSize + 'px');
+        savePref('font', fontSize);
       });
 
       btnFontUp.addEventListener('click', () => {
-        fontSize = Math.min(24, fontSize + 1);
+        fontSize = Math.min(26, fontSize + 1);
         document.documentElement.style.setProperty('--script-size', fontSize + 'px');
+        savePref('font', fontSize);
       });
 
       btnTimer.addEventListener('click', () => {
@@ -1852,9 +2301,17 @@
       });
 
       btnCopySpeech.addEventListener('click', async () => {
-        const copy = scriptContainer.cloneNode(true);
-        copy.querySelectorAll('.pron, .visual-cue-bar').forEach((el) => el.remove());
-        const speech = copy.innerText.trim();
+        const chunks = [];
+        scriptContainer.querySelectorAll('.beat-body').forEach((body) => {
+          const clone = body.cloneNode(true);
+          clone.querySelectorAll('.pron').forEach((el) => el.remove());
+          if (document.body.classList.contains('hide-full-form')) {
+            clone.querySelectorAll('.full-form').forEach((el) => el.remove());
+          }
+          const txt = clone.innerText.replace(/\n{3,}/g, '\n\n').trim();
+          if (txt) chunks.push(txt);
+        });
+        const speech = chunks.join('\n\n');
         try {
           await navigator.clipboard.writeText(speech);
           btnCopySpeech.textContent = '✓ Copied!';
@@ -1865,6 +2322,14 @@
         }
       });
 
+      function extractSnippet(text, q) {
+        const idx = text.toLowerCase().indexOf(q);
+        if (idx === -1) return text.slice(0, 110);
+        const start = Math.max(0, idx - 32);
+        const end = Math.min(text.length, idx + 82);
+        return (start > 0 ? '…' : '') + text.slice(start, end).trim() + (end < text.length ? '…' : '');
+      }
+
       function runSearch(query) {
         const q = query.trim().toLowerCase();
         if (!q) {
@@ -1873,7 +2338,7 @@
           return;
         }
         const hits = SLIDES.filter((s) => {
-          const spokenText = s.paras.join(' ').replace(/<[^>]+>/g, ' ');
+          const spokenText = getSlidePlainText(s);
           const hay = `${s.num} ${s.title} ${s.act} ${s.question || ''} ${s.cue} ${spokenText}`.toLowerCase();
           return hay.includes(q);
         });
@@ -1883,10 +2348,12 @@
         } else {
           searchPop.innerHTML = hits.map((s) => {
             const idx = SLIDES.indexOf(s);
+            const snippet = extractSnippet(`${s.question} ${getSlidePlainText(s)}`, q);
             return `
               <button type="button" class="search-hit" data-hit="${idx}">
                 <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:700; color:var(--blue-600)">SLIDE ${s.num} · ${escapeHtml(s.act)}</span>
                 <span style="font-size:13px; font-weight:700">${escapeHtml(s.title)}</span>
+                <span class="search-snippet">${escapeHtml(snippet)}</span>
               </button>
             `;
           }).join('');
@@ -1931,9 +2398,15 @@
         } else if (e.key === 'p' || e.key === 'P') {
           e.preventDefault();
           btnPron.click();
+        } else if (e.key === 'a' || e.key === 'A') {
+          e.preventDefault();
+          btnFullForm.click();
         } else if (e.key === 'f' || e.key === 'F') {
           e.preventDefault();
           btnFocus.click();
+        } else if (e.key === 'd' || e.key === 'D') {
+          e.preventDefault();
+          btnTheme.click();
         } else if (e.key === 't' || e.key === 'T') {
           e.preventDefault();
           btnTimer.click();
@@ -1952,6 +2425,30 @@
         return 0;
       }
 
+      function restorePrefs() {
+        const savedFont = parseInt(loadPref('font', '18'), 10);
+        if (!Number.isNaN(savedFont) && savedFont >= 14 && savedFont <= 26) {
+          fontSize = savedFont;
+          document.documentElement.style.setProperty('--script-size', fontSize + 'px');
+        }
+        if (loadPref('dark', '0') === '1') {
+          document.body.classList.add('is-dark');
+          btnTheme.textContent = '☀️';
+        }
+        if (loadPref('focus', '0') === '1') {
+          document.body.classList.add('focus-mode');
+          btnFocus.classList.add('is-active');
+        }
+        if (loadPref('hide_pron', '0') === '1') {
+          document.body.classList.add('hide-pron');
+          btnPron.classList.remove('is-active');
+        }
+        if (loadPref('hide_full', '0') === '1') {
+          document.body.classList.add('hide-full-form');
+          btnFullForm.classList.remove('is-active');
+        }
+      }
+
       window.addEventListener('hashchange', () => {
         renderSlide(parseInitialHash(), false);
       });
@@ -1961,6 +2458,7 @@
         new ResizeObserver(syncLayoutOffsets).observe(topbarEl);
       }
 
+      restorePrefs();
       timerLabel.textContent = `00:00 / ${TOTAL_TARGET_STR}`;
       buildSidebar();
       renderSlide(parseInitialHash(), true, false);
