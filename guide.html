@@ -1173,10 +1173,10 @@
       "The business value is clear: zero downtime, separate access for every partner, and no vendor <span class=\"pron\">(ভেন্ডর)</span> lock-in."
     ],
     "key_points": [
-      "<strong>Problem:</strong> One shared password or one internet drop can stop a whole factory.",
-      "<strong>Goal:</strong> Connect Delft (Netherlands), Gazipur (Bangladesh), external partners, and factory floors using Zero-Trust security without halting production.",
-      "<strong>Solution:</strong> Wrap continuous identity and role checks around existing Internet of Things (IoT) and Operational Technology (OT) machines—no hardware replacement needed.",
-      "<strong>Business Value:</strong> Zero downtime during a 24-hour internet outage, isolated partner access, and zero vendor lock-in."
+      "<strong>সমস্যা:</strong> একটা কমন পাসওয়ার্ড বা ইন্টারনেট বন্ধ হলেই পুরো ফ্যাক্টরির কাজ থেমে যেতে পারে।",
+      "<strong>লক্ষ্য:</strong> প্রতিদিনের প্রোডাকশন না থামিয়েই Delft (নেদারল্যান্ডস), Gazipur (বাংলাদেশ), পার্টনার এবং ফ্যাক্টরিকে Zero-Trust নিরাপত্তায় যুক্ত করা।",
+      "<strong>সমাধান:</strong> ফ্যাক্টরির পুরনো Internet of Things (IoT) ও Operational Technology (OT) মেশিন না বদলেই তার ওপর কন্টিনিউয়াস আইডেন্টিটি ও রোল চেক বসানো।",
+      "<strong>ব্যবসায়িক লাভ:</strong> ২৪ ঘণ্টা ইন্টারনেট না থাকলেও ফ্যাক্টরি চালু থাকবে, পার্টনারদের অ্যাক্সেস আলাদা থাকবে, আর কোনো ভেন্ডর লক-ইন থাকবে না।"
     ],
     "start_sec": 0,
     "end_sec": 95
@@ -1197,10 +1197,10 @@
       "This split makes scaling <span class=\"pron\">(স্কেলিং)</span> easy. Whenever a new factory or partner joins, Delft already holds the main rules, and the Gazipur gateway setup can be copied to the new site in days."
     ],
     "key_points": [
-      "<strong>Problem:</strong> Cloud-only control fails when internet drops, while disconnected local boxes create security gaps.",
-      "<strong>Delft, Netherlands (Central Control Plane):</strong> Manages central logins, digital certificates, security rules, partner portals, and the Digital Twin brain.",
-      "<strong>Gazipur, Bangladesh (Edge Local Environment):</strong> Runs on Linux right beside sensors, Programmable Logic Controllers (PLCs), and Heating, Ventilation, and Air Conditioning (HVAC) units.",
-      "<strong>Encrypted Bridge &amp; Scale:</strong> WireGuard and Mutual Transport Layer Security (mTLS) link both sites safely, so new factories copy the same blueprint in days."
+      "<strong>সমস্যা:</strong> শুধু ক্লাউড থেকে কন্ট্রোল করলে ইন্টারনেট গেলেই ফ্যাক্টরি থেমে যায়, আবার আলাদা লোকাল সার্ভার রাখলে সিকিউরিটি গ্যাপ তৈরি হয়।",
+      "<strong>Delft, Netherlands (সেন্ট্রাল কন্ট্রোল):</strong> সবার লগইন, ডিজিটাল সার্টিফিকেট, সিকিউরিটি রুলস, পার্টনার পোর্টাল এবং Digital Twin ব্রেইন পরিচালনা করে।",
+      "<strong>Gazipur, Bangladesh (লোকাল এজ):</strong> ফ্যাক্টরির সেন্সর, Programmable Logic Controllers (PLCs) এবং Heating, Ventilation, and Air Conditioning (HVAC) মেশিনের পাশেই Linux-এ চলে।",
+      "<strong>নিরাপদ টানেল ও স্কেলিং:</strong> WireGuard এবং Mutual Transport Layer Security (mTLS) দিয়ে দুই সাইট নিরাপদে যুক্ত থাকে—নতুন ফ্যাক্টরি যোগ হলে এই একই সেটআপ কয়েক দিনেই কপি করা যায়।"
     ],
     "start_sec": 95,
     "end_sec": 190
@@ -1221,10 +1221,10 @@
       "The business value is central control. If you update one rule or block one user in Delft, the whole ecosystem <span class=\"pron\">(ইকোসিস্টেম)</span> stays protected <span class=\"pron\">(প্রোটেক্টেড)</span>."
     ],
     "key_points": [
-      "<strong>Problem:</strong> Separate password lists and static keys across apps leave security holes when a contractor leaves.",
-      "<strong>Layer 1 (Identity &amp; Key Custody):</strong> Keycloak Identity and Access Management (IAM) checks users with Multi-Factor Authentication (MFA) and 15-minute JSON Web Token (JWT) passes; SPIFFE Runtime Environment (SPIRE) verifies services; OpenBao and Step Certificate Authority (Step-CA) guard private keys.",
-      "<strong>Layer 2 (Policy &amp; Gateway):</strong> Open Policy Agent (OPA) and Envoy check every incoming request before it reaches any app.",
-      "<strong>Layer 3 (Core &amp; Audit):</strong> Updates the Digital Twin Core safely while Wazuh, OpenSearch, and Grafana monitor logs from one central control point."
+      "<strong>সমস্যা:</strong> প্রতিটি অ্যাপে আলাদা পাসওয়ার্ড ও স্থায়ী কী থাকলে, একজন কন্ট্রাক্টর চলে যাওয়ার পরও সিকিউরিটি ঝুঁকি থেকে যায়।",
+      "<strong>লেয়ার ১ (আইডেন্টিটি ও কী):</strong> Keycloak Identity and Access Management (IAM) ইউজারদের Multi-Factor Authentication (MFA) ও ১৫ মিনিটের JSON Web Token (JWT) দেয়; SPIFFE Runtime Environment (SPIRE) সার্ভিস চেক করে; OpenBao ও Step Certificate Authority (Step-CA) প্রাইভেট কী নিরাপদ রাখে।",
+      "<strong>লেয়ার ২ (পলিসি ও গেটওয়ে):</strong> Open Policy Agent (OPA) এবং Envoy ভেতরে যাওয়ার আগে প্রতিটি রিকোয়েস্ট যাচাই করে।",
+      "<strong>লেয়ার ৩ (কোর ও মনিটরিং):</strong> Digital Twin Core নিরাপদে আপডেট হয় এবং Wazuh, OpenSearch ও Grafana এক জায়গা থেকে সব লগ ও হেলথ নজরে রাখে।"
     ],
     "start_sec": 190,
     "end_sec": 290
@@ -1245,10 +1245,10 @@
       "When internet returns, all saved local data syncs <span class=\"pron\">(সিংক্রোনাইজ)</span> automatically <span class=\"pron\">(অটোমেটিক্যালি)</span>. That gives steady factory uptime without replacing old hardware."
     ],
     "key_points": [
-      "<strong>Problem:</strong> Older factory machines have no encryption and cannot go straight online safely.",
-      "<strong>Gazipur Linux Gateway:</strong> Keeps signed Open Policy Agent (OPA) rules, the Mosquitto local broker, an encrypted 24-hour data buffer, and locked disk storage on site.",
-      "<strong>24-Hour Offline vs. Cloud:</strong> Local sensor collection and approved loops keep running offline; new user logins, partner Application Programming Interfaces (APIs), and new keys wait for Delft.",
-      "<strong>Legacy Machines &amp; Sync:</strong> Older Operational Technology (OT) machines use an isolated read-only adapter, and saved data syncs automatically when internet returns."
+      "<strong>সমস্যা:</strong> পুরনো ফ্যাক্টরি মেশিনে আধুনিক এনক্রিপশন থাকে না, তাই সরাসরি ইন্টারনেটে যুক্ত করলে বড় নিরাপত্তা ঝুঁকি তৈরি হয়।",
+      "<strong>Gazipur Linux গেটওয়ে:</strong> সাইটের ভেতরেই সাইন করা Open Policy Agent (OPA) রুলস, Mosquitto লোকাল ব্রোকার, ২৪ ঘণ্টার এনক্রিপ্টেড ডেটা বাফার ও লকড ডিস্ক স্টোরেজ রাখা থাকে।",
+      "<strong>২৪ ঘণ্টা অফলাইন বনাম ক্লাউড:</strong> ইন্টারনেট ছাড়াই লোকাল সেন্সর রিডিং ও অনুমোদিত লুপ চলতে থাকে; তবে নতুন লগইন, পার্টনার Application Programming Interfaces (APIs) ও নতুন কী Delft-এ কানেকশন ফেরা পর্যন্ত অপেক্ষা করে।",
+      "<strong>পুরনো মেশিন সুরক্ষা:</strong> পুরনো Operational Technology (OT) মেশিন শুধু রিড-অনলি অ্যাডাপ্টার দিয়ে যুক্ত থাকে—ইন্টারনেট ফিরে এলে জমা ডেটা অটোমেটিক সিঙ্ক হয়ে যায়।"
     ],
     "start_sec": 290,
     "end_sec": 395
@@ -1269,10 +1269,10 @@
       "If an account or device goes missing, Step 5 kills active sessions and updates the blocklist across Delft and Gazipur right away. That means no shared passwords, smooth auto-renewal, and instant offboarding <span class=\"pron\">(অফবোর্ডিং)</span>."
     ],
     "key_points": [
-      "<strong>Problem:</strong> Shared passwords or permanent keys often stay valid long after workers leave or devices are replaced.",
-      "<strong>Dedicated Identities:</strong> Keycloak Identity and Access Management (IAM) gives 15-minute JSON Web Token (JWT) passes to staff and partners; SPIFFE Runtime Environment (SPIRE) verifies apps and gateways; OpenBao and Step Certificate Authority (Step-CA) issue device certificates.",
-      "<strong>5-Step Lifecycle:</strong> Onboard cleanly, issue short-lived digital identities, check who you are and what you may do, rotate silently without downtime, and review regularly.",
-      "<strong>Instant Revocation:</strong> Step 5 kills active sessions and updates blocklists across Delft and Gazipur immediately."
+      "<strong>সমস্যা:</strong> কমন পাসওয়ার্ড বা স্থায়ী কী ব্যবহার করলে কর্মী চলে যাওয়ার বা মেশিন বদলানোর পরও বছরের পর বছর অ্যাক্সেস চালু থাকে।",
+      "<strong>আলাদা শর্ট-লাইভড আইডি:</strong> স্টাফ ও পার্টনারদের জন্য Keycloak Identity and Access Management (IAM) ১৫ মিনিটের JSON Web Token (JWT) দেয়; অ্যাপ ও গেটওয়ের জন্য SPIFFE Runtime Environment (SPIRE); আর ডিভাইসের জন্য OpenBao ও Step Certificate Authority (Step-CA) সার্টিফিকেট দেয়।",
+      "<strong>৫ ধাপের লাইফসাইকেল:</strong> সহজ অনবোর্ডিং, স্বল্পমেয়াদি ডিজিটাল আইডেন্টিটি ইস্যু, পরিচয় ও অনুমতি যাচাই, ডাউনটাইম ছাড়াই অটো-রিনিউ, এবং নিয়মিত রিভিউ।",
+      "<strong>তাৎক্ষণিক বাতিল (ধাপ ৫):</strong> কোনো অ্যাকাউন্ট বা সেন্সর হারালে সাথে সাথে চালু সেশন বন্ধ হয়ে Delft ও Gazipur-এর ব্লকলিস্ট আপডেট হয়ে যায়।"
     ],
     "start_sec": 395,
     "end_sec": 490
@@ -1293,10 +1293,10 @@
       "Even a signed-in user or partner is blocked outside their own area, keeping SmartAvatar’s clients safe from cross-system leaks."
     ],
     "key_points": [
-      "<strong>Problem:</strong> In a classic Virtual Private Network (VPN), entering the network trusts you everywhere—one stolen login risks a full factory breach.",
-      "<strong>Tunnel ≠ Permission:</strong> Being inside the WireGuard tunnel gives zero application permission by itself.",
-      "<strong>Gate 1 — Authentication (Who are you?):</strong> Keycloak JSON Web Token (JWT) passes and device certificates prove caller identity.",
-      "<strong>Gate 2 &amp; 3 — Authorization &amp; Enforcement (What can you do?):</strong> Open Policy Agent (OPA) checks role, company, site, and rule freshness, while Envoy and the local broker enforce fail-closed blocking by default."
+      "<strong>সমস্যা:</strong> সাধারণ Virtual Private Network (VPN)-এ একবার ভেতরে ঢুকতে পারলে সব জায়গায় বিশ্বাস করা হয়—ফলে একটা লগইন চুরি হলে পুরো ফ্যাক্টরি ঝুঁকিতে পড়ে।",
+      "<strong>টানেল মানেই অনুমতি নয়:</strong> WireGuard টানেলের ভেতরে থাকা মানেই কোনো অ্যাপ চালানোর অনুমতি পাওয়া নয়।",
+      "<strong>গেট ১ — Authentication (কে কল করছে?):</strong> Keycloak JSON Web Token (JWT) পাস ও ডিভাইস সার্টিফিকেট দিয়ে ক্রিপ্টোগ্রাফিকভাবে পরিচয় প্রমাণ করা হয়।",
+      "<strong>গেট ২ ও ৩ — Authorization ও এনফোর্সমেন্ট (কী করতে পারবে?):</strong> Open Policy Agent (OPA) রোল, কোম্পানি, সাইট ও রুলসের মেয়াদ চেক করে; আর Envoy ও লোকাল ব্রোকার অনুমতি ছাড়া সবকিছু ডিফল্টভাবে ব্লক রাখে।"
     ],
     "start_sec": 490,
     "end_sec": 590
@@ -1317,10 +1317,10 @@
       "This guarantees strict company isolation alongside reliable local operations in Gazipur, Bangladesh."
     ],
     "key_points": [
-      "<strong>Problem:</strong> Broad admin rights risk letting one partner view another company's factory or leaving remote commands exposed offline.",
-      "<strong>Least-Privilege Roles:</strong> Role-Based Access Control (RBAC) separates Security Admins with Multi-Factor Authentication (MFA), Twin Engineers, Site Operators, External Partners (read-only to their own company), and factory services.",
-      "<strong>Context Checks:</strong> Open Policy Agent (OPA) checks Attribute-Based Access Control (ABAC) context such as company tenant identity and connectivity mode.",
-      "<strong>Online vs. 24-Hour Offline:</strong> Online mode serves remote engineering and partner portals; offline mode allows only safe local data collection and blocks all remote or partner traffic."
+      "<strong>সমস্যা:</strong> বড় অ্যাডমিন অ্যাক্সেস দিলে এক পার্টনার অন্য কোম্পানির ফ্যাক্টরি দেখে ফেলতে পারে বা অফলাইনে রিমোট কমান্ড খোলা থাকতে পারে।",
+      "<strong>সর্বনিম্ন প্রয়োজনীয় রোল:</strong> Role-Based Access Control (RBAC) দিয়ে সিকিউরিটি অ্যাডমিন (Multi-Factor Authentication (MFA)-সহ), টুইন ইঞ্জিনিয়ার, সাইট অপারেটর, এক্সটার্নাল পার্টনার (শুধু নিজের কোম্পানির রিড-অনলি) ও সার্ভিসগুলোর অ্যাক্সেস আলাদা করা হয়।",
+      "<strong>কনটেক্সট যাচাই:</strong> Open Policy Agent (OPA) কেবল রোল নয়, Attribute-Based Access Control (ABAC) অনুযায়ী কোম্পানি ও ইন্টারনেট অবস্থাও চেক করে।",
+      "<strong>অনলাইন বনাম ২৪ ঘণ্টা অফলাইন:</strong> অনলাইনে রিমোট কাজ ও পার্টনার পোর্টাল চলে; অফলাইনে শুধু নিরাপদ লোকাল ডেটা সংগ্রহ চলে এবং সব রিমোট ও পার্টনার ট্রাফিক বন্ধ থাকে।"
     ],
     "start_sec": 590,
     "end_sec": 690
@@ -1341,10 +1341,10 @@
       "Adding a new partner takes only minutes from Delft, with zero risk of cross-company data leaks."
     ],
     "key_points": [
-      "<strong>Problem:</strong> Fragile custom Virtual Private Networks (VPNs) and scattered app checks cause partner failures and cross-company leaks.",
-      "<strong>Steps 1 &amp; 2 (Transport &amp; Identity):</strong> Traffic moves over encrypted links; Keycloak Identity and Access Management (IAM) checks JSON Web Token (JWT) logins while SPIFFE Runtime Environment (SPIRE) verifies services with Mutual Transport Layer Security (mTLS).",
-      "<strong>Step 3 (Tenant Isolation):</strong> Open Policy Agent (OPA) checks role and company attributes so Partner A never sees Partner B's factory.",
-      "<strong>Steps 4 &amp; 5 (Enforce &amp; Log):</strong> Envoy blocks unauthorized calls before Digital Twin Application Programming Interfaces (APIs), and every allow or block decision is logged."
+      "<strong>সমস্যা:</strong> দুর্বল কাস্টম Virtual Private Networks (VPNs) ও ছড়িয়ে-ছিটিয়ে থাকা চেকের কারণে পার্টনার পোর্টালে এক কোম্পানির ডেটা অন্য কোম্পানিতে লিক হতে পারে।",
+      "<strong>ধাপ ১ ও ২ (ট্রান্সপোর্ট ও আইডেন্টিটি):</strong> এনক্রিপ্টেড ওয়েব বা সাইট টানেলে ট্রাফিক যায়; Keycloak Identity and Access Management (IAM) ইউজারের JSON Web Token (JWT) এবং SPIFFE Runtime Environment (SPIRE) সার্ভিসের Mutual Transport Layer Security (mTLS) যাচাই করে।",
+      "<strong>ধাপ ৩ (কোম্পানি আলাদা রাখা):</strong> Open Policy Agent (OPA) রোল ও কোম্পানি মিলিয়ে দেখে—যাতে পার্টনার A কখনো পার্টনার B-এর ফ্যাক্টরি দেখতে না পায়।",
+      "<strong>ধাপ ৪ ও ৫ (ব্লক ও লগ):</strong> Digital Twin Application Programming Interfaces (APIs)-তে যাওয়ার আগেই Envoy নিয়ম কার্যকর করে এবং প্রতিটি অনুমতি বা ব্লকের লগ সংরক্ষণ করা হয়।"
     ],
     "start_sec": 690,
     "end_sec": 795
@@ -1365,10 +1365,10 @@
       "This gives SmartAvatar accurate Digital Twin data along with unbreakable physical safety."
     ],
     "key_points": [
-      "<strong>Problem:</strong> Outages risk losing sensor data, scrambling event order on reconnect, or letting software bugs push unsafe commands.",
-      "<strong>Upward Telemetry:</strong> Sensors and Programmable Logic Controllers (PLCs) feed the Linux gateway and Mosquitto broker; an Edge Forwarder buffers encrypted data for 24+ hours, prioritizing safety alerts.",
-      "<strong>Clean Reconnect Sync:</strong> When WireGuard reconnects, safety alerts drain first in order and Delft confirms batches so nothing duplicates or disappears.",
-      "<strong>Downward Command Safety:</strong> Remote actions require live internet, Multi-Factor Authentication (MFA) approval, and bounds checks, while hardwired Emergency Stops work outside software."
+      "<strong>সমস্যা:</strong> ইন্টারনেট চলে গেলে সেন্সর ডেটা হারানো, রিকানেক্টের সময় সিরিয়াল এলোমেলো হওয়া বা সফটওয়্যার বাগ থেকে মেশিনে ভুল কমান্ড যাওয়ার ঝুঁকি থাকে।",
+      "<strong>ওপরে ডেটা পাঠানো (Telemetry):</strong> সেন্সর ও Programmable Logic Controllers (PLCs) থেকে ডেটা Linux গেটওয়ে ও Mosquitto ব্রোকারে যায়; Edge Forwarder সেগুলো ২৪+ ঘণ্টার জন্য এনক্রিপ্টেড বাফারে রাখে এবং সেফটি অ্যালার্টকে আগে অগ্রাধিকার দেয়।",
+      "<strong>রিকানেক্ট সিঙ্ক:</strong> WireGuard ফিরে এলে সেফটি অ্যালার্ট আগে সিরিয়াল অনুযায়ী Delft-এ যায় এবং নিশ্চিত করা হয় যেন কোনো ডেটা না হারায় বা ডুপ্লিকেট না হয়।",
+      "<strong>মেশিন কমান্ডের নিরাপত্তা:</strong> রিমোট কমান্ডের জন্য লাইভ ইন্টারনেট, Multi-Factor Authentication (MFA) অনুমোদন ও সীমা চেক লাগে—আর হার্ডওয়্যার ইমার্জেন্সি স্টপ সফটওয়্যারের বাইরে স্বাধীনভাবে কাজ করে।"
     ],
     "start_sec": 795,
     "end_sec": 895
@@ -1389,10 +1389,10 @@
       "This gives full 24-hour offline resilience <span class=\"pron\">(রেজিলিয়েন্স)</span> plus instant threat containment <span class=\"pron\">(কনটেইনমেন্ট)</span> even without internet."
     ],
     "key_points": [
-      "<strong>Problem:</strong> An outage could halt production, or a stolen device key could stay active while waiting for cloud reconnection.",
-      "<strong>Offline Matrix (Gazipur):</strong> Local sensor collection, encrypted disk buffering, local hardware-key checks, and approved local loops keep running; partner Application Programming Interfaces (APIs), remote admin, and remote Programmable Logic Controller (PLC) commands stay blocked.",
-      "<strong>Offline Containment (Steps 1–4):</strong> For a stolen key, site operators kill its live Mosquitto broker session, add it to the local blocklist, and confirm zero active links.",
-      "<strong>Reconnect Recovery (Steps 5–6):</strong> When Delft reconnects, clocks sync, fresh rules load, clean keys reissue, and saved data drains automatically."
+      "<strong>সমস্যা:</strong> ২৪ ঘণ্টা ইন্টারনেট না থাকলে ফ্যাক্টরি বন্ধ হয়ে যাওয়া বা অফলাইন অবস্থায় চুরি হওয়া ডিভাইস কী চালু থাকার ঝুঁকি তৈরি হয়।",
+      "<strong>অফলাইনে কী চলে ও কী বন্ধ থাকে:</strong> Gazipur-এ সেন্সর ডেটা সংগ্রহ, ডিস্ক বাফারিং, হার্ডওয়্যার-কী চেক ও লোকাল লুপ চলতে থাকে; কিন্তু পার্টনার Application Programming Interfaces (APIs), রিমোট অ্যাডমিন ও রিমোট Programmable Logic Controller (PLC) কমান্ড সম্পূর্ণ বন্ধ থাকে।",
+      "<strong>অফলাইন থ্রেট কন্টেইনমেন্ট (ধাপ ১–৪):</strong> অফলাইনে কোনো কী চুরি হলে সাইট অপারেটর সাথে সাথে Mosquitto সেশন কেটে দেয়, লোকাল ব্লকলিস্টে যোগ করে এবং সংযোগ শূন্য নিশ্চিত করে।",
+      "<strong>রিকানেক্ট রিকভারি (ধাপ ৫–৬):</strong> Delft ফিরলে ঘড়ি সিঙ্ক হয়, নতুন রুলস ও ক্লিন কী আসে এবং জমা ডেটা অটোমেটিক চলে যায়।"
     ],
     "start_sec": 895,
     "end_sec": 1010
@@ -1412,10 +1412,10 @@
       "Throughout any cyber incident, physical safety interlocks <span class=\"pron\">(ইন্টারলকস)</span> keep protecting workers independently of software."
     ],
     "key_points": [
-      "<strong>Problem:</strong> In flat networks, one stolen key or tampered gateway log spreads quietly across the entire factory.",
-      "<strong>Layered Prevention:</strong> Hardware Multi-Factor Authentication (MFA) and 15-minute passes protect admins; locked Linux disk encryption protects edge gateways; off-site audit checkpoints alert Delft if local logs go missing.",
-      "<strong>5-Step Incident Response:</strong> Detect anomalies via Wazuh and Prometheus, Isolate bad sessions fast, Investigate tamper-evident logs, Recover with fresh digital identities, and Reconcile systems.",
-      "<strong>Physical Safety:</strong> Independent physical safety interlocks keep protecting workers outside software."
+      "<strong>সমস্যা:</strong> সাধারণ নেটওয়ার্কে একটা চুরি হওয়া কী বা পরিবর্তন করা গেটওয়ে লগ পুরো ফ্যাক্টরিতে চুপিচুপি ছড়িয়ে পড়তে পারে।",
+      "<strong>স্তরভিত্তিক সুরক্ষা:</strong> অ্যাডমিনদের জন্য হার্ডওয়্যার Multi-Factor Authentication (MFA) ও ১৫ মিনিটের পাস; এজ গেটওয়ের জন্য লকড Linux ডিস্ক এনক্রিপশন; এবং লোকাল লগ মুছলে Delft-এ অ্যালার্ট যাওয়ার ব্যবস্থা থাকে।",
+      "<strong>৫ ধাপের Incident Response:</strong> Wazuh ও Prometheus দিয়ে সমস্যা শনাক্ত (Detect), খারাপ সেশন দ্রুত আলাদা (Isolate), হ্যাশ-চেইন লগ দিয়ে তদন্ত (Investigate), নতুন আইডেন্টিটি দিয়ে রিকভার (Recover) ও সিস্টেম মিলিয়ে নেওয়া (Reconcile)।",
+      "<strong>শারীরিক নিরাপত্তা:</strong> যেকোনো সাইবার আক্রমণের সময়ও ফিজিক্যাল সেফটি ইন্টারলক সফটওয়্যারের বাইরে থেকেই কর্মীদের সুরক্ষা দেয়।"
     ],
     "start_sec": 1010,
     "end_sec": 1110
@@ -1435,10 +1435,10 @@
       "The business value is full platform ownership, steady costs, and zero per-user license fees as SmartAvatar adds new factories and partners."
     ],
     "key_points": [
-      "<strong>Problem:</strong> Many commercial tools start free and later lock growth behind costly Business Source License 1.1 (BSL-1.1) or Server Side Public License (SSPL) fees.",
-      "<strong>12 Verified Open-Source Tools:</strong> Keycloak Identity and Access Management (IAM), SPIFFE Runtime Environment (SPIRE), Open Policy Agent (OPA), Envoy, OpenBao, Mosquitto, and monitoring tools were verified against 2026 licenses.",
-      "<strong>Legal Safety:</strong> Keeping notice files clean and running internal dashboards unmodified avoids copyleft surprises.",
-      "<strong>Business Value:</strong> Full platform ownership, predictable costs, and zero per-user license fees as SmartAvatar grows."
+      "<strong>সমস্যা:</strong> অনেক কমার্শিয়াল টুল শুরুতে ফ্রি মনে হলেও পরে Business Source License 1.1 (BSL-1.1) বা Server Side Public License (SSPL)-এর বড় খরচে আটকে দেয়।",
+      "<strong>১২টি যাচাইকৃত ওপেন-সোর্স টুল:</strong> Keycloak Identity and Access Management (IAM), SPIFFE Runtime Environment (SPIRE), Open Policy Agent (OPA), Envoy, OpenBao, Mosquitto-সহ ১২টি টুল ২০২৬ সালের লাইসেন্স অনুযায়ী যাচাই করে নেওয়া হয়েছে।",
+      "<strong>আইনি সুরক্ষা:</strong> লাইসেন্স নোটিশ ফাইল ঠিক রাখা এবং ইন্টারনাল ড্যাশবোর্ডের সোর্স কোড না বদলে ব্যবহার করায় কোনো কপিলেফট ঝুঁকি থাকে না।",
+      "<strong>ব্যবসায়িক লাভ:</strong> প্ল্যাটফর্মের পূর্ণ মালিকানা, নির্দিষ্ট খরচ এবং ফ্যাক্টরি বা পার্টনার বাড়লেও প্রতি ইউজারে কোনো লাইসেন্স ফি দিতে হবে না।"
     ],
     "start_sec": 1110,
     "end_sec": 1210
@@ -1458,10 +1458,10 @@
       "Every test is honestly marked as a proposed target to confirm before go-live."
     ],
     "key_points": [
-      "<strong>Problem:</strong> Big-bang launches interrupt factory work and hide integration bugs.",
-      "<strong>12-Week Phased Rollout:</strong> Six low-risk, two-week phases starting with a Proof of Concept (PoC) pilot lab linking simulated Delft cloud control with the Gazipur edge lab.",
-      "<strong>4 Concrete Deliverables:</strong> Signed rule bundles, service configurations, repeatable setup scripts, and emergency runbooks.",
-      "<strong>11 Pass/Fail Validation Tests:</strong> Verify zero partner leaks, instant kill on stolen keys, zero lost data in 24-hour outages, smooth key rollover, and strict Programmable Logic Controller (PLC) safety before go-live."
+      "<strong>সমস্যা:</strong> একবারে বড় সিস্টেম চালু করতে গেলে ফ্যাক্টরির কাজ থেমে যায় এবং ইন্টিগ্রেশন বাগ লুকিয়ে থাকে।",
+      "<strong>১২ সপ্তাহের ধাপে ধাপে রোলআউট:</strong> ৬টি ঝুঁকিমুক্ত ২ সপ্তাহের ধাপে কাজ হবে—শুরুতে Delft ক্লাউড ও Gazipur এজ ল্যাবের মধ্যে একটি ছোট Proof of Concept (PoC) পাইলট ল্যাব চলবে।",
+      "<strong>৪টি মূল ডেলিভারেবল:</strong> সাইন করা রুল বান্ডেল, সার্ভিস কনফিগারেশন, অটোমেটিক সেটআপ স্ক্রিপ্ট এবং জরুরি রানবুক।",
+      "<strong>১১টি পাস/ফেল টেস্ট:</strong> লাইভে যাওয়ার আগে পার্টনার ডেটা লিক না হওয়া, চুরি হওয়া কী তাৎক্ষণিক বন্ধ, ২৪ ঘণ্টা অফলাইনে ডেটা না হারানো এবং Programmable Logic Controller (PLC) নিরাপত্তা যাচাই করা হবে।"
     ],
     "start_sec": 1210,
     "end_sec": 1315
@@ -1481,10 +1481,10 @@
       "The business value is clear, honest delivery with no hidden surprises."
     ],
     "key_points": [
-      "<strong>Problem:</strong> Guessing factory details or copying unverified Artificial Intelligence (AI) output causes expensive rework later.",
-      "<strong>Discovery Checklist (Weeks 1–3):</strong> Confirm cloud hosting, corporate login providers, legacy machine protocols, General Data Protection Regulation (GDPR) boundaries, and live Step Certificate Authority (Step-CA) plus Mosquitto revocation.",
-      "<strong>Artificial Intelligence (AI) Verification Log:</strong> Every suggestion was checked against official documentation—catching license traps, tuning 24-hour timeouts, adding offline rule expiry, and proving instant session cut-off.",
-      "<strong>Business Value:</strong> Transparent, honest delivery with zero hidden surprises."
+      "<strong>সমস্যা:</strong> ফ্যাক্টরির আসল অবস্থা অনুমান করে কাজ করা বা যাচাই না করে Artificial Intelligence (AI)-এর পরামর্শ নিলে পরে বড় খরচ ও রিউয়ার্ক হয়।",
+      "<strong>ডিসকভারি চেকলিস্ট (সপ্তাহ ১–৩):</strong> ক্লাউড হোস্টিং, কোম্পানির বর্তমান লগইন সিস্টেম, পুরনো মেশিন প্রোটোকল, General Data Protection Regulation (GDPR) সীমা এবং Step Certificate Authority (Step-CA) ও Mosquitto রিভোকেশন লাইভ নিশ্চিত করা।",
+      "<strong>Artificial Intelligence (AI) যাচাইকরণ লগ:</strong> প্রতিটি পরামর্শ অফিসিয়াল ডকুমেন্টেশনের সাথে মিলিয়ে দেখা হয়েছে—লাইসেন্স ফাঁদ ধরা, ২৪ ঘণ্টার টাইমআউট সেট করা, অফলাইন রুলের মেয়াদ যোগ করা ও সেশন কাটা প্রমাণ করা হয়েছে।",
+      "<strong>ব্যবসায়িক লাভ:</strong> কোনো গোপন চমক বা সারপ্রাইজ ছাড়াই স্বচ্ছ ও নির্ভরযোগ্য ডেলিভারি নিশ্চিত হয়।"
     ],
     "start_sec": 1315,
     "end_sec": 1410
@@ -1504,10 +1504,10 @@
       "This gives SmartAvatar one reliable Zero-Trust foundation across people, partners, apps, gateways, and machines. Thank you for listening—I am ready for your Q&amp;A <span class=\"full-form\">(Questions and Answers)</span>."
     ],
     "key_points": [
-      "<strong>Closing Architecture Hub:</strong> One unified trust model scales from Delft outward to Gazipur, repeatable client factories, and isolated partner portals.",
-      "<strong>1. Problems Solved:</strong> Eliminates flat network trust, external partner data leaks, offline factory halts, and restrictive license traps.",
-      "<strong>2. Solution Architecture:</strong> Pairs central identity and Open Policy Agent (OPA) rules in Delft with a 24-hour Linux edge in Gazipur and independent physical safety.",
-      "<strong>3. Business Value:</strong> Zero outage downtime, no hardware replacement, instant breach containment, and fast multi-site scaling—ready for Questions and Answers (Q&amp;A)."
+      "<strong>সমাপনী হাব:</strong> Delft-এর একটি কেন্দ্রীয় ট্রাস্ট মডেল থেকেই Gazipur, নতুন ক্লায়েন্ট ফ্যাক্টরি এবং আলাদা পার্টনার পোর্টাল নিরাপদে যুক্ত হয়ে স্কেল করে।",
+      "<strong>১. সমাধানকৃত সমস্যা:</strong> ফ্ল্যাট নেটওয়ার্ক বিশ্বাস, পার্টনার ডেটা লিক, অফলাইনে ফ্যাক্টরি বন্ধ হওয়া ও লাইসেন্স ফাঁদ দূর করে।",
+      "<strong>২. সল্যুশন আর্কিটেকচার:</strong> Delft-এর সেন্ট্রাল আইডেন্টিটি ও Open Policy Agent (OPA) রুলসকে Gazipur-এর ২৪ ঘণ্টার Linux এজ ও স্বাধীন ফিজিক্যাল সেফটির সাথে যুক্ত করে।",
+      "<strong>৩. ব্যবসায়িক লাভ ও সমাপ্তি:</strong> ডাউনটাইম শূন্য, পুরনো হার্ডওয়্যার বদলাতে হয় না, দ্রুত থ্রেট থামানো যায় ও সহজে নতুন সাইটে ছড়ানো যায়—এখন Questions and Answers (Q&amp;A)-এর জন্য প্রস্তুত।"
     ],
     "start_sec": 1410,
     "end_sec": 1500
@@ -1678,8 +1678,8 @@
           : '';
         const parasHtml = s.paras.map((p) => `<p class="script-para">${p}</p>`).join('');
         const pointsHtml = (s.key_points && s.key_points.length)
-          ? `<div class="red-points-box" aria-label="Main Points to Explain">
-              <div class="red-points-title"><span class="red-points-dot"></span>Main Points to Explain (Quick Cue)</div>
+          ? `<div class="red-points-box" aria-label="মূল পয়েন্ট (সহজে ব্যাখ্যা করার জন্য)">
+              <div class="red-points-title"><span class="red-points-dot"></span>মূল পয়েন্ট (সহজে ব্যাখ্যা করার জন্য)</div>
               <ul class="red-points-list">${s.key_points.map((pt) => `<li>${pt}</li>`).join('')}</ul>
             </div>`
           : '';
